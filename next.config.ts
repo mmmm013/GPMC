@@ -11,6 +11,16 @@ const nextConfig: NextConfig = {
   /* GD, 2026-10-14: "Downloads ONLY from Gputnammusic.com." A full-song download is bought and handed
      over at gputnammusic.com/api/song-download; the payment and the file are kept by the same system
      that sells every song (k-kut.com), passed through here so the address is gputnammusic.com's own. */
+  /* GD, 2026-11-29 ("yes to all"): /mip and /supe are retired; supervisors go to /sync, the music
+     supervisor tool. Permanent. /mip's download button and passcode went with it. */
+  async redirects() {
+    return [
+      { source: "/mip", destination: "/sync", permanent: true },
+      { source: "/mip/:path*", destination: "/sync", permanent: true },
+      { source: "/supe", destination: "/sync", permanent: true },
+      { source: "/supe/:path*", destination: "/sync", permanent: true },
+    ];
+  },
   async rewrites() {
     return [
       { source: "/api/song-download", destination: "https://www.k-kut.com/api/song-download" },

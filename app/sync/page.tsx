@@ -2,7 +2,7 @@ import Link from 'next/link';
 import PlanCards from '@/components/sync/PlanCards';
 
 /**
- * The page a new music supervisor lands on. DRAFT: every word here waits for GD's yes.
+ * The page a new music supervisor lands on. GD, 2026-11-29: "yes to all" -- these words, as written. Change none without him.
  * GD, 2026-11-29: "It's the excellence I offer and the automation I offer that makes it stand out."
  * No claims, no testimonials, no numbers that are not his.
  */

@@ -227,10 +227,8 @@ vercel --prod
    - ✅ Verify `tracks` bucket exists and is public
 
 4. **Test Audio Playback:**
-   - Visit: https://gpmc.vercel.app/mip
-   - Enter password: `gpmpro26`
-   - Click on a vault (RCKLS or VoiceClover)
-   - ✅ Tracks should load and play
+   - /mip was retired on 2026-11-29 (GD: "yes to all"); it now redirects to /sync, the music supervisor tool.
+   - ✅ Tracks should load and play on /listen
 
 5. **Test All Pages:**
    - /uru - Should show snippets and play

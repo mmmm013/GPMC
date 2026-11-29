@@ -1,0 +1,27 @@
+{
+  "ruling": "SUPERVISOR-TOOL",
+  "on": "2026-11-29",
+  "by": "GD",
+  "his_words": [
+    "Music supervisors have not been good to me, and I've been really good to them. So I kind of want to make my own name. I don't want to prostitute myself or my company. So I want there to be a comparable cost. It's the excellence I offer and the automation I offer that makes it stand out.",
+    "yes, build it that way",
+    "they would have an idea of duration. They want a clip that lasts X amount of time. Maybe there's a little bit of range in there, but let's make it as simple and quick as we possibly can.",
+    "yes to all"
+  ],
+  "what": "gputnammusic.com/sync: a subscription tool for new music supervisors, with a free month first. Behind the switch SYNC_TOOL (lib/sync/switch.ts); off until turned on in Vercel.",
+  "pricing": {
+    "solo": { "month_usd": 29, "year_usd": 290, "seats": 1 },
+    "team": { "month_usd": 79, "year_usd": 790, "seats": 5 },
+    "studio": { "month_usd": 199, "year_usd": 1990, "seats": 15 },
+    "trial_days": 30,
+    "licenses": "Always quoted separately by GD, per use. The subscription buys access and speed, never rights."
+  },
+  "his_five_yeses_2026_11_29": {
+    "landing_words": "The landing page words as written, including \"Cancel any time.\" (app/sync/page.tsx, components/sync/PlanCards.tsx)",
+    "studio_seats": "Studio = 15 seats (lib/sync/plans.ts).",
+    "no_card_for_the_free_month": "The free month starts with no card needed; if no card is ever added the trial simply ends and nobody is charged (app/api/sync/checkout/route.ts TRIAL_NEEDS_CARD = false).",
+    "unmatched_ascap_songs": "The songs with no matching ASCAP work stay out of the supervisor catalog for now (data/sync/catalog.v1.json held_out).",
+    "retire_mip_and_supe": "/mip and /supe are retired and redirect permanently to /sync (next.config.ts). /mip's download button and its passcode were removed; /supe's hello@ address was removed with the page."
+  },
+  "guard": "scripts/sync/audit-sync.mjs (npm prebuild)"
+}

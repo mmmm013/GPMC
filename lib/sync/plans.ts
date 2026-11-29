@@ -8,7 +8,7 @@
  *   Yearly at 2 months free: $290 / $790 / $1,990. Every plan starts with a 30-day free trial.
  *   Licenses are always quoted separately by GD per use. The subscription buys access and speed, never rights.
  *
- * Studio seats: 15. GD named "more" than Team's 5 and no number; 15 is this build's pick and needs his yes.
+ * Studio seats: 15. GD named "more" than Team's 5 and no number; GD, 2026-11-29: "yes to all" -- Studio = 15.
  * Prices live in Stripe under the lookup keys below, created only by scripts/sync/create-stripe-prices.mjs.
  */
 export type PlanKey = 'solo' | 'team' | 'studio';

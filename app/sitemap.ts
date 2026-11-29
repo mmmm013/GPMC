@@ -12,7 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/contact',
     '/artists',
     '/jazz',
-    '/mip',
     '/ships',
     '/singalongs',
     '/terms',

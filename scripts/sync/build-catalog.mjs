@@ -100,7 +100,7 @@ for (const t of fms) {
   if (/\bCOVER\b/i.test(t.internal_title)) { why("a cover: not G Putnam Music's composition"); continue; }
   let found = null;
   for (const c of candidates(t.internal_title)) { const w = works.get(normTitle(c)); if (w) { found = w; break; } }
-  if (!found) { why("no ASCAP work under this title, so not shown as GPM-published until GD confirms it"); continue; }
+  if (!found) { why("no ASCAP work under this title, left out for now (GD, 2026-11-29: 'yes to all')"); continue; }
   const list = [...found.values()];
   const gpmPublished = list.every((w) => w.parties.some((p) => p.role === "E" && /GPUTNAM MUSIC LLC/i.test(p.name)));
   if (!gpmPublished) { why("the ASCAP work does not name G Putnam Music as publisher"); continue; }

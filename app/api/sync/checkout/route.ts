@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
  *
  * TRIAL_NEEDS_CARD decides whether a card is asked for at the start. It is false here, so a supervisor
  * can start the free month without one, and the trial simply ends if no card is ever added -- nobody is
- * charged by surprise ("NOTHING IS EVER FORCED IN GPMx"). This is a choice for GD; flip it to true to ask
+ * charged by surprise ("NOTHING IS EVER FORCED IN GPMx"). GD, 2026-11-29: "yes to all" -- no card needed for the free month. Flip it to true to ask
  * for a card up front.
  */
 const TRIAL_NEEDS_CARD = false;

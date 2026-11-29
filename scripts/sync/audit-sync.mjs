@@ -115,6 +115,26 @@ for (const f of CODE.filter((f) => /\.tsx$/.test(f))) {
 }
 for (const t of cat.tracks) for (const s of t.sections) if (INTERNAL.test(s.label)) fail(`catalog track ${t.id} section label "${s.label}" is internal letters.`);
 
+/* 5b. /mip and /supe are retired (GD, 2026-11-29: "yes to all"): redirected to /sync, their pages gone, the
+   old /mip passcode nowhere in the repository. */
+const nc = exists('next.config.ts') ? read('next.config.ts') : '';
+for (const p of ['/mip', '/supe']) {
+  if (!new RegExp(`source:\\s*"${p}",\\s*destination:\\s*"/sync",\\s*permanent:\\s*true`).test(nc)) fail(`next.config.ts must redirect ${p} to /sync, permanently.`);
+  if (exists(`app${p}/page.tsx`)) fail(`app${p}/page.tsx is back. ${p} is retired and redirects to /sync.`);
+}
+const OLD = ['gpm', 'pro', '26'].join(''); // spelled in pieces so this guard does not itself carry it
+const SKIP = new Set(['node_modules', '.next', '.git', 'public', 'test-results']);
+(function scan(dir) {
+  for (const e of fs.readdirSync(path.join(root, dir), { withFileTypes: true })) {
+    if (SKIP.has(e.name)) continue;
+    const p = dir === '.' ? e.name : `${dir}/${e.name}`;
+    if (e.isDirectory()) { scan(p); continue; }
+    if (!/\.(tsx?|jsx?|mjs|cjs|md|json|txt|sh|html|ya?ml|env|example)$/i.test(e.name)) continue;
+    if (fs.statSync(path.join(root, p)).size > 5_000_000) continue;
+    if (read(p).toLowerCase().includes(OLD)) fail(`${p} carries the retired /mip passcode.`);
+  }
+})('.');
+
 /* 6. His prices */
 const plans = exists('lib/sync/plans.ts') ? read('lib/sync/plans.ts') : '';
 for (const [key, mo, yr] of [['solo', 29, 290], ['team', 79, 790], ['studio', 199, 1990]]) {
