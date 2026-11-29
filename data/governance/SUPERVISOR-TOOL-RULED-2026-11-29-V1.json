@@ -42,5 +42,9 @@
     "plan_switching": "Stripe's own billing page cannot switch between inline prices, so plan and monthly/yearly changes are on /sync/account (owner only). Stripe's page keeps card, invoices and cancel.",
     "billing_page": "Configured through the Stripe API on first use (lib/sync/billing.ts ensurePortal). On 2026-11-29 the live account had no billing-page configuration at all.",
     "sign_in": "No Supabase emailed link: on 2026-11-29 Supabase Auth on this project had no users, its Site URL was the default http://localhost:3000 and gputnammusic.com was not an allowed redirect, and no mail service exists. Sign-in is a signed cookie set by finishing checkout, by an owner's join link, or by a link made on another signed-in device (lib/sync/session.ts). Lost every device: scripts/sync/issue-sign-in-link.mjs, answered from reachus@."
+  },
+  "menu_renamed_2026_11_29": {
+    "his_words": "yes, rename it.",
+    "what": "The site menu item \"MIP1\" (header and mobile menu, components/Header.tsx) now reads \"For Music Supervisors\" and links straight to /sync. The footer carried no MIP1 menu item. Nothing else changed: the \"MIP1 Recognition Form\" links on /heroes, /tt and BraveEaglePromo and the footer tagline are untouched."
   }
 }
