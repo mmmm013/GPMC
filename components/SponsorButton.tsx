@@ -3,8 +3,8 @@
 import React from 'react';
 
 export default function SponsorButton() {
-  // LINK FIXED: Kleigh SponsorCubs Payment Link
-  const STRIPE_LINK = "https://buy.stripe.com/4gM14n4KD8Zg1zI8Z09IQ03";
+  // Pride ($5/mo = Joey) is sold by /join through /api/create-subscription, in the account GD can reach.
+  const STRIPE_LINK = "/join";
 
   return (
     <div className="flex flex-col items-center justify-center py-8 bg-neutral-900/50 rounded-xl backdrop-blur-sm mx-4 my-8">
@@ -16,9 +16,7 @@ export default function SponsorButton() {
       </p>
 
       <a 
-        href={STRIPE_LINK} 
-        target="_blank" 
-        rel="noopener noreferrer"
+        href={STRIPE_LINK}
         className="
           px-8 py-3 rounded-full 
           bg-gradient-to-r from-yellow-500 to-orange-500 

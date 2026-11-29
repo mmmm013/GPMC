@@ -51,8 +51,7 @@ export default function Header() {
           
           {/* STRIPE JOIN BUTTON */}
           <a 
-            href="https://buy.stripe.com/4gM14n4KD8Zg1zI8ZO9IQ03" 
-            target="_blank"
+            href="/join"
             className="bg-amber-500 hover:bg-amber-600 text-black font-bold py-2 px-6 rounded-full transition-transform hover:scale-105 shadow-lg shadow-amber-500/20"
           >
             JOIN THE PRIDE ($5/mo)
