@@ -145,13 +145,16 @@ const INTERNAL_BOT_PATTERNS: RegExp[] = [
 // SECURITY HEADERS (OWASP / CIS hardened set)
 // ---------------------------------------------------------------------------
 
-function securityHeaders(): Record<string, string> {
+/* The music supervisor tool's speak-to-search needs the microphone, on /sync only, for this site itself
+   (GD, 2026-11-29). Everywhere else it stays off. The browser hears it; nothing is recorded or kept. */
+function securityHeaders(path = ''): Record<string, string> {
+  const mic = path === '/sync' || path.startsWith('/sync/') ? 'microphone=(self)' : 'microphone=()';
   return {
     'X-Frame-Options': 'SAMEORIGIN',
     'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
-    'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(self)',
+    'Permissions-Policy': `camera=(), ${mic}, geolocation=(), payment=(self)`,
     'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
     'Cross-Origin-Resource-Policy': 'same-site',
     'Content-Security-Policy': [
@@ -280,7 +283,7 @@ export function proxy(req: NextRequest) {
   if (blocked) {
     response.headers.set('X-Bot-Class', 'blocked-bypass');
   }
-  for (const [key, value] of Object.entries(securityHeaders())) {
+  for (const [key, value] of Object.entries(securityHeaders(path))) {
     response.headers.set(key, value);
   }
   if (botClass !== 'unknown') {
