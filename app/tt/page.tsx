@@ -36,7 +36,7 @@ export default function TaleTellPage() {
       <BraveEaglePromo
         links={[
           { href: '/heroes', label: 'Back to Heroes' },
-          { href: '/mip', label: 'MIP1 Recognition Form' },
+          { href: '/heroes/recognition', label: 'Recognize a hero' },
           { href: '/uru', label: 'URU Playlists' },
           { href: '/gift', label: 'Gift Support' },
         ]}
