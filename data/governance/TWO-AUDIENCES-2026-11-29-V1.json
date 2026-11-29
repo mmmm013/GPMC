@@ -1,0 +1,40 @@
+{
+  "ruling": "TWO-AUDIENCES",
+  "on": "2026-11-29",
+  "by": "GD",
+  "his_words": "I had an MIP1, which was supposed to be nurses, doctors, police, ambulance, whatever. And then MIP2 was supposed to be music supervisors. We need to distinguish these two audiences right now.",
+  "audiences": {
+    "MIP1": {
+      "who": "Heroes: nurses, doctors, police, ambulance -- first responders and medical heroes (and, on the existing /heroes page, military and educators).",
+      "shown_as": "For Heroes",
+      "home": "/heroes, and its recognition form /heroes/recognition"
+    },
+    "MIP2": {
+      "who": "Music supervisors.",
+      "shown_as": "For Music Supervisors",
+      "home": "/sync (the music supervisor tool; data/governance/SUPERVISOR-TOOL-RULED-2026-11-29-V1.json)"
+    }
+  },
+  "letters": "MIP, MIP1 and MIP2 are never expanded on any page and never guessed at. A buyer-facing page uses the plain words above. (An old commit message, 533d928 of 2026-01-15, reads 'MIP = Music & Medical Industry Pros'; it is recorded here as found, not adopted. Ask GD.)",
+  "what_was_found_2026_11_29": {
+    "mip_page": "/mip was never a recognition form. From 2026-01-15 it was a passcode-gated catalog with a Download button, first for 'Music Supervisors & Medical Heroes', later music only (a sync licensing console). It was retired to /sync on 2026-11-29.",
+    "recognition_links": "The 'MIP1 Recognition Form' links on /heroes, /tt and the Brave Eagle promo (added 2026-04-05) all opened that /mip page, never a form.",
+    "the_real_form": "The 'Share a Hero Story' form on /heroes (from 2026-04-03) asked for your name, the hero's name, a category and their story, then said 'Your Hero story has been received' -- and saved nothing (its code read 'Future: POST to Supabase stories table'). Stories sent between 2026-04-03 and 2026-11-29 were not kept and cannot be recovered."
+  },
+  "done_2026_11_29": [
+    "/heroes/recognition: 'Recognize a hero', the same four answers, saved to public.hero_recognitions (gputnammusic.com's database), people only, nothing published.",
+    "Every 'MIP1 Recognition Form' link now reads 'Recognize a hero' and opens /heroes/recognition.",
+    "/heroes no longer shows 'MIP1' or the one-stop sync line: its eyebrow reads 'For Heroes', and 'The MIP1 stream' in the featured story reads 'The Heroes stream'.",
+    "The broken inline form on /heroes became a button to the new page."
+  ],
+  "guard": "scripts/audit-heroes-and-supervisors-apart.mjs (npm prebuild)",
+  "heroes_form_runs_on_trust": {
+    "his_words": "generally we go on a trust system for heroes, and typically they'll have a business address, but sometimes there may be [circumstances] that won't allow it. I mean, most people are not going to lie about something like that anyway.",
+    "means": [
+      "No ID upload, no badge photo, no verification step.",
+      "A work address (station, hospital, department) is optional, with the line \"If you can't share a work address, that's okay.\"",
+      "Only what is needed is asked: your name, the hero's name, who they are, where they work (optional), their story.",
+      "Nothing anyone enters is shown publicly."
+    ]
+  }
+}

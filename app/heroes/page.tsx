@@ -1,5 +1,5 @@
 'use client';
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -52,28 +52,20 @@ He built a family, built a legacy, and never once asked for recognition. But we 
 will. This platform — this whole music catalog — carries his spirit forward. Every song is a small
 monument to people like him: those who served so others could simply live.
 
-G Putnam Music is named in his memory. The MIP1 stream is his stream. Every Hero we recognize here
+G Putnam Music is named in his memory. The Heroes stream is his stream. Every Hero we recognize here
 walks in his footsteps.`,
   pillars: ['Active Duty', 'Veteran'],
 };
 
 export default function HeroesPage() {
-  const [form, setForm] = useState({ name: '', hero: '', category: '', story: '' });
-  const [submitted, setSubmitted] = useState(false);
   const veteransDay = useVeteransDayOpen();
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    // Future: POST to Supabase stories table
-    setSubmitted(true);
-  };
 
   return (
     <div className="min-h-screen bg-black text-white font-sans">
       <Header />
       <BraveEaglePromo
         links={[
-          { href: '/mip', label: 'MIP1 Recognition Form' },
+          { href: '/heroes/recognition', label: 'Recognize a hero' },
           { href: '/gift', label: 'Gift Support' },
         ]}
       />
@@ -111,7 +103,7 @@ export default function HeroesPage() {
 
         {/* PAGE HEADER */}
         <p className="mb-2 text-sm tracking-[0.25em] text-amber-400 uppercase">
-          One-Stop Original Sync & Streaming OS — MIP1 Priority Stream
+          For Heroes
         </p>
         <h1 className="text-5xl font-extrabold mb-3 tracking-tighter">
           HERO RECOGNITION
@@ -136,10 +128,11 @@ export default function HeroesPage() {
           <div className="text-base leading-relaxed opacity-85 whitespace-pre-line">{GRANDPA_STORY.body}</div>
 
           <div className="mt-8 flex flex-wrap gap-4">
-            <Link href="/mip">
-              <button className="px-6 py-2 border border-amber-400 text-amber-400 font-bold hover:bg-amber-400 hover:text-black transition-colors uppercase text-sm tracking-widest">
-                MIP1 Recognition Form
-              </button>
+            <Link
+              href="/heroes/recognition"
+              className="px-6 py-2 border border-amber-400 text-amber-400 font-bold hover:bg-amber-400 hover:text-black transition-colors uppercase text-sm tracking-widest"
+            >
+              Recognize a hero
             </Link>
           </div>
         </div>
@@ -162,85 +155,17 @@ export default function HeroesPage() {
           ))}
         </div>
 
-        {/* SHARE YOUR HERO STORY FORM */}
+        {/* RECOGNIZE A HERO. The story form that sat here said "received" and kept nothing; it now has its own
+            page, which saves each story (GD, 2026-11-29: the heroes audience apart from music supervisors). */}
         <div className="bg-zinc-900 rounded-2xl p-8 border border-zinc-700 shadow-2xl">
           <h2 className="text-2xl font-black uppercase tracking-widest mb-2">Share a Hero Story</h2>
-          <p className="text-sm opacity-60 mb-6">
-            Honor someone who served. Your story can inspire others and live in your personal GPM Brand Space.
-          </p>
-
-          {submitted ? (
-            <div className="text-center py-8">
-              <p className="text-2xl font-black text-amber-400 mb-2">Thank You. ⭐</p>
-              <p className="opacity-70 mb-6">Your Hero story has been received. We review every submission with care.</p>
-              <button
-                onClick={() => { setSubmitted(false); setForm({ name: '', hero: '', category: '', story: '' }); }}
-                className="px-6 py-2 border border-amber-400 text-amber-400 font-bold hover:bg-amber-400 hover:text-black transition-colors uppercase text-sm"
-              >
-                Share Another Story
-              </button>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-              <div className="grid md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-widest opacity-60 mb-1">Your Name</label>
-                  <input
-                    required
-                    value={form.name}
-                    onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    placeholder="Your name (or 'Anonymous')"
-                    className="w-full bg-black/50 border border-zinc-700 p-3 rounded-lg text-white focus:outline-none focus:border-amber-400"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold uppercase tracking-widest opacity-60 mb-1">Hero&apos;s Name</label>
-                  <input
-                    required
-                    value={form.hero}
-                    onChange={(e) => setForm({ ...form, hero: e.target.value })}
-                    placeholder="Who are you honoring?"
-                    className="w-full bg-black/50 border border-zinc-700 p-3 rounded-lg text-white focus:outline-none focus:border-amber-400"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-widest opacity-60 mb-1">Hero Category</label>
-                <select
-                  required
-                  value={form.category}
-                  onChange={(e) => setForm({ ...form, category: e.target.value })}
-                  className="w-full bg-black/50 border border-zinc-700 p-3 rounded-lg text-white focus:outline-none focus:border-amber-400"
-                >
-                  <option value="">Select a category...</option>
-                  <option value="military">Military Marvels — Active Duty / Veteran</option>
-                  <option value="medical">ER / ICU / Oncology Angel</option>
-                  <option value="educator">Sovereign Mentor — Teacher / Educator</option>
-                  <option value="other">Other Hero</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold uppercase tracking-widest opacity-60 mb-1">Their Story</label>
-                <textarea
-                  required
-                  rows={6}
-                  value={form.story}
-                  onChange={(e) => setForm({ ...form, story: e.target.value })}
-                  placeholder="Tell us about this person. What did they do? Why do they matter?"
-                  className="w-full bg-black/50 border border-zinc-700 p-3 rounded-lg text-white focus:outline-none focus:border-amber-400 resize-none"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="self-start mt-2 bg-amber-500 text-black px-8 py-3 rounded-full font-black uppercase tracking-widest hover:bg-amber-400 transition-colors shadow-lg"
-              >
-                Submit Hero Story
-              </button>
-            </form>
-          )}
+          <p className="text-sm opacity-70 mb-6">Honor someone who served. Tell us who they are and what they did.</p>
+          <Link
+            href="/heroes/recognition"
+            className="inline-block bg-amber-500 text-black px-8 py-3 rounded-full font-black uppercase tracking-widest hover:bg-amber-400 transition-colors shadow-lg"
+          >
+            Recognize a hero
+          </Link>
         </div>
 
       </div>

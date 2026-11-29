@@ -13,7 +13,7 @@ type BraveEaglePromoProps = {
 };
 
 const DEFAULT_LINKS: PromoLink[] = [
-  { href: '/mip', label: 'MIP1 Recognition Form' },
+  { href: '/heroes/recognition', label: 'Recognize a hero' },
   { href: '/uru', label: 'URU Playlists' },
   { href: '/tt', label: 'TT Tale Tell' },
   { href: '/gift', label: 'Gift Support' },
