@@ -16,7 +16,6 @@ export const metadata: Metadata = {
   openGraph: {
     title: "G Putnam Music",
     description: "G Putnam Music: songs to hear, and HUGs to send.",
-    url: "https://www.gputnammusic.com",
     siteName: "G Putnam Music",
     type: "website",
     images: [{ url: "/share/og.png", width: 1200, height: 630, alt: "G Putnam Music: songs to hear, and HUGs to send." }],
