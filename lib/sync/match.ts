@@ -193,7 +193,57 @@ export function piecesFor(t: CatalogTrack, length: Length): Piece[] {
     });
 }
 
-export type Query = { text?: string; moods?: string[]; length?: Length; moment?: boolean };
+/**
+ * MUSIC FIRST ("no vocals at the start"): pieces that open on music where nobody sings -- an instrumental
+ * stretch alone, or an instrumental stretch running straight into the section after it, ending on that
+ * section's own measured edge. The start is inside music already measured vocal-free and the end is a
+ * measured edge, so no new cut lands in a voice.
+ */
+export function musicFirstPieces(t: CatalogTrack, length: Length): Piece[] {
+  const secs = t.sections;
+  const where = { opening: 'Music', between: 'Music between sections', ending: 'Music at the end' } as const;
+  const all: Piece[] = [];
+  for (const s of t.instrumental) {
+    all.push({ kind: 'instrumental', label: `${where[s.where]}, no singing`, first_line: null, start: s.start, end: s.end, length: +(s.end - s.start).toFixed(2) });
+    const j = secs.findIndex((x) => x.start >= s.end - 0.5 && x.start - s.end <= 2.5);
+    if (j < 0) continue;
+    for (let k = j; k < secs.length && k < j + 3; k++) {
+      if (k > j && secs[k].start < secs[k - 1].end) break;
+      if (!secs[k].end_ok) continue;
+      all.push({
+        kind: 'run',
+        label: `${where[s.where]}, then ${k === j ? secs[j].label : `${secs[j].label} to ${secs[k].label}`}`,
+        first_line: secs[j].first_line,
+        start: s.start,
+        end: secs[k].end,
+        length: +(secs[k].end - s.start).toFixed(2),
+      });
+    }
+  }
+  if (!length || length === 'full') return all;
+  const [lo, hi] = lengthRange(length.seconds);
+  const fit = all.filter((p) => p.length >= lo && p.length <= hi);
+  /* An instrumental stretch longer than asked is played from its start for the length asked: still music only. */
+  const trimmed = all
+    .filter((p) => p.kind === 'instrumental' && p.length > hi)
+    .map((p) => ({ ...p, end: +(p.start + length.seconds).toFixed(2), length: length.seconds }));
+  return [...fit, ...trimmed].sort((a, b) => Math.abs(a.length - length.seconds) - Math.abs(b.length - length.seconds));
+}
+
+/* Words for tempo, read against the catalogue's own Tempo tags. */
+export const FASTER = ['uptempo', 'fast', 'upbeat', 'energetic', 'driving'];
+export const SLOWER = ['slow', 'downtempo', 'midtempo', 'calm', 'mellow'];
+
+export type Query = {
+  text?: string;
+  moods?: string[];
+  length?: Length;
+  moment?: boolean;
+  /** Tag words a song must NOT carry ("not sad", "no country"). */
+  exclude?: string[];
+  /** Pieces that open on music, with no singing at the start. */
+  musicFirst?: boolean;
+};
 
 export function search(tracks: CatalogTrack[], scenarios: Scenario[], q: Query, limit = 40): { results: Result[]; length: Length; reached: string[] } {
   let text = String(q.text ?? '').slice(0, 500);
@@ -210,7 +260,12 @@ export function search(tracks: CatalogTrack[], scenarios: Scenario[], q: Query, 
   for (const s of reached) for (const tag of s.tags) scenarioTags.add(tag.toLowerCase());
 
   const results: Result[] = [];
+  const exclude = (q.exclude ?? []).map((x) => x.toLowerCase()).filter(Boolean);
   for (const t of tracks) {
+    if (exclude.length) {
+      const tags = [...t.tags.mood, ...t.tags.themes, ...t.tags.genre, ...t.tags.tempo, ...t.tags.vocals];
+      if (exclude.some((w) => tags.some((tag) => hasWord(tag, w) || tag.toLowerCase() === w))) continue;
+    }
     const tm = t.tags.mood.map((x) => x.toLowerCase());
     if (moods.length && !moods.some((m) => tm.includes(m))) continue;
     let score = moods.filter((m) => tm.includes(m)).length * 3;
@@ -232,7 +287,8 @@ export function search(tracks: CatalogTrack[], scenarios: Scenario[], q: Query, 
     }
     // Words were typed and none of them reached this song: it is not a result.
     if ((terms.length || reached.length) && score <= 0) continue;
-    const pieces = piecesFor(t, length);
+    const pieces = q.musicFirst && length !== 'full' ? musicFirstPieces(t, length) : piecesFor(t, length);
+    if (q.musicFirst && length !== 'full' && !pieces.length) continue;
     if (length && length !== 'full' && !pieces.length) continue;
     results.push({
       id: t.id,

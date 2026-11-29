@@ -138,6 +138,23 @@ const SKIP = new Set(['node_modules', '.next', '.git', 'public', 'test-results']
   }
 })('.');
 
+/* 5c. Speak to search and talk it through (GD, 2026-11-29: "audio, command, and chat like we're doing for
+   them"). k-kut's mic rules hold here too: tap only, never continuous, the beginner line, the privacy line,
+   a typed fallback, no recording. Chat is Team and Studio; it finds music and never makes it. */
+const mic = exists('components/sync/SyncMic.tsx') ? stripComments(read('components/sync/SyncMic.tsx')) : '';
+if (!mic) fail('components/sync/SyncMic.tsx is missing: no speak-to-search.');
+if (/continuous\s*=\s*true|MediaRecorder|getUserMedia/.test(mic)) fail('components/sync/SyncMic.tsx listens continuously or records audio. Tap only; nothing recorded.');
+if (!/r\.continuous = false;/.test(mic)) fail('components/sync/SyncMic.tsx must set continuous = false.');
+for (const line of ['Say what you want.', 'Your browser hears it. Nothing is recorded or kept.']) if (!mic.includes(line)) fail(`components/sync/SyncMic.tsx lost "${line}".`);
+if (!/onType\(\)/.test(mic)) fail('components/sync/SyncMic.tsx must fall back to typing where a browser cannot listen.');
+const finder = exists('components/sync/Finder.tsx') ? read('components/sync/Finder.tsx') : '';
+if (!/<SyncMic\b/.test(finder)) fail('components/sync/Finder.tsx no longer shows the mic: every plan gets it.');
+const chatRoute = exists('app/api/sync/chat/route.ts') ? stripComments(read('app/api/sync/chat/route.ts')) : '';
+if (!/if \(!g\.v\.plan\?\.findTheMoment\) return json\(\{ error: 'team_and_studio' \}, 403\)/.test(chatRoute)) fail('app/api/sync/chat/route.ts must be Team and Studio only.');
+if (/anthropic|openai|generate|synth|render|ffmpeg/i.test(chatRoute + (exists('lib/sync/chat.ts') ? stripComments(read('lib/sync/chat.ts')) : ''))) fail('the chat may only search the catalog; it never makes or changes music.');
+const px = exists('proxy.ts') ? read('proxy.ts') : '';
+if (!/path === '\/sync' \|\| path\.startsWith\('\/sync\/'\) \? 'microphone=\(self\)' : 'microphone=\(\)'/.test(px)) fail('proxy.ts must allow the microphone on /sync only.');
+
 /* 6. His prices */
 const plans = exists('lib/sync/plans.ts') ? read('lib/sync/plans.ts') : '';
 for (const [key, mo, yr] of [['solo', 29, 290], ['team', 79, 790], ['studio', 199, 1990]]) {

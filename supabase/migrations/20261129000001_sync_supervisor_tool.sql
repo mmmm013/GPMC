@@ -92,9 +92,16 @@ create table if not exists public.sync_sign_in_links (
 );
 alter table public.sync_sign_in_links enable row level security;
 
--- License requests and custom pulls are queued to reachus@gputnammusic.com through the existing outbox.
--- Its kind check (k-kut's migrations) is widened by these two kinds; every kind already allowed stays.
-alter table public.email_outbox_v1 drop constraint if exists email_outbox_v1_kind_check;
-alter table public.email_outbox_v1 add constraint email_outbox_v1_kind_check
-  check (kind = any (array['buyer_receipt_element', 'buyer_receipt_video', 'buyer_receipt_atmosphere', 'save_the_date_reminder',
-                           'anniversary_invite', 'anniversary_delivery', 'sync_license_request', 'sync_custom_pull']));
+-- License requests and custom pulls are queued to reachus@gputnammusic.com through the outbox, where this
+-- database has one (k-kut's project does; gputnammusic.com's own project, tlbqzzhhypixfbejoucr, does not, and
+-- there the request is stored in sync_license_requests only). Its kind check is widened by these two kinds;
+-- every kind already allowed stays.
+do $$
+begin
+  if to_regclass('public.email_outbox_v1') is not null then
+    alter table public.email_outbox_v1 drop constraint if exists email_outbox_v1_kind_check;
+    alter table public.email_outbox_v1 add constraint email_outbox_v1_kind_check
+      check (kind = any (array['buyer_receipt_element', 'buyer_receipt_video', 'buyer_receipt_atmosphere', 'save_the_date_reminder',
+                               'anniversary_invite', 'anniversary_delivery', 'sync_license_request', 'sync_custom_pull']));
+  end if;
+end $$;

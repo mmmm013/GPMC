@@ -10,7 +10,9 @@ export const dynamic = 'force-dynamic';
  *
  * Licenses are always quoted separately by GD, per use. The subscription buys access and speed, never
  * rights. So this only RECORDS the request and tells G Putnam Music: it is stored in
- * sync_license_requests and queued in email_outbox_v1 to reachus@gputnammusic.com. The outbox sender
+ * sync_license_requests and queued in email_outbox_v1 to reachus@gputnammusic.com, where the database has
+ * one. gputnammusic.com's own database (tlbqzzhhypixfbejoucr) has none as of 2026-11-29, so there the
+ * stored row is the only record until a sender reads sync_license_requests (status 'new'). The outbox sender
  * writes from reachus@ and copies GD's own mailbox on the CC line (k-kut lib/buyerEmails.ts); his own
  * address is never shown to the supervisor. Studio requests are marked PRIORITY.
  * No letter is sent to the supervisor from here: wording to a customer needs GD's yes.

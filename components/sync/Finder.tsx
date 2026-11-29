@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePlayer } from './SyncPlayer';
 import SaveButton from './SaveButton';
+import SyncMic from './SyncMic';
+import SyncChat from './SyncChat';
 import { aboutLength, clock, lengthRange, parseLength, words, type Length, type Result } from '@/lib/sync/match';
 
 /**
@@ -30,6 +32,8 @@ export default function Finder({ moods, findTheMoment }: { moods: string[]; find
   const [busy, setBusy] = useState(false);
   const player = usePlayer();
   const seq = useRef(0);
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const [chat, setChat] = useState(false);
 
   const run = useCallback(
     async (q: { text: string; moods: string[]; length: Length }) => {
@@ -68,6 +72,20 @@ export default function Finder({ moods, findTheMoment }: { moods: string[]; find
     if (hit.length) setPicked((cur) => [...new Set([...cur, ...hit])]);
   };
 
+  /* Spoken words (every plan): "thirty seconds, warm, hopeful" sets How long and the mood buttons, and the
+     rest becomes the search. */
+  const onSpoken = (heard: string) => {
+    const p = parseLength(heard);
+    if (p.length) {
+      setLength(p.length);
+      setOther(p.length !== 'full' && keyOf(p.length) === 'other' ? String(p.length.seconds) : '');
+    }
+    const ws = words(p.rest);
+    const hit = moods.filter((m) => ws.includes(m.toLowerCase()));
+    if (hit.length) setPicked((cur) => [...new Set([...cur, ...hit])]);
+    setText(findTheMoment ? heard : ws.filter((w) => !hit.some((m) => m.toLowerCase() === w)).join(' '));
+  };
+
   const toggleMood = (m: string) => setPicked((cur) => (cur.includes(m) ? cur.filter((x) => x !== m) : [...cur, m]));
   const lk = keyOf(length);
 
@@ -76,14 +94,28 @@ export default function Finder({ moods, findTheMoment }: { moods: string[]; find
       <label htmlFor="sync-q" className="mt-6 block text-sm font-bold uppercase tracking-[0.2em] text-[#5D4037]">
         {findTheMoment ? 'Find me the moment' : 'Search'}
       </label>
-      <input
-        id="sync-q"
-        value={text}
-        onChange={(e) => onType(e.target.value)}
-        placeholder={findTheMoment ? 'Describe the scene: “30 seconds, warm, hopeful, they finally come home”' : 'A word, a mood, a title'}
-        className="mt-2 w-full rounded-2xl border border-[#8B4513]/30 bg-white px-4 py-4 text-lg shadow-sm"
-      />
-      {!findTheMoment && <p className="mt-1 text-xs text-[#5D4037]">Describing a whole scene in words is part of Team and Studio.</p>}
+      <div className="mt-2 flex items-center gap-2">
+        <input
+          id="sync-q"
+          ref={inputRef}
+          value={text}
+          onChange={(e) => onType(e.target.value)}
+          placeholder={findTheMoment ? 'Describe the scene: “30 seconds, warm, hopeful, they finally come home”' : 'A word, a mood, a title'}
+          className="min-w-0 flex-1 rounded-2xl border border-[#8B4513]/30 bg-white px-4 py-4 text-lg shadow-sm"
+        />
+        <SyncMic onHeard={onSpoken} onType={() => inputRef.current?.focus()} onStop={player.stop} />
+      </div>
+      {findTheMoment ? (
+        <button type="button" onClick={() => setChat(true)} className="mt-2 inline-flex items-center gap-2 rounded-full bg-[#2C2418] px-4 py-2 text-sm font-black text-[#FFD54F]">
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+            <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
+          </svg>
+          Talk it through
+        </button>
+      ) : (
+        <p className="mt-1 text-xs text-[#5D4037]">Tap the mic and say it. Describing a whole scene, and talking it through, are part of Team and Studio.</p>
+      )}
+      {chat && <SyncChat onClose={() => setChat(false)} />}
 
       <div className="mt-4">
         <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#5D4037]">How long?</p>
