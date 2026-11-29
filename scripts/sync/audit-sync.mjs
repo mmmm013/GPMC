@@ -1,0 +1,137 @@
+#!/usr/bin/env node
+/**
+ * GUARD: the music supervisor tool (gputnammusic.com/sync). Runs before every build (npm prebuild).
+ *
+ *   1. THE SWITCH IS OFF BY DEFAULT. Only SYNC_TOOL=on turns it on; nothing in the repository sets it;
+ *      every /sync page and /api/sync route checks it.
+ *   2. NO DOWNLOAD PATH FOR SUPERVISORS. GD, 2026-09-25: "THERE CAN BE NO FUCKING DOWNLOAD OPTION EVER
+ *      SHOWING." A full file goes out only after a license is agreed, by GD, outside the tool.
+ *   3. NO SATELLITE TRACKS. GD-published songs only; a Satellite's songs never join (silos stay separate).
+ *   4. NO PUBLIC PHONE AND NO PRIVATE EMAIL. Only reachus@gputnammusic.com is shown (GD, 2026-10-27);
+ *      no phone number on a public surface (GD, 2026-10-14). The co-writer CMG is never named on a
+ *      display surface.
+ *   5. DISPLAY WORDS NEVER USE INTERNAL LETTERS (CLAUDE.md "Never displays").
+ *   6. THE PRICES ARE HIS: Solo 29 / Team 79 / Studio 199 a month; 290 / 790 / 1,990 a year; 30 days free.
+ *
+ * It reads files; it does not run the app. NOT CHECKED: what Stripe holds (scripts/sync/create-stripe-prices.mjs
+ * prints that), and the database (the migration is applied by hand).
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+
+const root = process.cwd();
+const problems = [];
+const fail = (m) => problems.push(m);
+const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
+const exists = (p) => fs.existsSync(path.join(root, p));
+function walk(dir) {
+  if (!exists(dir)) return [];
+  const out = [];
+  for (const e of fs.readdirSync(path.join(root, dir), { withFileTypes: true })) {
+    const p = `${dir}/${e.name}`;
+    if (e.isDirectory()) out.push(...walk(p));
+    else if (/\.(tsx?|mjs|js|json|sql|py)$/.test(e.name)) out.push(p);
+  }
+  return out;
+}
+const stripComments = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1').replace(/^\s*#.*$/gm, '');
+
+const CODE = [...walk('app/sync'), ...walk('app/api/sync'), ...walk('components/sync'), ...walk('lib/sync')];
+const DATA = ['data/sync/catalog.v1.json', 'data/sync/stream-edges.v1.json'];
+if (CODE.length < 10) fail(`only ${CODE.length} tool files found: the guard is looking in the wrong place (LLBP-004).`);
+for (const d of DATA) if (!exists(d)) fail(`${d} is missing.`);
+
+/* 1. The switch */
+const sw = exists('lib/sync/switch.ts') ? stripComments(read('lib/sync/switch.ts')) : '';
+if (!/return\s+process\.env\.SYNC_TOOL\s*===\s*'on'\s*;/.test(sw) || (sw.match(/return/g) ?? []).length !== 1) {
+  fail("lib/sync/switch.ts must be exactly `return process.env.SYNC_TOOL === 'on';` -- no default, no exception.");
+}
+const layout = exists('app/sync/layout.tsx') ? read('app/sync/layout.tsx') : '';
+if (!/if\s*\(!syncIsOn\(\)\)\s*notFound\(\)/.test(layout)) fail('app/sync/layout.tsx must 404 every /sync page while the switch is off.');
+for (const f of CODE.filter((f) => /\/route\.ts$/.test(f))) {
+  const s = read(f);
+  if (!/\bguard\(/.test(s) && !/syncIsOn\(\)/.test(s)) fail(`${f} answers without checking the switch.`);
+}
+for (const f of ['vercel.json', '.env', '.env.production', '.env.example', 'next.config.ts', 'package.json']) {
+  if (exists(f) && /SYNC_TOOL["'\s:=]+on\b/i.test(read(f))) fail(`${f} turns the switch on. It stays off until GD says so, and is turned on in Vercel only.`);
+}
+
+/* 2. No download path */
+for (const f of CODE) {
+  const s = stripComments(read(f));
+  if (/\bdownload\s*=|\bdownload\s*[{}]|<a[^>]*\sdownload[\s>]/i.test(s)) fail(`${f} has a download attribute.`);
+  if (/>[^<{]*\bdownload/i.test(s) || /['"`][^'"`]*\bDownload\b[^'"`]*['"`]/.test(s)) fail(`${f} shows the word Download to a supervisor.`);
+  if (/attachment/i.test(s)) fail(`${f} mentions an attachment disposition.`);
+  if (/buyDownloadUrl|song-download/i.test(s)) fail(`${f} carries the full-song download link.`);
+  if (/<audio[^>]*\scontrols(\s|=|>)/i.test(s)) fail(`${f} shows native audio controls, whose menu can offer a download.`);
+}
+const player = exists('components/sync/SyncPlayer.tsx') ? read('components/sync/SyncPlayer.tsx') : '';
+if (!/controlsList="nodownload/.test(player)) fail('components/sync/SyncPlayer.tsx: the audio element must carry controlsList="nodownload".');
+const stream = exists('app/api/sync/stream/route.ts') ? stripComments(read('app/api/sync/stream/route.ts')) : '';
+if (!/json\(\{\s*src\s*\}\)/.test(stream)) fail('app/api/sync/stream/route.ts must return the stream address and nothing else.');
+const cat = exists(DATA[0]) ? JSON.parse(read(DATA[0])) : { tracks: [], held_out: [] };
+if (/https?:\/\//i.test(JSON.stringify(cat.tracks))) fail('data/sync/catalog.v1.json carries an address. Songs stream through /api/sync/stream only.');
+
+/* 3. No Satellite tracks */
+const markers = exists('data/sync/satellite-markers.v1.json') ? JSON.parse(read('data/sync/satellite-markers.v1.json')) : null;
+if (!markers || !Array.isArray(markers.markers)) fail('data/sync/satellite-markers.v1.json is missing: the Satellite check would check nothing (LLBP-004).');
+const normTitle = (s) => String(s).toUpperCase().replace(/[’‘`]/g, "'").replace(/&/g, ' AND ').replace(/[^A-Z0-9]/g, '');
+const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
+const mk = new Set(markers?.markers ?? []);
+const allowedShared = new Set(markers?.gpm_titles_a_satellite_also_uses ?? []);
+const heldIds = new Set((cat.held_out ?? []).map((h) => h.id));
+for (const t of cat.tracks) {
+  if (t.silo !== 'gpm') fail(`catalog track ${t.id} is silo "${t.silo}": only G Putnam Music's own songs are here.`);
+  if (mk.has(sha(normTitle(t.title))) && !allowedShared.has(t.id)) fail(`catalog track ${t.id} carries a Satellite title.`);
+  if (heldIds.has(t.id)) fail(`catalog track ${t.id} is both held out and offered.`);
+  if (!t.ascap_work_ids?.length || t.publisher !== 'G Putnam Music (ASCAP)') fail(`catalog track ${t.id} has no ASCAP work: not shown as GPM-published.`);
+}
+if (!cat.tracks.length) fail('the catalog is empty.');
+
+/* 4. No phone, no private email, no co-writer name */
+const ALLOWED_EMAIL = new Set(['reachus@gputnammusic.com', 'you@studio.com', 'colleague@studio.com', 'preview@localhost']);
+const PHONE = /(?<![\d.])(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?!\d)/;
+for (const f of [...CODE, ...DATA, 'scripts/sync/create-stripe-prices.mjs']) {
+  if (!exists(f)) continue;
+  const s = read(f);
+  const m = s.match(PHONE);
+  if (m) fail(`${f} carries a phone number (${m[0]}).`);
+  for (const e of s.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|[A-Za-z0-9._%+-]+@localhost/g) ?? []) {
+    if (!ALLOWED_EMAIL.has(e.toLowerCase())) fail(`${f} shows ${e}. Only reachus@gputnammusic.com is shown publicly.`);
+  }
+  if (/\bgunn\b|itsclaygunn|clayton michael|michael clay/i.test(stripComments(s)) && f !== 'data/sync/stream-edges.v1.json') fail(`${f} names the co-writer CMG on a display surface.`);
+  if (/music\s*maykers/i.test(s)) fail(`${f} shows Music Maykers. Always and only G Putnam Music.`);
+}
+
+/* 5. Display words */
+const INTERNAL = /\b(HUGs?|TUGs?|BUGs?|SWSPs?|MGSs?|BLKs?|KUTs?|K-KUT|KKs?|PIX|IN-PIX|INO-PIX|INSTROs?|SUPES|MIP2?|FMs?|KKr|CC|NUGs?|MEANTs?)\b/;
+for (const f of CODE.filter((f) => /\.tsx$/.test(f))) {
+  const s = stripComments(read(f));
+  for (const lit of s.match(/>[^<>{}]+<|'[^'\n]*'|"[^"\n]*"|`[^`\n]*`/g) ?? []) {
+    const m = lit.match(INTERNAL);
+    if (m) fail(`${f} shows internal letters "${m[0]}" in: ${lit.slice(0, 80)}`);
+  }
+}
+for (const t of cat.tracks) for (const s of t.sections) if (INTERNAL.test(s.label)) fail(`catalog track ${t.id} section label "${s.label}" is internal letters.`);
+
+/* 6. His prices */
+const plans = exists('lib/sync/plans.ts') ? read('lib/sync/plans.ts') : '';
+for (const [key, mo, yr] of [['solo', 29, 290], ['team', 79, 790], ['studio', 199, 1990]]) {
+  const re = new RegExp(`key:\\s*'${key}'[\\s\\S]*?monthly:\\s*${mo},\\s*yearly:\\s*${yr},`);
+  if (!re.test(plans)) fail(`lib/sync/plans.ts: ${key} must be $${mo}/month and $${yr}/year (GD, 2026-11-29).`);
+}
+if (!/TRIAL_DAYS = 30;/.test(plans)) fail('lib/sync/plans.ts: every plan starts with a 30-day free trial.');
+const script = exists('scripts/sync/create-stripe-prices.mjs') ? read('scripts/sync/create-stripe-prices.mjs') : '';
+for (const n of ['month: 2900, year: 29000', 'month: 7900, year: 79000', 'month: 19900, year: 199000']) if (!script.includes(n)) fail(`scripts/sync/create-stripe-prices.mjs lost "${n}".`);
+if (!/process\.argv\.includes\('--yes'\)/.test(script)) fail('scripts/sync/create-stripe-prices.mjs must create nothing without --yes.');
+
+console.log('\nMUSIC SUPERVISOR TOOL -- switch off by default, no download, GPM songs only, no phone or private email');
+console.log(`  files checked ........ ${CODE.length} tool files, ${DATA.length} data files`);
+console.log(`  catalog .............. ${cat.tracks.length} songs, ${(cat.held_out ?? []).length} held out, ${markers?.markers?.length ?? 0} Satellite markers`);
+if (problems.length) {
+  console.error(`\n  FAIL -- ${problems.length} problem(s):`);
+  for (const p of problems) console.error(`  - ${p}`);
+  process.exit(1);
+}
+console.log('  PASS\n');

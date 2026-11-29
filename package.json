@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/sync/audit-sync.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "echo \"lint skipped: next lint is not supported in this Next.js version; build/type-check CI remains active\"",
@@ -25,7 +26,10 @@
     "deploy:flagship:prod": "DEPLOY_CONFIRM=gputnammusic.com bash scripts/deploy-flagship.sh",
     "deploy:kkut:prod": "DEPLOY_CONFIRM=k-kut.com bash scripts/deploy-k-kut.sh",
     "deploy:hygiene": "bash scripts/check-deploy-hygiene.sh",
-    "seasonal:audit": "node scripts/audit-seasonal-calendar.mjs"
+    "seasonal:audit": "node scripts/audit-seasonal-calendar.mjs",
+    "sync:audit": "node scripts/sync/audit-sync.mjs",
+    "sync:catalog": "node scripts/sync/build-catalog.mjs --kkut ../k-kut",
+    "sync:stripe-prices": "node scripts/sync/create-stripe-prices.mjs"
   },
   "dependencies": {
     "@simplewebauthn/browser": "^13.3.0",
