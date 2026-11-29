@@ -37,7 +37,7 @@ async function tracks(): Promise<Feed> {
 export default async function ListenPage() {
   const { tracks: list, onRequest, playlists } = await tracks();
   return (
-    <main className="min-h-screen bg-[#FFF0F5] text-[#2C2418]">
+    <main className="min-h-screen bg-[#F5E6D3] text-[#2C2418]">
       <Header />
       <section className="mx-auto max-w-3xl px-4 py-10">
         <h1 className="text-4xl font-black uppercase tracking-tight text-[#8B4513] md:text-6xl">Listen</h1>
