@@ -1,0 +1,7130 @@
+{
+ "schema_version": "GPM_SYNC_STREAM_EDGES_V1",
+ "measured_on": "2026-11-29",
+ "edge_rule": "k-kut scripts/kkr/vtp_edges.py element_edges (the #466 rule), run on the stream file itself",
+ "instrumental_rule": "music between sections, 0.65s after a voice leaves and 0.45s before one arrives, at least 4.0s, with under 2% of frames at half the song's vocal level",
+ "tracks": {
+  "3c53156d4e34": {
+   "stl_track_id": "161322897",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 261.15
+  },
+  "783710790b08": {
+   "stl_track_id": "105529524",
+   "duration_sec": 196.05,
+   "fit": {
+    "best_shift_sec": -0.1,
+    "score_at_zero": 1.796,
+    "best_score": 1.796,
+    "median_score": 1.152
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.080475,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "Walkin\u2019 side-by-side like in a dance",
+     "last_line": "Since the 1st time he saw her walk through that door",
+     "start": 11.9,
+     "end": 50.82,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "It's a picture of true love - deservin' framin'",
+     "last_line": "Tip my hat -  I want love like that",
+     "start": 55.0,
+     "end": 108.57,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "The promise isn\u2019t present",
+     "last_line": "...Really live",
+     "start": 109.54,
+     "end": 126.65,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "It's a picture of true love - deservin' framin'",
+     "last_line": "Tip my hat -  I want love like that",
+     "start": 128.27,
+     "end": 169.36,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "OUTRO",
+     "first_line": "I wanna love",
+     "last_line": "I wanna love like that",
+     "start": 172.4,
+     "end": 191.12,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "4db4f5e6c35b": {
+   "stl_track_id": "163850565",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 229.5
+  },
+  "fa115f93d649": {
+   "stl_track_id": "175177650",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 163.58
+  },
+  "28f319012f1d": {
+   "stl_track_id": "175174390",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 188.48
+  },
+  "f3518151e440": {
+   "stl_track_id": "164266765",
+   "duration_sec": 230.43,
+   "fit": {
+    "best_shift_sec": 2.2,
+    "score_at_zero": 1.243,
+    "best_score": 1.269,
+    "median_score": 1.137
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "9c1e3e1ff773": {
+   "stl_track_id": "169636161",
+   "duration_sec": 235.34,
+   "fit": {
+    "best_shift_sec": 0.2,
+    "score_at_zero": 1.748,
+    "best_score": 1.786,
+    "median_score": 1.192
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.106924,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "Sometimes goodness gets frustrated",
+     "last_line": "We\u2019re avoidin' answers",
+     "start": 15.59,
+     "end": 32.08,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Take the time to go to the water n'",
+     "last_line": "All life\u2019s about",
+     "start": 33.19,
+     "end": 67.37,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "Old man could barely walk for",
+     "last_line": "How\u2019d it get to this?",
+     "start": 72.31,
+     "end": 104.87,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "Take the time to go to the water n'",
+     "last_line": "All life\u2019s about",
+     "start": 110.0,
+     "end": 139.44,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "BRIDGE",
+     "first_line": "There\u2019s so much wealth in the world",
+     "last_line": "Look around",
+     "start": 140.96,
+     "end": 226.81,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC"
+    }
+   ],
+   "instrumental": []
+  },
+  "9bc2cf6cd6ee": {
+   "stl_track_id": "161322850",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 259.4
+  },
+  "777509cea6dd": {
+   "stl_track_id": "121721728",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 196.02
+  },
+  "cd614e359be4": {
+   "stl_track_id": "64057475",
+   "duration_sec": 198.71,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 1.424,
+    "best_score": 1.424,
+    "median_score": 1.077
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.107536,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "(The) Dance floor was full but she held my eye (her)",
+     "last_line": "Couldn\u2019t help myself - tapped her arm n\u2019 said, HEY",
+     "start": 5.11,
+     "end": 42.87,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "(Tell me, girl)",
+     "last_line": "How about another dance?",
+     "start": 43.93,
+     "end": 47.32,
+     "start_ok": true,
+     "end_ok": false,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "CROSSES_THE_NEXT_SECTION"
+    },
+    {
+     "blk": "BLK3",
+     "label": "CHORUS 2",
+     "first_line": "This guy\u2019s feelin\u2019 true romance",
+     "last_line": "How about another dance?",
+     "start": 47.3,
+     "end": 70.8,
+     "start_ok": false,
+     "end_ok": false,
+     "start_why": "CROSSES_THE_NEXT_SECTION",
+     "end_why": "VOICES_RUN_TOGETHER"
+    },
+    {
+     "blk": "BLK4",
+     "label": "VERSE 2",
+     "first_line": "Ain\u2019t nothin\u2019 wrong with takin\u2019 a chance",
+     "last_line": "Right then, I knew she wanted me to ask\u2026",
+     "start": 70.8,
+     "end": 92.56,
+     "start_ok": false,
+     "end_ok": true,
+     "start_why": "VOICES_RUN_TOGETHER",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "CHORUS 3",
+     "first_line": "(Tell me, girl)",
+     "last_line": "How about another dance?",
+     "start": 95.24,
+     "end": 96.68,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 4",
+     "first_line": "This guy\u2019s feelin\u2019 true romance n\u2019",
+     "last_line": "How about another dance?",
+     "start": 100.02,
+     "end": 122.71,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "BRIDGE",
+     "first_line": "Been a lot of places n\u2019 seen so many faces",
+     "last_line": "That special someone n\u2019 that\u2019s my basis",
+     "start": 126.06,
+     "end": 138.02,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK8",
+     "label": "VERSE 3",
+     "first_line": "For reachin\u2019 out my hand to you n\u2019 askin\u2019",
+     "last_line": "(Girl) How About another dance?",
+     "start": 143.67,
+     "end": 152.54,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK9",
+     "label": "CHORUS 5",
+     "first_line": "This guy\u2019s feelin\u2019 true romance n\u2019",
+     "last_line": "Gonna ask you again n\u2019 again",
+     "start": 153.99,
+     "end": 175.84,
+     "start_ok": true,
+     "end_ok": false,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "CROSSES_THE_NEXT_SECTION"
+    },
+    {
+     "blk": "BLK10",
+     "label": "VERSE 4",
+     "first_line": "If you keep on sayin\u2019 yes",
+     "last_line": "Yeah, how \u2019bout another dance",
+     "start": 175.78,
+     "end": 191.99,
+     "start_ok": false,
+     "end_ok": true,
+     "start_why": "CROSSES_THE_NEXT_SECTION",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "0e6adb221cbd": {
+   "stl_track_id": "161322851",
+   "duration_sec": 203.08,
+   "fit": {
+    "best_shift_sec": 7.7,
+    "score_at_zero": 1.208,
+    "best_score": 2.371,
+    "median_score": 1.008
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "0d9d8c0ecd2f": {
+   "stl_track_id": "161322852",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 239.47
+  },
+  "5a63da00af85": {
+   "stl_track_id": "89439950",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 163.03
+  },
+  "1008d17be535": {
+   "stl_track_id": "167947697",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 174.86
+  },
+  "b15853ef47e3": {
+   "stl_track_id": "191226956",
+   "duration_sec": 43.73,
+   "fit": {
+    "best_shift_sec": -0.5,
+    "score_at_zero": 0.0,
+    "best_score": 80107.033,
+    "median_score": 1.011
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "4690306838d9": {
+   "stl_track_id": "161322894",
+   "duration_sec": 195.24,
+   "fit": {
+    "best_shift_sec": -29.3,
+    "score_at_zero": 1.136,
+    "best_score": 1.157,
+    "median_score": 1.054
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "5e1eb3f6ece4": {
+   "stl_track_id": "103578063",
+   "duration_sec": 179.04,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 1.218,
+    "best_score": 1.218,
+    "median_score": 1.059
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.104676,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "So you don\u2019t see think I see the world",
+     "last_line": "But never better",
+     "start": 7.19,
+     "end": 37.34,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Our good enough was somethin\u2019 less",
+     "last_line": "Baby, we\u2019re through",
+     "start": 48.99,
+     "end": 66.78,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "Don\u2019t wanna hear you say",
+     "last_line": "What truth would bring?",
+     "start": 68.96,
+     "end": 97.96,
+     "start_ok": true,
+     "end_ok": false,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "CROSSES_THE_NEXT_SECTION"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "Our good enough was somethin\u2019 less",
+     "last_line": "Baby, we\u2019re through",
+     "start": 97.94,
+     "end": 124.36,
+     "start_ok": false,
+     "end_ok": false,
+     "start_why": "CROSSES_THE_NEXT_SECTION",
+     "end_why": "CROSSES_THE_NEXT_SECTION"
+    },
+    {
+     "blk": "BLK5",
+     "label": "BRIDGE",
+     "first_line": "If I stay any longer",
+     "last_line": "It's time to say goodbye",
+     "start": 124.34,
+     "end": 138.27,
+     "start_ok": false,
+     "end_ok": true,
+     "start_why": "CROSSES_THE_NEXT_SECTION",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 3",
+     "first_line": "Our good enough was somethin\u2019 less",
+     "last_line": "Baby, we\u2019re through",
+     "start": 143.08,
+     "end": 174.5,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "a36c0ff6c383": {
+   "stl_track_id": "148168984",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 220.39
+  },
+  "4e0e805e240b": {
+   "stl_track_id": "175178233",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 217.16
+  },
+  "a20f6688cd96": {
+   "stl_track_id": "148170245",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 293.81
+  },
+  "aeb01d9d7478": {
+   "stl_track_id": "115489320",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 195.03
+  },
+  "98e99aedd83d": {
+   "stl_track_id": "69167937",
+   "duration_sec": 209.89,
+   "fit": {
+    "best_shift_sec": 32.3,
+    "score_at_zero": 1.125,
+    "best_score": 1.282,
+    "median_score": 1.074
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "b391a5b488aa": {
+   "stl_track_id": "92181388",
+   "duration_sec": 171.05,
+   "fit": {
+    "best_shift_sec": 0.1,
+    "score_at_zero": 1.85,
+    "best_score": 1.862,
+    "median_score": 1.076
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.032852,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "I watched you walk away n'",
+     "last_line": "Now I'm crawlin\u2019",
+     "start": 13.37,
+     "end": 36.08,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "What am I gonna do...",
+     "last_line": "Bein' without you",
+     "start": 36.88,
+     "end": 52.53,
+     "start_ok": true,
+     "end_ok": false,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "CROSSES_THE_NEXT_SECTION"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "I walked far the other way n'",
+     "last_line": "\u2026Now I\u2019m fallin\u2019",
+     "start": 52.35,
+     "end": 73.27,
+     "start_ok": false,
+     "end_ok": true,
+     "start_why": "CROSSES_THE_NEXT_SECTION",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "What am I gonna do...",
+     "last_line": "Bein' without you",
+     "start": 78.39,
+     "end": 88.63,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "BRIDGE",
+     "first_line": "I used to think forever would always be me n' you (but)",
+     "last_line": "Bein' without you....whoa",
+     "start": 97.61,
+     "end": 148.17,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 3",
+     "first_line": "What am I gonna do...",
+     "last_line": "Bein' without you",
+     "start": 163.97,
+     "end": 166.65,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC"
+    }
+   ],
+   "instrumental": [
+    {
+     "start": 166.23,
+     "end": 171.05,
+     "where": "ending",
+     "vocal_frames_share": 0.0084
+    }
+   ]
+  },
+  "6a7a4b365ad4": {
+   "stl_track_id": "142442066",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 185.16
+  },
+  "541919f87750": {
+   "stl_track_id": "73263359",
+   "duration_sec": 202.95,
+   "fit": {
+    "best_shift_sec": -25.1,
+    "score_at_zero": 1.165,
+    "best_score": 1.219,
+    "median_score": 1.08
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "bf12dfe404eb": {
+   "stl_track_id": "201428435",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 46.42
+  },
+  "a18b5d8180e9": {
+   "stl_track_id": "164100072",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 190.19
+  },
+  "8be6be8b2739": {
+   "stl_track_id": "77376011",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 151.54
+  },
+  "67b134606b3a": {
+   "stl_track_id": "91923430",
+   "duration_sec": 189.13,
+   "fit": {
+    "best_shift_sec": 18.7,
+    "score_at_zero": 1.157,
+    "best_score": 1.377,
+    "median_score": 1.144
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "4574e37d377b": {
+   "stl_track_id": "103274220",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 200.05
+  },
+  "f746ef1a3ff3": {
+   "stl_track_id": "152025176",
+   "duration_sec": 314.21,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 3.693,
+    "best_score": 3.693,
+    "median_score": 1.629
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.025303,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "Well I am not a bad man",
+     "last_line": "Decent",
+     "start": 22.66,
+     "end": 104.85,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "You played your cards",
+     "last_line": "And I bought into your game",
+     "start": 106.24,
+     "end": 172.93,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "I walked away",
+     "last_line": "To an all-time low",
+     "start": 177.23,
+     "end": 224.69,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "You played your cards",
+     "last_line": "And I bought into your game",
+     "start": 228.67,
+     "end": 300.27,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "d16bcc914f2c": {
+   "stl_track_id": "161322896",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 196.22
+  },
+  "c431a972a487": {
+   "stl_track_id": "161322899",
+   "duration_sec": 189.34,
+   "fit": {
+    "best_shift_sec": 0.2,
+    "score_at_zero": 1.239,
+    "best_score": 1.245,
+    "median_score": 1.017
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.123215,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "I finally got my feet back on the ground",
+     "last_line": "And it's fresh smoke from a smoldering flame",
+     "start": 8.61,
+     "end": 59.14,
+     "start_ok": true,
+     "end_ok": false,
+     "start_why": "IN_THE_MUSIC",
+     "end_why": "VOICES_RUN_TOGETHER"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Cause when I think I'm safe again",
+     "last_line": "Burned and brokenhearted",
+     "start": 59.14,
+     "end": 80.27,
+     "start_ok": false,
+     "end_ok": true,
+     "start_why": "VOICES_RUN_TOGETHER",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "It's alright that I can go somewhere tonight And yes,",
+     "last_line": "Until I go outside and open my eyes",
+     "start": 82.65,
+     "end": 91.33,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "Cause when I think I'm safe again",
+     "last_line": "Burned and brokenhearted",
+     "start": 97.52,
+     "end": 105.36,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "BRIDGE",
+     "first_line": "I promised myself I'll do better",
+     "last_line": "Need to be somewhere I can't seem to find",
+     "start": 139.24,
+     "end": 144.92,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 3",
+     "first_line": "Cause when I think I'm safe again",
+     "last_line": "Burned\u2026.",
+     "start": 146.85,
+     "end": 163.79,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "CHORUS 4",
+     "first_line": "When I think I'm safe again",
+     "last_line": "Burned and brokenhearted",
+     "start": 168.13,
+     "end": 177.63,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": [
+    {
+     "start": 0.0,
+     "end": 8.66,
+     "where": "opening",
+     "vocal_frames_share": 0.0
+    }
+   ]
+  },
+  "0f076340b12c": {
+   "stl_track_id": "161322901",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 185.94
+  },
+  "56e65d8856d9": {
+   "stl_track_id": "69169419",
+   "duration_sec": 174.55,
+   "fit": {
+    "best_shift_sec": 0.1,
+    "score_at_zero": 1.175,
+    "best_score": 1.178,
+    "median_score": 1.015
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.091883,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "He\u2019s getting ready to hook up his reindeer",
+     "last_line": "On his magical ride",
+     "start": 3.52,
+     "end": 34.54,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Old St. Nick is working his way down his long list",
+     "last_line": "C\u2019mon Christmas",
+     "start": 36.63,
+     "end": 50.48,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "In preparation for tonight",
+     "last_line": "It\u2019s hard to sleep while the minutes creep so slow",
+     "start": 73.48,
+     "end": 96.29,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "Old St. Nick is working his way down his long list",
+     "last_line": "C\u2019mon Christmas",
+     "start": 105.85,
+     "end": 126.54,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "CHORUS 3",
+     "first_line": "Old St. Nick is working his way down his long list",
+     "last_line": "C\u2019mon Christmas!",
+     "start": 132.42,
+     "end": 167.51,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "1c7f2da56e0c": {
+   "stl_track_id": "148170723",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 211.64
+  },
+  "0a30868754b9": {
+   "stl_track_id": "166989061",
+   "duration_sec": 199.07,
+   "fit": {
+    "best_shift_sec": 0.5,
+    "score_at_zero": 3.05,
+    "best_score": 3.129,
+    "median_score": 1.46
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.063861,
+   "sections": [
+    {
+     "blk": "BLK1+BLK2+BLK3",
+     "label": "VERSE 1",
+     "first_line": "Sometimes a mountain looks way too high",
+     "last_line": "Can't get there if we don't try",
+     "start": 14.07,
+     "end": 62.44,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4+BLK5",
+     "label": "VERSE 2",
+     "first_line": "If we don't try",
+     "last_line": "At last",
+     "start": 62.81,
+     "end": 97.65,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6+BLK7",
+     "label": "VERSE 3",
+     "first_line": "Can't get there, can't get there if we hide",
+     "last_line": "We're all human, so yes, we can",
+     "start": 99.41,
+     "end": 141.55,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC"
+    },
+    {
+     "blk": "BLK8+BLK9",
+     "label": "VERSE 4",
+     "first_line": "Can't get there, can't get there if we hide",
+     "last_line": "WHEN WE TRY",
+     "start": 142.17,
+     "end": 181.16,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "1f184003573f": {
+   "stl_track_id": "146291665",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 207.67
+  },
+  "4902f1cbfa14": {
+   "stl_track_id": "118292211",
+   "duration_sec": 196.6,
+   "fit": {
+    "best_shift_sec": 33.9,
+    "score_at_zero": 1.125,
+    "best_score": 1.271,
+    "median_score": 1.042
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "12917ae88edd": {
+   "stl_track_id": "64059726",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 212.43
+  },
+  "574d4a7bd3fb": {
+   "stl_track_id": "148170813",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 224.72
+  },
+  "b5e474eb1d66": {
+   "stl_track_id": "71084622",
+   "duration_sec": 160.26,
+   "fit": {
+    "best_shift_sec": 0.1,
+    "score_at_zero": 1.302,
+    "best_score": 1.306,
+    "median_score": 1.019
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.149083,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "Been seein\u2019 you 'round this cold old town",
+     "last_line": "You look so good - makin\u2019 my chest pound",
+     "start": 10.99,
+     "end": 21.9,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "I hear you move real fast - no one can catch you",
+     "last_line": "I hear you move real fast - no one can catch you",
+     "start": 22.69,
+     "end": 24.28,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "CHORUS 2",
+     "first_line": "My heart ain\u2019t slowed down since the moment I met you",
+     "last_line": "I\u2019ll be your chaser - whoa",
+     "start": 24.79,
+     "end": 39.82,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "VERSE 2",
+     "first_line": "When you walked in - I revved up the nerve (to)",
+     "last_line": "Let's take a pit stop n' slow it on down",
+     "start": 52.28,
+     "end": 62.2,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "CHORUS 3",
+     "first_line": "I hear you move real fast - no one can catch you",
+     "last_line": "I hear you move real fast - no one can catch you",
+     "start": 65.71,
+     "end": 68.71,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 4",
+     "first_line": "My heart ain\u2019t slowed down since the moment I met you",
+     "last_line": "I\u2019ll be your chaser - whoa",
+     "start": 73.12,
+     "end": 81.33,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "VERSE 3",
+     "first_line": "Let's party till th\u2019 sunrays make us stop",
+     "last_line": "I\u2019ll be your chaser",
+     "start": 86.18,
+     "end": 88.82,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK8",
+     "label": "VERSE 4",
+     "first_line": "...(You) move real fast so no one can catch you",
+     "last_line": "...(You) move real fast so no one can catch you",
+     "start": 93.77,
+     "end": 98.0,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK9",
+     "label": "CHORUS 5",
+     "first_line": "My heart ain\u2019t slowed down since the moment I met you",
+     "last_line": "I\u2019ll be your chaser - whoa",
+     "start": 100.17,
+     "end": 108.68,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK10",
+     "label": "OUTRO",
+     "first_line": "Yeah, I'll be your chaser",
+     "last_line": "Yeah, I'll be your chaser",
+     "start": 111.53,
+     "end": 156.5,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "65a9e79ed035": {
+   "stl_track_id": "108649611",
+   "duration_sec": 128.18,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 2.018,
+    "best_score": 2.018,
+    "median_score": 1.19
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.120227,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "One late December eve",
+     "last_line": "To see how I've grown",
+     "start": 8.81,
+     "end": 16.71,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Christmas Star - Christmas Star",
+     "last_line": "Oh, oh - Christmas Star",
+     "start": 17.57,
+     "end": 44.43,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "I saw a light in the sky",
+     "last_line": "Providing me a guide",
+     "start": 45.71,
+     "end": 66.95,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "Christmas Star - Christmas Star",
+     "last_line": "Oh, oh - Christmas Star",
+     "start": 68.13,
+     "end": 115.41,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "02064890abee": {
+   "stl_track_id": "140962073",
+   "duration_sec": 186.91,
+   "fit": {
+    "best_shift_sec": -0.1,
+    "score_at_zero": 1.718,
+    "best_score": 1.72,
+    "median_score": 1.14
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.08245,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "It's freezing cold",
+     "last_line": "Spend the night oh so holy",
+     "start": 9.61,
+     "end": 33.24,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "When Santa arrives tell me, will he",
+     "last_line": "Christmas is Claus for celebration",
+     "start": 52.35,
+     "end": 72.67,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "Make Christmas fun",
+     "last_line": "Knowin' Santa is me",
+     "start": 79.09,
+     "end": 102.98,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "When Santa arrives, tell me, will he",
+     "last_line": "Christmas is Claus for celebration",
+     "start": 105.48,
+     "end": 140.05,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "CHORUS 3",
+     "first_line": "When Santa arrives tell me, will he",
+     "last_line": "Christmas is Claus for celebration",
+     "start": 146.87,
+     "end": 181.37,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC"
+    }
+   ],
+   "instrumental": [
+    {
+     "start": 0.0,
+     "end": 9.26,
+     "where": "opening",
+     "vocal_frames_share": 0.0108
+    },
+    {
+     "start": 181.59,
+     "end": 186.91,
+     "where": "ending",
+     "vocal_frames_share": 0.0
+    }
+   ]
+  },
+  "bd7c7ad838af": {
+   "stl_track_id": "168275759",
+   "duration_sec": 140.1,
+   "fit": {
+    "best_shift_sec": 35.5,
+    "score_at_zero": 1.056,
+    "best_score": 1.35,
+    "median_score": 1.045
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "c3c47f47f3b0": {
+   "stl_track_id": "161322999",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 354.6
+  },
+  "1f9121965b38": {
+   "stl_track_id": "115572717",
+   "duration_sec": 212.14,
+   "fit": {
+    "best_shift_sec": 26.2,
+    "score_at_zero": 1.133,
+    "best_score": 1.343,
+    "median_score": 0.989
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "7d3e00897eab": {
+   "stl_track_id": "64057123",
+   "duration_sec": 230.43,
+   "fit": {
+    "best_shift_sec": -0.1,
+    "score_at_zero": 1.226,
+    "best_score": 1.233,
+    "median_score": 1.07
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "aa01dde813a1": {
+   "stl_track_id": "79323545",
+   "duration_sec": 176.8,
+   "fit": {
+    "best_shift_sec": 5.0,
+    "score_at_zero": 1.081,
+    "best_score": 1.2,
+    "median_score": 1.072
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "a2c1a762bd12": {
+   "stl_track_id": "148166614",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 226.01
+  },
+  "9e70493b5fbd": {
+   "stl_track_id": "110584739",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 175.86
+  },
+  "ce053052bf48": {
+   "stl_track_id": "103551014",
+   "duration_sec": 155.51,
+   "fit": {
+    "best_shift_sec": 12.3,
+    "score_at_zero": 1.025,
+    "best_score": 1.282,
+    "median_score": 1.029
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "e53b60875562": {
+   "stl_track_id": "162527916",
+   "duration_sec": 132.47,
+   "fit": {
+    "best_shift_sec": -0.1,
+    "score_at_zero": 4.568,
+    "best_score": 4.589,
+    "median_score": 1.616
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.08379,
+   "sections": [
+    {
+     "blk": "BLK10",
+     "label": "VERSE 1",
+     "first_line": "Because I've been in awful friend",
+     "last_line": "I never care for anyone",
+     "start": 5.19,
+     "end": 36.67,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4+BLK5",
+     "label": "VERSE 2",
+     "first_line": "Hey, do you know where I'm at?",
+     "last_line": "Hey,",
+     "start": 37.79,
+     "end": 73.17,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK1+BLK2+BLK3",
+     "label": "VERSE 3",
+     "first_line": "Hey,",
+     "last_line": "I need to find my way back home",
+     "start": 75.05,
+     "end": 106.63,
+     "start_ok": true,
+     "end_ok": false,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "CROSSES_THE_NEXT_SECTION"
+    },
+    {
+     "blk": "BLK6+BLK7+BLK8+BLK9",
+     "label": "VERSE 4",
+     "first_line": "I'm feeling really lost",
+     "last_line": "I've got no friends out here",
+     "start": 106.53,
+     "end": 117.51,
+     "start_ok": false,
+     "end_ok": true,
+     "start_why": "CROSSES_THE_NEXT_SECTION",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK11+BLK12+BLK13",
+     "label": "VERSE 5",
+     "first_line": "I am really no fun",
+     "last_line": "I am really no fun",
+     "start": 118.19,
+     "end": 125.52,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "7be667195ebb": {
+   "stl_track_id": "148169165",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 305.01
+  },
+  "6fa96500b7a9": {
+   "stl_track_id": "163578890",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 198.32
+  },
+  "022521200fe0": {
+   "stl_track_id": "167947802",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 216.37
+  },
+  "e8a09be71a5d": {
+   "stl_track_id": "153628163",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 176.2
+  },
+  "ba96d106a356": {
+   "stl_track_id": "148171305",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 245.58
+  },
+  "b9a647364030": {
+   "stl_track_id": "118995307",
+   "duration_sec": 224.13,
+   "fit": {
+    "best_shift_sec": -0.2,
+    "score_at_zero": 1.28,
+    "best_score": 1.282,
+    "median_score": 1.028
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.105536,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "CHORUS 1",
+     "first_line": "Try not to think about you",
+     "last_line": "Another cry",
+     "start": 70.2,
+     "end": 70.69,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "VERSE",
+     "first_line": "Try not to show my feelings",
+     "last_line": "Another cry",
+     "start": 75.19,
+     "end": 136.75,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "CHORUS 2",
+     "first_line": "Try not to think about you",
+     "last_line": "Another cry",
+     "start": 148.35,
+     "end": 202.16,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "77d91c0688a4": {
+   "stl_track_id": "118377375",
+   "duration_sec": 212.77,
+   "fit": {
+    "best_shift_sec": 23.5,
+    "score_at_zero": 1.386,
+    "best_score": 1.639,
+    "median_score": 1.222
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "c6ab0668964f": {
+   "stl_track_id": "104846325",
+   "duration_sec": 223.53,
+   "fit": {
+    "best_shift_sec": 17.3,
+    "score_at_zero": 1.271,
+    "best_score": 1.533,
+    "median_score": 1.08
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "f854968e9507": {
+   "stl_track_id": "148171321",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 247.72
+  },
+  "f19e9d971b95": {
+   "stl_track_id": "73701299",
+   "duration_sec": 174.26,
+   "fit": {
+    "best_shift_sec": 15.9,
+    "score_at_zero": 1.058,
+    "best_score": 1.171,
+    "median_score": 0.993
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "f07fb921681c": {
+   "stl_track_id": "148411581",
+   "duration_sec": 191.41,
+   "fit": {
+    "best_shift_sec": 2.8,
+    "score_at_zero": 1.596,
+    "best_score": 1.786,
+    "median_score": 1.35
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "9a65cb46b7a1": {
+   "stl_track_id": "100391228",
+   "duration_sec": 174.21,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 1.507,
+    "best_score": 1.507,
+    "median_score": 1.24
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.079444,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "I remember the 1st time I saw your face",
+     "last_line": "I\u2019m hangin\u2019 onto ev\u2019ry word you say",
+     "start": 10.67,
+     "end": 39.55,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "I\u2019ve never been the type to leave my heart exposed",
+     "last_line": "\u2026Even if tried",
+     "start": 39.93,
+     "end": 90.34,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "All my friends keep tellin\u2019 me how much I\u2019ve changed",
+     "last_line": "I only have myself to blame",
+     "start": 91.03,
+     "end": 112.73,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "I\u2019ve never been the type to leave my heart exposed",
+     "last_line": "\u2026Even if tried",
+     "start": 126.96,
+     "end": 163.43,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "d316a19840eb": {
+   "stl_track_id": "64059774",
+   "duration_sec": 148.17,
+   "fit": {
+    "best_shift_sec": 29.2,
+    "score_at_zero": 1.335,
+    "best_score": 1.55,
+    "median_score": 1.043
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "454ca77a4324": {
+   "stl_track_id": "161323384",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 201.99
+  },
+  "516db6a130f5": {
+   "stl_track_id": "64059752",
+   "duration_sec": 214.13,
+   "fit": {
+    "best_shift_sec": -4.6,
+    "score_at_zero": 1.318,
+    "best_score": 1.422,
+    "median_score": 1.17
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "7b4705dca418": {
+   "stl_track_id": "69206210",
+   "duration_sec": 207.31,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 1.591,
+    "best_score": 1.591,
+    "median_score": 1.192
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.123998,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "I see how you treat me",
+     "last_line": "Oh, if we all just had your brains",
+     "start": 10.17,
+     "end": 43.45,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "go with the next wind when it blows",
+     "last_line": "Then you can think about me \u2026 oh, feel free\u2026feel free",
+     "start": 47.39,
+     "end": 65.23,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "I need some room to breathe",
+     "last_line": "You'll think free, but I'll have liberty",
+     "start": 68.41,
+     "end": 81.89,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "Go with the next wind when it blows",
+     "last_line": "Then you can think about me \u2026 oh, feel free\u2026",
+     "start": 88.21,
+     "end": 107.89,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "VERSE 3",
+     "first_line": "You\u2019ll see a dead-end street",
+     "last_line": "Don\u2019t let that door hit you on the way out",
+     "start": 123.22,
+     "end": 192.76,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "1c31b57a2069": {
+   "stl_track_id": "161323383",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 220.11
+  },
+  "918f519c9d4d": {
+   "stl_track_id": "161323387",
+   "duration_sec": 165.75,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 1.435,
+    "best_score": 1.435,
+    "median_score": 1.109
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.133483,
+   "sections": [
+    {
+     "blk": "BLK1+BLK2",
+     "label": "VERSE 1",
+     "first_line": "I know it's the weekend and",
+     "last_line": "\u2018Cuz you're my final destination",
+     "start": 8.2,
+     "end": 74.47,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3+BLK4+BLK5+BLK6",
+     "label": "VERSE 2",
+     "first_line": "Meet at the bar for rendezvous and",
+     "last_line": "'Cuz you\u2019re my final destination",
+     "start": 76.44,
+     "end": 135.99,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7+BLK8",
+     "label": "VERSE 3",
+     "first_line": "Nothing else matters",
+     "last_line": "\u2018Cuz you're my final destination",
+     "start": 137.17,
+     "end": 160.89,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "b10e6b079c29": {
+   "stl_track_id": "146835595",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 277.81
+  },
+  "3fa2e2a5c9b3": {
+   "stl_track_id": "167046982",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 324.3
+  },
+  "3264eb8ba0a0": {
+   "stl_track_id": "116639052",
+   "duration_sec": 218.93,
+   "fit": {
+    "best_shift_sec": 40.0,
+    "score_at_zero": 1.263,
+    "best_score": 1.404,
+    "median_score": 1.097
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "fdfe23d1a2c8": {
+   "stl_track_id": "162476731",
+   "duration_sec": 202.74,
+   "fit": {
+    "best_shift_sec": -30.8,
+    "score_at_zero": 1.212,
+    "best_score": 1.261,
+    "median_score": 1.097
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "f8a82510088d": {
+   "stl_track_id": "121721708",
+   "duration_sec": 168.02,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 1.915,
+    "best_score": 1.915,
+    "median_score": 1.404
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.036904,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "Had wolves circlin' 'round me",
+     "last_line": "You know, that kind'a thoughts (You)",
+     "start": 9.89,
+     "end": 23.51,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Came to my aid - Led me away",
+     "last_line": "There's no pretend-----with a friend like you",
+     "start": 23.67,
+     "end": 47.14,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "Look  up at the night's light",
+     "last_line": "Lose sight but the twinkle's fine",
+     "start": 48.03,
+     "end": 71.11,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "Came to my aid - Led me away",
+     "last_line": "There's no pretend-----with a friend like you",
+     "start": 74.6,
+     "end": 95.96,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "VERSE 3",
+     "first_line": "'Long comes your hand like it was planned",
+     "last_line": "Steady - ready - deft--ly",
+     "start": 96.95,
+     "end": 117.6,
+     "start_ok": true,
+     "end_ok": false,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "CROSSES_THE_NEXT_SECTION"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 3",
+     "first_line": "Came to my aid - Led me away",
+     "last_line": "Came to my aid - Led me away",
+     "start": 117.58,
+     "end": 163.43,
+     "start_ok": false,
+     "end_ok": true,
+     "start_why": "CROSSES_THE_NEXT_SECTION",
+     "end_why": "IN_THE_MUSIC"
+    }
+   ],
+   "instrumental": []
+  },
+  "4f2ee9fe3294": {
+   "stl_track_id": "161323392",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 254.72
+  },
+  "1a9b8e6b721a": {
+   "stl_track_id": "164158180",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 201.84
+  },
+  "bdada5107b65": {
+   "stl_track_id": "106166739",
+   "duration_sec": 181.84,
+   "fit": {
+    "best_shift_sec": 7.1,
+    "score_at_zero": 1.214,
+    "best_score": 1.281,
+    "median_score": 1.061
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "44eb4e43fab4": {
+   "stl_track_id": "161323551",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 251.79
+  },
+  "efd6bc8dd9ea": {
+   "stl_track_id": "167047194",
+   "state": "ERROR",
+   "error": "HTTP Error 503: Service Unavailable"
+  },
+  "128d2ce2db66": {
+   "stl_track_id": "173843246",
+   "state": "ERROR",
+   "error": "HTTP Error 503: Service Unavailable"
+  },
+  "20d75e48777e": {
+   "stl_track_id": "76659341",
+   "duration_sec": 213.86,
+   "fit": {
+    "best_shift_sec": -40.0,
+    "score_at_zero": 1.015,
+    "best_score": 1.06,
+    "median_score": 0.98
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "81a49a6ce644": {
+   "stl_track_id": "161323556",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 224.49
+  },
+  "c68c29141601": {
+   "stl_track_id": "72661952",
+   "duration_sec": 194.43,
+   "fit": {
+    "best_shift_sec": 1.5,
+    "score_at_zero": 1.38,
+    "best_score": 1.47,
+    "median_score": 1.061
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "4334fe6eeaa9": {
+   "stl_track_id": "148189121",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 261.5
+  },
+  "f283e264fb0f": {
+   "stl_track_id": "148189109",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 278.31
+  },
+  "99bb8e038452": {
+   "stl_track_id": "82107185",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 119.9
+  },
+  "3423771c935d": {
+   "stl_track_id": "166991126",
+   "state": "ERROR",
+   "error": "HTTP Error 503: Service Unavailable"
+  },
+  "e33a8dab5add": {
+   "stl_track_id": "96021185",
+   "duration_sec": 163.03,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 1.524,
+    "best_score": 1.524,
+    "median_score": 1.163
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.061784,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "I kiss your lips to see where that gets n\u2019 (it)",
+     "last_line": "My soul's losin' control - I'm hooked",
+     "start": 7.73,
+     "end": 28.81,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Let the chips fall where they may",
+     "last_line": "Call me hazy crazy - yeah - you amaze me",
+     "start": 29.19,
+     "end": 57.19,
+     "start_ok": true,
+     "end_ok": false,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "CROSSES_THE_NEXT_SECTION"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "Trackin' your hips n' I lose my grip (on)",
+     "last_line": "I need to be around 'coz I'm hooked",
+     "start": 56.97,
+     "end": 71.79,
+     "start_ok": false,
+     "end_ok": true,
+     "start_why": "CROSSES_THE_NEXT_SECTION",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "Let the chips fall where they may",
+     "last_line": "Call me hazy crazy - you amaze me",
+     "start": 76.73,
+     "end": 99.89,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "VERSE 3",
+     "first_line": "Maybe I'm in love",
+     "last_line": "Let's run as one",
+     "start": 109.07,
+     "end": 116.59,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 3",
+     "first_line": "Let the chips fall where they may",
+     "last_line": "Call me hazy crazy...",
+     "start": 116.95,
+     "end": 134.52,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "CHORUS 4",
+     "first_line": "Let the chips fall where they may",
+     "last_line": "Call me hazy crazy - you amaze me",
+     "start": 141.59,
+     "end": 155.15,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": [
+    {
+     "start": 0.0,
+     "end": 7.41,
+     "where": "opening",
+     "vocal_frames_share": 0.0108
+    }
+   ]
+  },
+  "758bb18b669b": {
+   "stl_track_id": "141693667",
+   "duration_sec": 256.16,
+   "fit": {
+    "best_shift_sec": 1.4,
+    "score_at_zero": 1.661,
+    "best_score": 1.677,
+    "median_score": 1.268
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.090546,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "Watched you walk out'a that slammin' screen door",
+     "last_line": "Dug its own wishin' hell (oh no)",
+     "start": 46.95,
+     "end": 56.81,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "I don\u2019t want the changes",
+     "last_line": "You're the heart for my soul",
+     "start": 63.13,
+     "end": 136.57,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "Sit n' stare at all these ole  photOgraphs",
+     "last_line": "Something inside left (oh no)",
+     "start": 141.54,
+     "end": 174.93,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "I don\u2019t want the changes",
+     "last_line": "Let me come back",
+     "start": 177.83,
+     "end": 187.22,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "VERSE 3",
+     "first_line": "That's all I ask",
+     "last_line": "We're a match",
+     "start": 195.52,
+     "end": 201.26,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 3",
+     "first_line": "I don\u2019t want the changes",
+     "last_line": "You're the heart for my soul",
+     "start": 203.37,
+     "end": 228.97,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "VERSE 4",
+     "first_line": "Heart for my soul",
+     "last_line": "Baby, your heart's for my soul",
+     "start": 239.53,
+     "end": 240.88,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": [
+    {
+     "start": 241.53,
+     "end": 256.16,
+     "where": "ending",
+     "vocal_frames_share": 0.0
+    }
+   ]
+  },
+  "a9996515c9e5": {
+   "stl_track_id": "166995583",
+   "duration_sec": 189.6,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 3.436,
+    "best_score": 3.436,
+    "median_score": 1.438
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.138892,
+   "sections": [
+    {
+     "blk": "BLK1+BLK2+BLK3",
+     "label": "VERSE",
+     "first_line": "Girl I know that you've been broken up n' down before n'",
+     "last_line": "I'll be your guiding lighthouse - Find your way right back here",
+     "start": 5.33,
+     "end": 88.63,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 1",
+     "first_line": "Don't you worry - I'm in no hurry",
+     "last_line": "Til your heart's off break",
+     "start": 88.85,
+     "end": 150.04,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5+BLK6+BLK7+BLK8",
+     "label": "CHORUS 2",
+     "first_line": "Day-by-day",
+     "last_line": "Til your heart's off breaK",
+     "start": 150.95,
+     "end": 183.66,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "379e8bd34b15": {
+   "stl_track_id": "131838247",
+   "duration_sec": 192.08,
+   "fit": {
+    "best_shift_sec": 10.8,
+    "score_at_zero": 1.242,
+    "best_score": 1.556,
+    "median_score": 1.154
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "752940298401": {
+   "stl_track_id": "167047385",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 213.19
+  },
+  "83c111fa0284": {
+   "stl_track_id": "167047394",
+   "duration_sec": 183.25,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 1.309,
+    "best_score": 1.309,
+    "median_score": 1.058
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.140556,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "At the honky tonk stirring up a 100 proof courage in my cup",
+     "last_line": "Cuz that whiskey dictates my game way too much",
+     "start": 14.47,
+     "end": 27.75,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Every which way I play it, life gets a bit out of tune",
+     "last_line": "You can't move too far forward if you keep trying to hit rewind",
+     "start": 29.67,
+     "end": 32.86,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "Well, I clocked in 10 minutes earlier than I typically do",
+     "last_line": "And Lord let's just say, he didn't show up to sing my praises",
+     "start": 70.87,
+     "end": 94.34,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "Every which way I play it, life gets a bit out of tune",
+     "last_line": "You can't move too far forward if you keep trying to hit rewind",
+     "start": 97.07,
+     "end": 119.09,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "BRIDGE",
+     "first_line": "If you have days feels like you're stuck on play,",
+     "last_line": " just gotta crank it up all the way",
+     "start": 127.61,
+     "end": 132.73,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 3",
+     "first_line": "Every which way I play it, life gets a bit out of tune",
+     "last_line": "You can't move too far forward",
+     "start": 136.09,
+     "end": 157.13,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "VERSE 3",
+     "first_line": "if you keep trying to hit rewind",
+     "last_line": "You can't move forward if you keep trying to hit rewind",
+     "start": 166.7,
+     "end": 174.39,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "7d8af9978111": {
+   "stl_track_id": "167047383",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 268.94
+  },
+  "3b39f237b4c9": {
+   "stl_track_id": "92582460",
+   "state": "ERROR",
+   "error": "HTTP Error 503: Service Unavailable"
+  },
+  "8de85ad5d412": {
+   "stl_track_id": "99648680",
+   "duration_sec": 184.95,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 1.83,
+    "best_score": 1.83,
+    "median_score": 1.106
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.122044,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "I was frozen, the moment she walked on by (but)",
+     "last_line": "(So, I said) Hey Girl, how bout another dance",
+     "start": 5.09,
+     "end": 48.39,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2+BLK3+BLK4",
+     "label": "CHORUS 1",
+     "first_line": "I\u2019m not tryin\u2019 to get in your plans (but)",
+     "last_line": "Just Another Dance",
+     "start": 49.07,
+     "end": 73.26,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "BRIDGE",
+     "first_line": "That grin (Oooh) had to be heaven made (yeah n\u2019)",
+     "last_line": "(and I\u2019ll say) Hey Girl, how \u2018bout another dance",
+     "start": 78.37,
+     "end": 98.55,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6+BLK7+BLK8",
+     "label": "CHORUS 2",
+     "first_line": "I\u2019m not tryin\u2019 to get in your plans (but)",
+     "last_line": "Just Another Dance",
+     "start": 101.18,
+     "end": 127.54,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK9+BLK10",
+     "label": "VERSE 2",
+     "first_line": "Time is moving faster, as we slowly sway",
+     "last_line": "Just another Dance",
+     "start": 128.87,
+     "end": 176.15,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "c62b608ef672": {
+   "stl_track_id": "167047423",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 261.7
+  },
+  "18f634918114": {
+   "stl_track_id": "167047440",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 294.18
+  },
+  "2943431e25fe": {
+   "stl_track_id": "68836598",
+   "duration_sec": 187.56,
+   "fit": {
+    "best_shift_sec": 2.3,
+    "score_at_zero": 1.367,
+    "best_score": 1.459,
+    "median_score": 1.179
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "6eb026685178": {
+   "stl_track_id": "103575096",
+   "duration_sec": 222.35,
+   "fit": {
+    "best_shift_sec": 0.1,
+    "score_at_zero": 1.765,
+    "best_score": 1.774,
+    "median_score": 1.266
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.183611,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "I think mama raised me right She\u2019d always be talkin\u2019 \u2018bout life She\u2019d say, be tough",
+     "last_line": "My sweet little girl, that\u2019ll get you through",
+     "start": 9.09,
+     "end": 23.24,
+     "start_ok": true,
+     "end_ok": false,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "CROSSES_THE_NEXT_SECTION"
+    },
+    {
+     "blk": "BLK2+BLK3+BLK4+BLK5",
+     "label": "CHORUS 1",
+     "first_line": "See Mama,",
+     "last_line": "I think that\u2019s my heartyI feel beat n\u2019",
+     "start": 22.9,
+     "end": 44.26,
+     "start_ok": false,
+     "end_ok": true,
+     "start_why": "CROSSES_THE_NEXT_SECTION",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6+BLK7+BLK8+BLK9",
+     "label": "VERSE 2",
+     "first_line": "I know I\u2019ll go on ... but now",
+     "last_line": "Life has been a little rough",
+     "start": 46.96,
+     "end": 91.09,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK10+BLK11+BLK12+BLK13",
+     "label": "VERSE 3",
+     "first_line": "Right when things were lookin\u2019 up Lately...been times I wonder if I\u2019ll make it n\u2019 Never could explain it (but)",
+     "last_line": "No matter how much it shows I\u2019m feelin\u2019 so alone",
+     "start": 95.07,
+     "end": 138.55,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK14",
+     "label": "CHORUS 2",
+     "first_line": "Lately, life has been a little rough",
+     "last_line": "I\u2019m still standin\u2019 on my 2 feet",
+     "start": 141.58,
+     "end": 165.21,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK15+BLK16",
+     "label": "VERSE 4",
+     "first_line": "I think that\u2019s my heart I feel beat n\u2019",
+     "last_line": "...I just want someone...",
+     "start": 167.44,
+     "end": 216.23,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC"
+    }
+   ],
+   "instrumental": [
+    {
+     "start": 0.0,
+     "end": 9.01,
+     "where": "opening",
+     "vocal_frames_share": 0.0044
+    },
+    {
+     "start": 216.43,
+     "end": 222.35,
+     "where": "ending",
+     "vocal_frames_share": 0.0
+    }
+   ]
+  },
+  "d011511a7b38": {
+   "stl_track_id": "167158582",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 293.78
+  },
+  "793f0001f1ce": {
+   "stl_track_id": "167434371",
+   "duration_sec": 191.38,
+   "fit": {
+    "best_shift_sec": -34.3,
+    "score_at_zero": 1.152,
+    "best_score": 1.169,
+    "median_score": 1.053
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "a64f81e7b52e": {
+   "stl_track_id": "142929340",
+   "duration_sec": 149.79,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 2.04,
+    "best_score": 2.04,
+    "median_score": 1.17
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.046116,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "CHORUS 1",
+     "first_line": "In your eyes I felt free",
+     "last_line": "I live free",
+     "start": 0.79,
+     "end": 30.18,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "VERSE 1",
+     "first_line": "Opened up to explore",
+     "last_line": "I knew n' you knew - it was true",
+     "start": 30.55,
+     "end": 52.07,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "CHORUS 2",
+     "first_line": "In your eyes I felt free",
+     "last_line": "I live free",
+     "start": 57.15,
+     "end": 67.93,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "VERSE 2",
+     "first_line": "This tunnel gets so long",
+     "last_line": "I live free",
+     "start": 97.73,
+     "end": 135.65,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "a5a05ea157e0": {
+   "stl_track_id": "152025172",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 247.87
+  },
+  "f03657d90c1e": {
+   "stl_track_id": "73205191",
+   "state": "ERROR",
+   "error": "HTTP Error 503: Service Unavailable"
+  },
+  "0b383fa11b7a": {
+   "stl_track_id": "167047442",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 255.52
+  },
+  "fa7b246c96ab": {
+   "stl_track_id": "207050124",
+   "duration_sec": 184.45,
+   "fit": {
+    "best_shift_sec": 2.7,
+    "score_at_zero": 1.072,
+    "best_score": 1.093,
+    "median_score": 1.025
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "4d5de6fcb6c3": {
+   "stl_track_id": "167047446",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 200.63
+  },
+  "6cd55247995f": {
+   "stl_track_id": "69206458",
+   "duration_sec": 207.23,
+   "fit": {
+    "best_shift_sec": 13.5,
+    "score_at_zero": 1.288,
+    "best_score": 1.502,
+    "median_score": 1.137
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "29202aee5090": {
+   "stl_track_id": "83735625",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 221.02
+  },
+  "57e36a5e231b": {
+   "stl_track_id": "69167999",
+   "duration_sec": 210.29,
+   "fit": {
+    "best_shift_sec": 8.1,
+    "score_at_zero": 1.272,
+    "best_score": 1.431,
+    "median_score": 1.085
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "b4d3f9706237": {
+   "stl_track_id": "167158879",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 197.89
+  },
+  "b6c425848d58": {
+   "stl_track_id": "72435074",
+   "duration_sec": 132.41,
+   "fit": {
+    "best_shift_sec": 27.9,
+    "score_at_zero": 1.817,
+    "best_score": 2.595,
+    "median_score": 1.817
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "358744c4765a": {
+   "stl_track_id": "162477185",
+   "duration_sec": 182.1,
+   "fit": {
+    "best_shift_sec": -0.1,
+    "score_at_zero": 1.274,
+    "best_score": 1.278,
+    "median_score": 1.043
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.150818,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "I don't really know you only by name,",
+     "last_line": "Not when I'm feeling this way.",
+     "start": 7.21,
+     "end": 24.77,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "I've seen a lot of laughs,",
+     "last_line": "I'm intrigued.",
+     "start": 34.62,
+     "end": 35.5,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "I'm not really sure what I can say",
+     "last_line": "But I want to be found.",
+     "start": 55.2,
+     "end": 75.98,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "I've seen a lot of laughs,",
+     "last_line": "I'm intrigued.",
+     "start": 77.55,
+     "end": 111.78,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "BRIDGE",
+     "first_line": "I love a good mystery,",
+     "last_line": "I'm intrigued.",
+     "start": 113.21,
+     "end": 127.87,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 3",
+     "first_line": "I've seen a lot of laughs,",
+     "last_line": "I feel you when I'm deep in need.",
+     "start": 129.13,
+     "end": 159.28,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "VERSE 3",
+     "first_line": "I'm on the edge of belief.",
+     "last_line": "But I'm intrigued.",
+     "start": 163.65,
+     "end": 176.4,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "d72d07661077": {
+   "stl_track_id": "162477187",
+   "duration_sec": 182.41,
+   "fit": {
+    "best_shift_sec": -0.7,
+    "score_at_zero": 1.188,
+    "best_score": 1.215,
+    "median_score": 1.042
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "2e41192c533e": {
+   "stl_track_id": "167594086",
+   "duration_sec": 261.12,
+   "fit": {
+    "best_shift_sec": 17.1,
+    "score_at_zero": 1.012,
+    "best_score": 1.414,
+    "median_score": 1.048
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "30f1732fcee8": {
+   "stl_track_id": "68876863",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 171.36
+  },
+  "a07b5289f66e": {
+   "stl_track_id": "69206646",
+   "duration_sec": 193.25,
+   "fit": {
+    "best_shift_sec": 0.1,
+    "score_at_zero": 1.161,
+    "best_score": 1.163,
+    "median_score": 1.073
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "7e5de4526b30": {
+   "stl_track_id": "64059773",
+   "duration_sec": 206.08,
+   "fit": {
+    "best_shift_sec": 24.0,
+    "score_at_zero": 1.142,
+    "best_score": 1.186,
+    "median_score": 1.07
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "8c30192932f6": {
+   "stl_track_id": "167047491",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 282.07
+  },
+  "10849f005fc3": {
+   "stl_track_id": "162477718",
+   "duration_sec": 202.5,
+   "fit": {
+    "best_shift_sec": 31.2,
+    "score_at_zero": 1.06,
+    "best_score": 1.089,
+    "median_score": 1.027
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "7fa7ad690573": {
+   "stl_track_id": "69207261",
+   "duration_sec": 216.74,
+   "fit": {
+    "best_shift_sec": 28.9,
+    "score_at_zero": 1.151,
+    "best_score": 1.291,
+    "median_score": 1.02
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "60c956a7743a": {
+   "stl_track_id": "116640859",
+   "duration_sec": 218.28,
+   "fit": {
+    "best_shift_sec": 9.7,
+    "score_at_zero": 1.464,
+    "best_score": 1.682,
+    "median_score": 1.295
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "946f7959dd72": {
+   "stl_track_id": "152025140",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 283.59
+  },
+  "611a76129027": {
+   "stl_track_id": "99647011",
+   "duration_sec": 175.54,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 1.222,
+    "best_score": 1.222,
+    "median_score": 1.017
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.078291,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "See a girl looking my way, ooh,",
+     "last_line": "She asked me if I'm telling her straight.",
+     "start": 2.78,
+     "end": 30.9,
+     "start_ok": true,
+     "end_ok": false,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "CROSSES_THE_NEXT_SECTION"
+    },
+    {
+     "blk": "BLK2",
+     "label": "BRIDGE",
+     "first_line": "That's when I smile my smile and say,",
+     "last_line": "Welcome to my life.",
+     "start": 30.88,
+     "end": 39.92,
+     "start_ok": false,
+     "end_ok": true,
+     "start_why": "CROSSES_THE_NEXT_SECTION",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "CHORUS 1",
+     "first_line": "Can't ignore, time is short.",
+     "last_line": "living in a crazy big way.",
+     "start": 40.33,
+     "end": 60.6,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "VERSE 2",
+     "first_line": "Boss man yells, tells me I'm late,",
+     "last_line": "Ain't gonna have to close your gates.",
+     "start": 66.29,
+     "end": 87.98,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "VERSE 3",
+     "first_line": "That's when I smile my smile and say,",
+     "last_line": "Welcome to my life.",
+     "start": 89.47,
+     "end": 97.74,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 2",
+     "first_line": "Can't ignore, time is short.",
+     "last_line": "living in a crazy big way.",
+     "start": 99.7,
+     "end": 118.47,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "VERSE 4",
+     "first_line": "Don't ask for much, no.",
+     "last_line": "Don't ask for much, no.",
+     "start": 119.43,
+     "end": 123.4,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK8",
+     "label": "VERSE 5",
+     "first_line": "Just enough to say,",
+     "last_line": "Sure, live me some good times along this wild path I've paved.",
+     "start": 123.62,
+     "end": 133.28,
+     "start_ok": true,
+     "end_ok": false,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "CROSSES_THE_NEXT_SECTION"
+    },
+    {
+     "blk": "BLK9",
+     "label": "CHORUS 3",
+     "first_line": "I can't ignore, time is short.",
+     "last_line": "living in a crazy big way.",
+     "start": 133.26,
+     "end": 153.06,
+     "start_ok": false,
+     "end_ok": false,
+     "start_why": "CROSSES_THE_NEXT_SECTION",
+     "end_why": "VOICES_RUN_TOGETHER"
+    },
+    {
+     "blk": "BLK10",
+     "label": "CHORUS 4",
+     "first_line": "Time is short.",
+     "last_line": "Big way, yeah.",
+     "start": 153.06,
+     "end": 173.24,
+     "start_ok": false,
+     "end_ok": true,
+     "start_why": "VOICES_RUN_TOGETHER",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "620e2f15bf8f": {
+   "stl_track_id": "106756243",
+   "duration_sec": 221.41,
+   "fit": {
+    "best_shift_sec": 6.4,
+    "score_at_zero": 1.144,
+    "best_score": 1.173,
+    "median_score": 1.084
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "c572b054f5ad": {
+   "stl_track_id": "134771256",
+   "duration_sec": 218.8,
+   "fit": {
+    "best_shift_sec": 0.1,
+    "score_at_zero": 2.517,
+    "best_score": 2.566,
+    "median_score": 1.266
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.046213,
+   "sections": [
+    {
+     "blk": "BLK1+BLK2+BLK3+BLK4+BLK5",
+     "label": "VERSE 1",
+     "first_line": "I saw these waves rollin' in again n' again",
+     "last_line": "Eye-to-eye \u2013 feel no doubt",
+     "start": 10.28,
+     "end": 77.41,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6+BLK7+BLK8",
+     "label": "VERSE 2",
+     "first_line": "I\u2019m lookin\u2019 in\u2019 \u2013 so look out",
+     "last_line": "I\u2019m kinda\u2019 like lookin\u2019 at your face",
+     "start": 81.47,
+     "end": 135.82,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK9+BLK10",
+     "label": "CHORUS 1",
+     "first_line": "Ev\u2019rytime I see it \u2013 I find my place n\u2019",
+     "last_line": "I\u2019m lookin\u2019 in\u2019 \u2013 so look out",
+     "start": 136.53,
+     "end": 158.13,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK11+BLK12",
+     "label": "VERSE 3",
+     "first_line": "Each time in your eyes (I)",
+     "last_line": "I\u2019m kinda\u2019 like lookin\u2019 at your face",
+     "start": 158.75,
+     "end": 174.15,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK13+BLK14",
+     "label": "CHORUS 2",
+     "first_line": "Ev\u2019rytimeI see it \u2013 I find my place n\u2019",
+     "last_line": "I\u2019m lookin\u2019 in\u2019 \u2013 so look out",
+     "start": 174.81,
+     "end": 203.09,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": [
+    {
+     "start": 0.0,
+     "end": 9.92,
+     "where": "opening",
+     "vocal_frames_share": 0.0101
+    }
+   ]
+  },
+  "76bcc8e218c1": {
+   "stl_track_id": "121721711",
+   "duration_sec": 208.72,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 1.535,
+    "best_score": 1.535,
+    "median_score": 1.148
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.049928,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "I keep wond\u2019rin\u2019 about us two",
+     "last_line": "Few do",
+     "start": 16.35,
+     "end": 47.86,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2+BLK3+BLK4",
+     "label": "CHORUS 1",
+     "first_line": "You say love is forever (so)",
+     "last_line": "Love renews",
+     "start": 49.45,
+     "end": 86.85,
+     "start_ok": true,
+     "end_ok": false,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "CROSSES_THE_NEXT_SECTION"
+    },
+    {
+     "blk": "BLK5",
+     "label": "BRIDGE",
+     "first_line": "Sometimes I go-to-the water",
+     "last_line": "Take pride!",
+     "start": 86.73,
+     "end": 123.76,
+     "start_ok": false,
+     "end_ok": true,
+     "start_why": "CROSSES_THE_NEXT_SECTION",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6+BLK7",
+     "label": "CHORUS 2",
+     "first_line": "You say love is forever (so)",
+     "last_line": "Try lettin' go - know",
+     "start": 124.22,
+     "end": 125.24,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK8+BLK9+BLK10",
+     "label": "VERSE 2",
+     "first_line": "Love gets us through",
+     "last_line": "Times come n\u2019 we either grow (or)",
+     "start": 148.93,
+     "end": 181.14,
+     "start_ok": true,
+     "end_ok": false,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "CROSSES_THE_NEXT_SECTION"
+    },
+    {
+     "blk": "BLK11+BLK12+BLK13+BLK14",
+     "label": "VERSE 3",
+     "first_line": "Dreams get lost or get old",
+     "last_line": "Love renews...",
+     "start": 181.02,
+     "end": 203.79,
+     "start_ok": false,
+     "end_ok": true,
+     "start_why": "CROSSES_THE_NEXT_SECTION",
+     "end_why": "IN_THE_MUSIC"
+    }
+   ],
+   "instrumental": [
+    {
+     "start": 203.97,
+     "end": 208.72,
+     "where": "ending",
+     "vocal_frames_share": 0.0
+    }
+   ]
+  },
+  "09d2e61962bd": {
+   "stl_track_id": "80973568",
+   "duration_sec": 189.1,
+   "fit": {
+    "best_shift_sec": 18.6,
+    "score_at_zero": 1.069,
+    "best_score": 1.1,
+    "median_score": 1.021
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "325671a2d293": {
+   "stl_track_id": "82043654",
+   "duration_sec": 206.16,
+   "fit": {
+    "best_shift_sec": 0.1,
+    "score_at_zero": 1.95,
+    "best_score": 1.977,
+    "median_score": 1.142
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.093415,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "(I) Ain\u2019t never been in love",
+     "last_line": "I ain\u2019t never been Number One",
+     "start": 0.0,
+     "end": 50.37,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "(But)",
+     "last_line": "Girl, you know I'm gonna get it right",
+     "start": 50.55,
+     "end": 88.94,
+     "start_ok": true,
+     "end_ok": false,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "VOICES_RUN_TOGETHER"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "I Ain\u2019t never been too lucky",
+     "last_line": "No, I Ain\u2019t never had a good luck",
+     "start": 88.94,
+     "end": 113.48,
+     "start_ok": false,
+     "end_ok": false,
+     "start_why": "VOICES_RUN_TOGETHER",
+     "end_why": "VOICES_RUN_TOGETHER"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "(See)",
+     "last_line": "You know i'm gonna get it right",
+     "start": 113.48,
+     "end": 140.42,
+     "start_ok": false,
+     "end_ok": true,
+     "start_why": "VOICES_RUN_TOGETHER",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "VERSE 3",
+     "first_line": "Maybe tonight I found my lucky star",
+     "last_line": "Girl, you know I'm gonna get it right",
+     "start": 140.98,
+     "end": 199.54,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "768b348dd6ce": {
+   "stl_track_id": "68836572",
+   "duration_sec": 138.83,
+   "fit": {
+    "best_shift_sec": 0.5,
+    "score_at_zero": 1.233,
+    "best_score": 1.242,
+    "median_score": 1.03
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.123902,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "(I) Ain\u2019t never been in love",
+     "last_line": "I ain\u2019t never been Number One",
+     "start": 0.0,
+     "end": 19.31,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "(But)",
+     "last_line": "Girl, you know I'm gonna get it right",
+     "start": 35.69,
+     "end": 56.17,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "I Ain\u2019t never been too lucky",
+     "last_line": "No, I Ain\u2019t never had a good luck",
+     "start": 59.07,
+     "end": 68.1,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "(See)",
+     "last_line": "You know i'm gonna get it right",
+     "start": 73.13,
+     "end": 86.69,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "VERSE 3",
+     "first_line": "Maybe tonight I found my lucky star",
+     "last_line": "Girl, you know I'm gonna get it right",
+     "start": 91.9,
+     "end": 133.96,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "48bace773995": {
+   "stl_track_id": "168451096",
+   "duration_sec": 264.59,
+   "fit": {
+    "best_shift_sec": 24.2,
+    "score_at_zero": 2.253,
+    "best_score": 3.188,
+    "median_score": 2.072
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "d2d94a280cb6": {
+   "stl_track_id": "148166619",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 324.08
+  },
+  "efb4a85044db": {
+   "stl_track_id": "122288606",
+   "duration_sec": 147.91,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 2.377,
+    "best_score": 2.377,
+    "median_score": 1.299
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.080133,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "CHORUS 1",
+     "first_line": "Kissin\u2019 under the Mistletoe",
+     "last_line": "If I could really marry Christmas all year",
+     "start": 1.69,
+     "end": 19.04,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "VERSE 1",
+     "first_line": "That jolly feeling I get, when it comes around",
+     "last_line": "What kind of goodies I get underneath the tree",
+     "start": 23.03,
+     "end": 60.41,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "CHORUS 2",
+     "first_line": "Kissin\u2019 under the Mistletoe",
+     "last_line": "If I could really marry Christmas all year",
+     "start": 62.28,
+     "end": 91.3,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "VERSE 2",
+     "first_line": "Falalalalaaah 2X",
+     "last_line": "I'd be much happier If I could marry Christmas all year",
+     "start": 97.0,
+     "end": 102.89,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "CHORUS 3",
+     "first_line": "Kissin\u2019 under the Mistletoe",
+     "last_line": "If I could really marry Christmas all year",
+     "start": 107.29,
+     "end": 144.45,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC"
+    }
+   ],
+   "instrumental": []
+  },
+  "c6b9e8bc0076": {
+   "stl_track_id": "163579488",
+   "duration_sec": 180.98,
+   "fit": {
+    "best_shift_sec": 36.7,
+    "score_at_zero": 1.072,
+    "best_score": 1.167,
+    "median_score": 1.053
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "d48f0714821b": {
+   "stl_track_id": "64057224",
+   "duration_sec": 199.44,
+   "fit": {
+    "best_shift_sec": 34.6,
+    "score_at_zero": 0.989,
+    "best_score": 1.334,
+    "median_score": 0.996
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "cd50634f63d8": {
+   "stl_track_id": "146291500",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 240.07
+  },
+  "11db2f9d648e": {
+   "stl_track_id": "167047510",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 261.53
+  },
+  "668a4d28ea72": {
+   "stl_track_id": "167047530",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 335.05
+  },
+  "5fd8dc3c9164": {
+   "stl_track_id": "73381075",
+   "duration_sec": 226.69,
+   "fit": {
+    "best_shift_sec": 8.0,
+    "score_at_zero": 1.705,
+    "best_score": 1.869,
+    "median_score": 1.136
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "343cead0a903": {
+   "stl_track_id": "163579851",
+   "duration_sec": 292.71,
+   "fit": {
+    "best_shift_sec": 4.7,
+    "score_at_zero": 1.324,
+    "best_score": 1.394,
+    "median_score": 1.189
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "47c450445023": {
+   "stl_track_id": "110319649",
+   "duration_sec": 226.51,
+   "fit": {
+    "best_shift_sec": 0.6,
+    "score_at_zero": 1.626,
+    "best_score": 1.643,
+    "median_score": 1.224
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.061383,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "Left you layin' in a hospital bed",
+     "last_line": "Another battle for another day",
+     "start": 7.52,
+     "end": 38.87,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "The roads we cross when facin' loss",
+     "last_line": "The roads we cross when facin' loss",
+     "start": 40.51,
+     "end": 41.72,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "The hurt's so real it feels like fiction",
+     "last_line": "Watchin' my friend dyin'",
+     "start": 47.91,
+     "end": 77.83,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "VERSE 3",
+     "first_line": "Got the call an hour after I left",
+     "last_line": "The emptiness stands out",
+     "start": 79.87,
+     "end": 154.07,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "CHORUS 2",
+     "first_line": "The road we cross when facin' loss",
+     "last_line": "The road we cross when facin' loss",
+     "start": 154.94,
+     "end": 164.28,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "VERSE 4",
+     "first_line": "The hurt's so real it feels like fiction",
+     "last_line": "Watchin' my friend dyin'",
+     "start": 165.82,
+     "end": 202.01,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "VERSE 5",
+     "first_line": "Tonight I didn't say goodbye (said)",
+     "last_line": "Watchin' my friend's end",
+     "start": 205.41,
+     "end": 221.41,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC"
+    }
+   ],
+   "instrumental": [
+    {
+     "start": 221.35,
+     "end": 226.51,
+     "where": "ending",
+     "vocal_frames_share": 0.0
+    }
+   ]
+  },
+  "54874567251f": {
+   "stl_track_id": "112939255",
+   "duration_sec": 203.08,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 1.933,
+    "best_score": 1.933,
+    "median_score": 1.319
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.075858,
+   "sections": [
+    {
+     "blk": "BLK1+BLK2+BLK3",
+     "label": "VERSE 1",
+     "first_line": "Think I need a breath - of---fresh - clean air",
+     "last_line": "I don't know what's truly true, so",
+     "start": 10.17,
+     "end": 29.15,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4+BLK5+BLK6",
+     "label": "VERSE 2",
+     "first_line": "So tonight's by candle light",
+     "last_line": "My heart wants real",
+     "start": 30.05,
+     "end": 44.91,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "VERSE 3",
+     "first_line": "(I) Don't need to explain' how a feelin's buildin'",
+     "last_line": "Alone I'm explodin'",
+     "start": 49.65,
+     "end": 69.8,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK8",
+     "label": "CHORUS 1",
+     "first_line": "So much 'a what I hear n'see",
+     "last_line": "My heart wants real",
+     "start": 70.87,
+     "end": 114.44,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK9",
+     "label": "VERSE 4",
+     "first_line": "Well, I ring her up n' ask for a date",
+     "last_line": "A future to embrace",
+     "start": 114.97,
+     "end": 138.51,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK10",
+     "label": "CHORUS 2",
+     "first_line": "So much 'a what I hear n'see",
+     "last_line": "My heart wants real",
+     "start": 139.05,
+     "end": 177.29,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK11+BLK12+BLK13",
+     "label": "VERSE 5",
+     "first_line": "Sometimes I think I don't know how to feel, still",
+     "last_line": "My heart NEEDS real________",
+     "start": 177.74,
+     "end": 189.1,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "49d4f43f9e80": {
+   "stl_track_id": "146291483",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 267.76
+  },
+  "5b180ecf1061": {
+   "stl_track_id": "76135655",
+   "duration_sec": 220.5,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 13.741,
+    "best_score": 13.741,
+    "median_score": 1.353
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.161203,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "On a bright spring day - water creeps down a creek",
+     "last_line": "Find a way to behold that colossal stone",
+     "start": 0.0,
+     "end": 35.05,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "That\u2019s who you are to me",
+     "last_line": "You are my rock",
+     "start": 37.55,
+     "end": 61.59,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "This shrine draws folks from miles around",
+     "last_line": "All those bombshells couldn\u2019t move that rock n'",
+     "start": 62.25,
+     "end": 101.11,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC",
+     "end_why": "IN_THE_MUSIC"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "That\u2019s who you are to me",
+     "last_line": "You are my rock",
+     "start": 101.49,
+     "end": 131.05,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC",
+     "end_why": "IN_THE_MUSIC"
+    },
+    {
+     "blk": "BLK5",
+     "label": "VERSE 3",
+     "first_line": "Through wind n\u2019 wars - drought - downpours",
+     "last_line": "Think of you n' I can find my strength",
+     "start": 131.71,
+     "end": 146.89,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC",
+     "end_why": "IN_THE_MUSIC"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 3",
+     "first_line": "That\u2019s who you are to me",
+     "last_line": "I swear - you\u2019re there for me  if I\u2019m winnin\u2019 or not",
+     "start": 148.13,
+     "end": 191.01,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC",
+     "end_why": "IN_THE_MUSIC"
+    },
+    {
+     "blk": "BLK7",
+     "label": "VERSE 4",
+     "first_line": "I swear - if I\u2019m winnin\u2019 or not",
+     "last_line": "You are my rock",
+     "start": 191.73,
+     "end": 210.37,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC",
+     "end_why": "IN_THE_MUSIC"
+    }
+   ],
+   "instrumental": [
+    {
+     "start": 210.61,
+     "end": 220.5,
+     "where": "ending",
+     "vocal_frames_share": 0.0
+    }
+   ]
+  },
+  "a51471352b10": {
+   "stl_track_id": "69207118",
+   "duration_sec": 200.68,
+   "fit": {
+    "best_shift_sec": -0.1,
+    "score_at_zero": 1.261,
+    "best_score": 1.261,
+    "median_score": 1.034
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.088306,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "I\u2019m kind\u2019a looking for some kinda' inspiration",
+     "last_line": "\u2018Bout time my best plan got laid",
+     "start": 5.98,
+     "end": 29.08,
+     "start_ok": true,
+     "end_ok": false,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "CROSSES_THE_NEXT_SECTION"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Come with me --- into a mystery",
+     "last_line": "-- Breathe now -- don\u2019t think",
+     "start": 29.06,
+     "end": 45.15,
+     "start_ok": false,
+     "end_ok": true,
+     "start_why": "CROSSES_THE_NEXT_SECTION",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "Re-lax -- I'll take ya' where never been",
+     "last_line": "What's next may tomorrow bless",
+     "start": 47.04,
+     "end": 82.68,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "Come with me into a mystery",
+     "last_line": "Breathe now -- don\u2019t think",
+     "start": 83.55,
+     "end": 85.44,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "BRIDGE",
+     "first_line": "Re-lax -- I'll take ya' where never been",
+     "last_line": "Faint of heart need not apply",
+     "start": 107.19,
+     "end": 148.56,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 3",
+     "first_line": "Come with me into a mystery",
+     "last_line": "Breathe now -- don\u2019t think",
+     "start": 150.63,
+     "end": 162.24,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "CHORUS 4",
+     "first_line": "Come with me into a mystery",
+     "last_line": "Breathe now -- don\u2019t think",
+     "start": 172.35,
+     "end": 184.68,
+     "start_ok": true,
+     "end_ok": false,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "CROSSES_THE_NEXT_SECTION"
+    },
+    {
+     "blk": "BLK8",
+     "label": "OUTRO",
+     "first_line": "Relax -- I'll take ya' where never been",
+     "last_line": "Relax -- I'll take ya' where never been",
+     "start": 184.66,
+     "end": 193.67,
+     "start_ok": false,
+     "end_ok": true,
+     "start_why": "CROSSES_THE_NEXT_SECTION",
+     "end_why": "IN_THE_MUSIC"
+    }
+   ],
+   "instrumental": [
+    {
+     "start": 193.07,
+     "end": 200.68,
+     "where": "ending",
+     "vocal_frames_share": 0.0
+    }
+   ]
+  },
+  "02a4c5e47c69": {
+   "stl_track_id": "167047545",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 290.37
+  },
+  "aff58a45f20b": {
+   "stl_track_id": "167047544",
+   "duration_sec": 204.75,
+   "fit": {
+    "best_shift_sec": 4.9,
+    "score_at_zero": 1.157,
+    "best_score": 1.207,
+    "median_score": 1.084
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "5b0a68762201": {
+   "stl_track_id": "168336641",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 228.21
+  },
+  "c15e7cf8c195": {
+   "stl_track_id": "112342986",
+   "duration_sec": 202.97,
+   "fit": {
+    "best_shift_sec": 31.5,
+    "score_at_zero": 1.428,
+    "best_score": 1.988,
+    "median_score": 1.345
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "c1994b20b94f": {
+   "stl_track_id": "72657371",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 175.07
+  },
+  "5f09d5a89b06": {
+   "stl_track_id": "110595129",
+   "duration_sec": 207.12,
+   "fit": {
+    "best_shift_sec": 28.7,
+    "score_at_zero": 1.094,
+    "best_score": 1.301,
+    "median_score": 1.076
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "c5aa520e3827": {
+   "stl_track_id": "106146929",
+   "duration_sec": 150.31,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 2.773,
+    "best_score": 2.773,
+    "median_score": 1.079
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.110041,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "They walk real fast & talk real squeaky",
+     "last_line": "To them we owe",
+     "start": 6.33,
+     "end": 33.7,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Santa's coming - people are humming",
+     "last_line": "An ode to the elves",
+     "start": 37.53,
+     "end": 58.09,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "We thank those-- who give Santa help",
+     "last_line": "Over snow drifts...again",
+     "start": 59.89,
+     "end": 87.67,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "Santa's coming - people are humming",
+     "last_line": "An ode to the elves",
+     "start": 90.09,
+     "end": 111.12,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "CHORUS 3",
+     "first_line": "Santa's coming - people are humming &",
+     "last_line": "An ode to the elves",
+     "start": 113.39,
+     "end": 139.8,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "04dd7be3ee39": {
+   "stl_track_id": "64057298",
+   "duration_sec": 202.27,
+   "fit": {
+    "best_shift_sec": 15.8,
+    "score_at_zero": 1.051,
+    "best_score": 1.31,
+    "median_score": 0.994
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "99e1bb56125f": {
+   "stl_track_id": "99647441",
+   "duration_sec": 202.27,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 1.576,
+    "best_score": 1.576,
+    "median_score": 1.003
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.113332,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "Ev\u2019ry mornin\u2019 I wake up - thinkin\u2019 \u2018bout you",
+     "last_line": "Ev\u2019ry night watch the same ol\u2019 the sky -- without a clue",
+     "start": 12.53,
+     "end": 24.84,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Can\u2019t get you outa\u2019 my heart",
+     "last_line": "Since you left me.......oh so casually",
+     "start": 25.97,
+     "end": 53.8,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "Ev\u2019ry thought turns to memories - about you and I",
+     "last_line": "Ev\u2019ry reason\u2019s so timeless - inside the word goodbye",
+     "start": 64.81,
+     "end": 94.24,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "Can\u2019t get you outa\u2019 my heart",
+     "last_line": "Since you left me.......oh so casually",
+     "start": 96.86,
+     "end": 127.92,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "VERSE 3",
+     "first_line": "You act like nothin\u2019s wrong",
+     "last_line": "It was one \u2013 big \u2013 lie",
+     "start": 142.83,
+     "end": 164.78,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 3",
+     "first_line": "Can\u2019t get you outa\u2019 my heart",
+     "last_line": "Since you left me.......oh so casually",
+     "start": 165.2,
+     "end": 177.16,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "8163ed3fd3f7": {
+   "stl_track_id": "167047652",
+   "duration_sec": 207.8,
+   "fit": {
+    "best_shift_sec": -0.1,
+    "score_at_zero": 1.37,
+    "best_score": 1.376,
+    "median_score": 1.06
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.121237,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "Every morning I wake up thinking about you",
+     "last_line": "Every night I watch the same old sky, still don't have a clue",
+     "start": 1.21,
+     "end": 23.66,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Can't get you out of my heart, can't get you out of my dreams",
+     "last_line": "since you left me, oh, so casually",
+     "start": 24.27,
+     "end": 57.36,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "Every thought turns to memories about you and I",
+     "last_line": "Every reason so timeless inside the word goodbye",
+     "start": 70.37,
+     "end": 90.28,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "Can't get you out of my heart, can't get you out of my dreams",
+     "last_line": "since you left me, oh, so casually",
+     "start": 91.59,
+     "end": 131.15,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "BRIDGE",
+     "first_line": "You act like nothing's wrong, ignore everything we've done",
+     "last_line": "It's alright, it's alright, it was all one big lie",
+     "start": 142.34,
+     "end": 159.28,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 3",
+     "first_line": "Can't get you out of my heart, can't get you out of my dreams",
+     "last_line": "since you left me, oh, so casually",
+     "start": 160.16,
+     "end": 181.92,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "VERSE 3",
+     "first_line": "Oh, so casually",
+     "last_line": "oh, so casually",
+     "start": 189.62,
+     "end": 194.68,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "8007edd6f335": {
+   "stl_track_id": "167047655",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 231.64
+  },
+  "8ea4df20027d": {
+   "stl_track_id": "148169710",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 213.01
+  },
+  "2f8c27ba2329": {
+   "stl_track_id": "167047666",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 395.18
+  },
+  "6cb497d818c3": {
+   "stl_track_id": "79345356",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 156.76
+  },
+  "5fefc46e7b74": {
+   "stl_track_id": "69008710",
+   "duration_sec": 181.84,
+   "fit": {
+    "best_shift_sec": 15.4,
+    "score_at_zero": 1.106,
+    "best_score": 1.515,
+    "median_score": 1.061
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "6e9e74fe4dac": {
+   "stl_track_id": "167047671",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 221.52
+  },
+  "9c166a939f11": {
+   "stl_track_id": "104026631",
+   "duration_sec": 204.9,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 2.186,
+    "best_score": 2.186,
+    "median_score": 1.239
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.040744,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "Hear the starlight whispering in the sky",
+     "last_line": "Take my hand and hold on tight",
+     "start": 11.87,
+     "end": 20.83,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Let's party like a couple of pirates",
+     "last_line": "Whoa-oh-oh",
+     "start": 27.53,
+     "end": 59.06,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "We could set up a tiki bar",
+     "last_line": "Pretty happy right where we are",
+     "start": 59.29,
+     "end": 77.47,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "Let's party like a couple of pirates",
+     "last_line": "Whoa-oh-oh",
+     "start": 82.07,
+     "end": 118.11,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "VERSE 3",
+     "first_line": "We could use a little slow down",
+     "last_line": "We got a plenty of rum",
+     "start": 124.74,
+     "end": 153.79,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 3",
+     "first_line": "Let's party like a couple of pirates",
+     "last_line": "Whoa-oh-oh",
+     "start": 155.57,
+     "end": 190.56,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "OUTRO",
+     "first_line": "Let's go, let's go, let's go",
+     "last_line": "Whoa-oh-oh",
+     "start": 197.65,
+     "end": 201.37,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC"
+    }
+   ],
+   "instrumental": [
+    {
+     "start": 200.69,
+     "end": 204.9,
+     "where": "ending",
+     "vocal_frames_share": 0.0
+    }
+   ]
+  },
+  "68bf18987a44": {
+   "stl_track_id": "167047685",
+   "duration_sec": 209.32,
+   "fit": {
+    "best_shift_sec": 0.1,
+    "score_at_zero": 1.493,
+    "best_score": 1.512,
+    "median_score": 1.07
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.1082,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "CHORUS 1",
+     "first_line": "Down home ain\u2019t just Mississippi n\u2019",
+     "last_line": "Country goes way past Tennessee",
+     "start": 8.05,
+     "end": 30.9,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "VERSE 1",
+     "first_line": "I was young, when I heard my first fiddle",
+     "last_line": "That's was big for me, in small-town Illinois",
+     "start": 32.73,
+     "end": 62.31,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "CHORUS 2",
+     "first_line": "Down home ain\u2019t just Mississippi n\u2019",
+     "last_line": "Country goes way past Tennessee",
+     "start": 64.46,
+     "end": 86.58,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "VERSE 2",
+     "first_line": "My granddaddy would talk about the opry, n\u2019",
+     "last_line": "You can go anywhere n\u2019 see stars shine",
+     "start": 89.13,
+     "end": 116.72,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "CHORUS 3",
+     "first_line": "Down home ain\u2019t just Mississippi n\u2019",
+     "last_line": "Country goes way past Tennessee",
+     "start": 122.6,
+     "end": 138.35,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "BRIDGE",
+     "first_line": "They two-step in ev-er-y state I\u2019ve seen",
+     "last_line": "Country goes way past Tennessee",
+     "start": 138.79,
+     "end": 181.38,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "CHORUS 4",
+     "first_line": "Down home ain\u2019t just Mississippi n\u2019",
+     "last_line": "No, the South ain\u2019t just whistlin\u2019 Dixie",
+     "start": 183.77,
+     "end": 200.94,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "90d3ddd32134": {
+   "stl_track_id": "69207383",
+   "duration_sec": 196.76,
+   "fit": {
+    "best_shift_sec": -1.6,
+    "score_at_zero": 3.638,
+    "best_score": 4.324,
+    "median_score": 1.31
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "43f6994aa33c": {
+   "stl_track_id": "105229515",
+   "duration_sec": 186.28,
+   "fit": {
+    "best_shift_sec": -0.1,
+    "score_at_zero": 1.475,
+    "best_score": 1.477,
+    "median_score": 1.084
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.112928,
+   "sections": [
+    {
+     "blk": "BLK1+BLK2+BLK3",
+     "label": "VERSE 1",
+     "first_line": "I remember that look you used to get in your eyes",
+     "last_line": "If you could see, feel, taste, or hear it",
+     "start": 11.67,
+     "end": 41.07,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4+BLK5+BLK6",
+     "label": "VERSE 2",
+     "first_line": "That would be truest of true - who could ar-gue (but)",
+     "last_line": "Put down the phone",
+     "start": 49.14,
+     "end": 67.05,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "VERSE 3",
+     "first_line": "What you can reach out n\u2019 touch with your fingers, lingers",
+     "last_line": "\u201cBein\u2019 here\u201d used to mean standin\u2019-right-here\u2026.",
+     "start": 71.72,
+     "end": 90.9,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK8",
+     "label": "CHORUS 1",
+     "first_line": "Solid as a rock - loud as a blast - cold as ice-blue\u202f- you knew",
+     "last_line": "Put down the phone",
+     "start": 98.71,
+     "end": 116.05,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK9",
+     "label": "BRIDGE",
+     "first_line": "People have always done it",
+     "last_line": "We call it lost in space",
+     "start": 126.19,
+     "end": 140.41,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK10",
+     "label": "CHORUS 2",
+     "first_line": "\u201cBein\u2019 here\u201d used to mean bein\u2019-right-here\u2026.",
+     "last_line": "Put down the phone",
+     "start": 141.16,
+     "end": 175.87,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "4d0769c01c3f": {
+   "stl_track_id": "148166618",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 217.85
+  },
+  "540876993df3": {
+   "stl_track_id": "69168047",
+   "duration_sec": 189.2,
+   "fit": {
+    "best_shift_sec": 15.6,
+    "score_at_zero": 1.332,
+    "best_score": 1.62,
+    "median_score": 1.16
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "abb476dfaf50": {
+   "stl_track_id": "76197222",
+   "duration_sec": 144.85,
+   "fit": {
+    "best_shift_sec": 14.3,
+    "score_at_zero": 1.071,
+    "best_score": 1.223,
+    "median_score": 0.963
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "b2f0f9d218d9": {
+   "stl_track_id": "75014508",
+   "duration_sec": 178.81,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 1.303,
+    "best_score": 1.303,
+    "median_score": 1.059
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.137094,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "Like a hot-air balloon",
+     "last_line": "Right here next to you",
+     "start": 11.49,
+     "end": 34.62,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "It\u2019s these moments n\u2019 how they make me feel",
+     "last_line": "I\u2019m ridin\u2019 Cloud 10",
+     "start": 34.88,
+     "end": 42.35,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "Like a thief in the night",
+     "last_line": "You see what I\u2019m seein\u2019 in my arms ev\u2019ry day",
+     "start": 66.51,
+     "end": 91.61,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "It\u2019s these moments n\u2019 how they make me feel",
+     "last_line": "I\u2019m ridin\u2019 Cloud 10",
+     "start": 92.28,
+     "end": 115.75,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "BRIDGE",
+     "first_line": "Winds will blow n' rain will fall but",
+     "last_line": "We're up here on this cloud n' wow...",
+     "start": 120.43,
+     "end": 127.76,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 3",
+     "first_line": "It\u2019s these moments n\u2019 how they make me feel",
+     "last_line": "I\u2019m ridin\u2019 Cloud 10",
+     "start": 131.67,
+     "end": 159.45,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "VERSE 3",
+     "first_line": "Ridin' \u2013 ridin\u2019 Cloud TEN",
+     "last_line": "Ridin' - ridin' Cloud TEN",
+     "start": 162.39,
+     "end": 165.04,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "716ab3835bc1": {
+   "stl_track_id": "73847525",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 138.48
+  },
+  "5e36722ab38c": {
+   "stl_track_id": "110526280",
+   "duration_sec": 163.0,
+   "fit": {
+    "best_shift_sec": 4.3,
+    "score_at_zero": 1.249,
+    "best_score": 1.319,
+    "median_score": 1.017
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "7e12b145e5f9": {
+   "stl_track_id": "82908355",
+   "duration_sec": 153.63,
+   "fit": {
+    "best_shift_sec": -38.8,
+    "score_at_zero": 1.1,
+    "best_score": 1.123,
+    "median_score": 1.023
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "29d64dca94fb": {
+   "stl_track_id": "90227828",
+   "duration_sec": 323.3,
+   "fit": {
+    "best_shift_sec": 0.1,
+    "score_at_zero": 1.544,
+    "best_score": 1.547,
+    "median_score": 1.144
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.144464,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "They crossed the border at midnight",
+     "last_line": "200 miles they'll be clear",
+     "start": 10.77,
+     "end": 39.17,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Salt of the earth",
+     "last_line": "Salt of the earth",
+     "start": 41.55,
+     "end": 71.59,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "A dusty town in Arizona",
+     "last_line": "El patron's a wealthy man",
+     "start": 71.85,
+     "end": 89.63,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "Salt of the earth",
+     "last_line": "Salt of the earth",
+     "start": 104.59,
+     "end": 139.43,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "VERSE 3",
+     "first_line": "Seven years since she's seen her mother",
+     "last_line": "Say a prayer for their abuelita every night",
+     "start": 139.73,
+     "end": 183.83,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 3",
+     "first_line": "Salt of the earth",
+     "last_line": "Salt of the earth",
+     "start": 186.51,
+     "end": 220.72,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "VERSE 4",
+     "first_line": "Jesus walks the ditch by moonlight",
+     "last_line": "When will the American dream be mine?",
+     "start": 222.27,
+     "end": 256.44,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK8",
+     "label": "CHORUS 4",
+     "first_line": "Salt of the earth",
+     "last_line": "Salt of the earth",
+     "start": 258.81,
+     "end": 292.53,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "3d0a02f63f00": {
+   "stl_track_id": "72479226",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 166.06
+  },
+  "1e89fae9b822": {
+   "stl_track_id": "146266336",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 202.46
+  },
+  "aa78073e0d7c": {
+   "stl_track_id": "148167092",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 345.26
+  },
+  "4b27d8eb1602": {
+   "stl_track_id": "73997218",
+   "duration_sec": 205.45,
+   "fit": {
+    "best_shift_sec": 5.9,
+    "score_at_zero": 1.316,
+    "best_score": 1.458,
+    "median_score": 1.145
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "561ce81d955c": {
+   "stl_track_id": "64059751",
+   "duration_sec": 172.23,
+   "fit": {
+    "best_shift_sec": 16.2,
+    "score_at_zero": 1.174,
+    "best_score": 1.254,
+    "median_score": 0.989
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "4268469e8b73": {
+   "stl_track_id": "110446468",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 199.63
+  },
+  "ba4af033d88e": {
+   "stl_track_id": "167047865",
+   "duration_sec": 188.24,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 1.156,
+    "best_score": 1.156,
+    "median_score": 1.045
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "0bdf092d664a": {
+   "stl_track_id": "146291829",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 199.56
+  },
+  "49189e54779c": {
+   "stl_track_id": "114231659",
+   "duration_sec": 202.84,
+   "fit": {
+    "best_shift_sec": 17.6,
+    "score_at_zero": 1.057,
+    "best_score": 1.25,
+    "median_score": 1.02
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "ff26864279ea": {
+   "stl_track_id": "69168053",
+   "duration_sec": 210.47,
+   "fit": {
+    "best_shift_sec": 0.2,
+    "score_at_zero": 3.524,
+    "best_score": 3.633,
+    "median_score": 1.151
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "c9a7bbbfd493": {
+   "stl_track_id": "69168056",
+   "duration_sec": 239.44,
+   "fit": {
+    "best_shift_sec": 35.8,
+    "score_at_zero": 1.475,
+    "best_score": 1.656,
+    "median_score": 1.267
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "dedeb00ce6ff": {
+   "stl_track_id": "73277502",
+   "duration_sec": 193.93,
+   "fit": {
+    "best_shift_sec": 25.4,
+    "score_at_zero": 1.045,
+    "best_score": 1.183,
+    "median_score": 0.997
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "ea602df5e384": {
+   "stl_track_id": "166995669",
+   "duration_sec": 193.93,
+   "fit": {
+    "best_shift_sec": 19.2,
+    "score_at_zero": 1.22,
+    "best_score": 1.224,
+    "median_score": 1.023
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.097319,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "For months now you\u2019ve been in my eyes",
+     "last_line": "Here hangin\u2019 in a trance",
+     "start": 2.98,
+     "end": 26.06,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Ev\u2019ry minute of the day (with) ev\u2019ry beat of my heart",
+     "last_line": "Spark the flame",
+     "start": 30.37,
+     "end": 48.38,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "(See) For years now I\u2019ve built me a world (but)",
+     "last_line": "Stop n\u2019 find out",
+     "start": 49.81,
+     "end": 73.69,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "Ev\u2019ry minute of the day (with) ev\u2019ry beat of my heart",
+     "last_line": "Spark the flame",
+     "start": 79.01,
+     "end": 92.61,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "VERSE 3",
+     "first_line": "Your eyes shine like starlight on a dark night",
+     "last_line": "I\u2019m ready for ignitin\u2019",
+     "start": 95.37,
+     "end": 114.32,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6+BLK7+BLK8+BLK9",
+     "label": "CHORUS 3",
+     "first_line": "Ev\u2019ry minute of the day with ev\u2019ry beat of my heart",
+     "last_line": "Oh",
+     "start": 116.92,
+     "end": 135.09,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK10+BLK11",
+     "label": "CHORUS 4",
+     "first_line": "Ev\u2019ry minute of the day with ev\u2019ry beat of my heart",
+     "last_line": "Yeah",
+     "start": 136.35,
+     "end": 173.26,
+     "start_ok": true,
+     "end_ok": false,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "CROSSES_THE_NEXT_SECTION"
+    },
+    {
+     "blk": "BLK12+BLK13+BLK14",
+     "label": "VERSE 4",
+     "first_line": "Spark the flame",
+     "last_line": "Spark the flame",
+     "start": 173.24,
+     "end": 188.39,
+     "start_ok": false,
+     "end_ok": true,
+     "start_why": "CROSSES_THE_NEXT_SECTION",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "f88d96ddc165": {
+   "stl_track_id": "86475082",
+   "duration_sec": 180.04,
+   "fit": {
+    "best_shift_sec": 0.1,
+    "score_at_zero": 1.207,
+    "best_score": 1.212,
+    "median_score": 1.083
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "385630b4f370": {
+   "stl_track_id": "148168733",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 192.91
+  },
+  "43414e39e843": {
+   "stl_track_id": "167188527",
+   "duration_sec": 231.7,
+   "fit": {
+    "best_shift_sec": 37.4,
+    "score_at_zero": 1.066,
+    "best_score": 1.249,
+    "median_score": 1.061
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "8672450980a0": {
+   "stl_track_id": "107879609",
+   "duration_sec": 164.41,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 1.22,
+    "best_score": 1.22,
+    "median_score": 1.078
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "86f5830348f8": {
+   "stl_track_id": "167947724",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 237.58
+  },
+  "0b3f4c5c1692": {
+   "stl_track_id": "109942003",
+   "duration_sec": 197.54,
+   "fit": {
+    "best_shift_sec": -0.2,
+    "score_at_zero": 1.944,
+    "best_score": 1.947,
+    "median_score": 1.269
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.053622,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "She\u2019d been fightin\u2019 all along",
+     "last_line": "Always shared a friendly word",
+     "start": 15.61,
+     "end": 19.04,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Always treasured Mother Earth",
+     "last_line": "Tell Heather, we\u2019ll always know",
+     "start": 23.35,
+     "end": 33.79,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "How she made us proud n\u2019 we\u2019ll grow",
+     "last_line": "\u2026Her life mattered",
+     "start": 38.37,
+     "end": 61.9,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "VERSE 3",
+     "first_line": "She went out with her friends n\u2019",
+     "last_line": "She knows how the Bible reads",
+     "start": 68.2,
+     "end": 79.85,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "CHORUS 2",
+     "first_line": "Tell Heather",
+     "last_line": "We\u2019ll always know",
+     "start": 96.51,
+     "end": 102.13,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "VERSE 4",
+     "first_line": "How she made us proud n\u2019 we\u2019ll grow",
+     "last_line": "\u2026Her life mattered",
+     "start": 104.82,
+     "end": 123.95,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "BRIDGE",
+     "first_line": "Let\u2019s make it clear",
+     "last_line": "How she made us proud n\u2019 we\u2019ll grow",
+     "start": 125.6,
+     "end": 161.0,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK8",
+     "label": "CHORUS 3",
+     "first_line": "Tell Heather",
+     "last_line": "We\u2019ll always know",
+     "start": 163.81,
+     "end": 168.97,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK9",
+     "label": "VERSE 5",
+     "first_line": "How she made us proud n\u2019 we\u2019ll grow",
+     "last_line": "\u2026Her life matters",
+     "start": 171.75,
+     "end": 194.97,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC"
+    }
+   ],
+   "instrumental": [
+    {
+     "start": 0.0,
+     "end": 15.52,
+     "where": "opening",
+     "vocal_frames_share": 0.009
+    }
+   ]
+  },
+  "104632d27111": {
+   "stl_track_id": "105229977",
+   "duration_sec": 259.03,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 1.859,
+    "best_score": 1.859,
+    "median_score": 1.139
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.087017,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "Kids came to the game - no one knew my name",
+     "last_line": "Got home n' went into the front room",
+     "start": 14.27,
+     "end": 54.47,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2+BLK3",
+     "label": "CHORUS 1",
+     "first_line": "Looked around at what had become too (too)",
+     "last_line": "'Cause after a while I realize daddy's not comin' home",
+     "start": 65.29,
+     "end": 89.0,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4+BLK5",
+     "label": "VERSE 2",
+     "first_line": "He used to sit right there n' I cried",
+     "last_line": "Got home n' went into the main room",
+     "start": 89.68,
+     "end": 167.48,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6+BLK7+BLK8",
+     "label": "CHORUS 2",
+     "first_line": "Looked around at what had become too (too)",
+     "last_line": "Sit-in' there by that empty chair",
+     "start": 169.65,
+     "end": 203.23,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK9",
+     "label": "VERSE 3",
+     "first_line": "I carried it out the door all by myself",
+     "last_line": "Not that empty chair",
+     "start": 208.25,
+     "end": 254.26,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": [
+    {
+     "start": 254.86,
+     "end": 259.03,
+     "where": "ending",
+     "vocal_frames_share": 0.0
+    }
+   ]
+  },
+  "ca55b9a7bcf2": {
+   "stl_track_id": "148168845",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 279.04
+  },
+  "b2f5cf720d59": {
+   "stl_track_id": "64059291",
+   "duration_sec": 215.22,
+   "fit": {
+    "best_shift_sec": -0.2,
+    "score_at_zero": 1.453,
+    "best_score": 1.455,
+    "median_score": 1.108
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.144513,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "Never will forget that day or that yard",
+     "last_line": "Close my eyes \u2013 n\u2019 yeah \u2013 I can still feel it",
+     "start": 4.35,
+     "end": 32.45,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Years come n\u2019 go without explanation",
+     "last_line": "(If I could) I\u2019d do it all again without hesitation",
+     "start": 35.02,
+     "end": 51.39,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "CHORUS 2",
+     "first_line": "The only thing diff\u2019rent I\u2019d need to do,",
+     "last_line": "Yeah\u2026that\u2019s a Have-To",
+     "start": 52.03,
+     "end": 67.18,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "VERSE 2",
+     "first_line": "Finished packin\u2019 as he waited patiently",
+     "last_line": "Closed his eyes \u2013 oh \u2013 knew I had to go__ (he said)",
+     "start": 71.51,
+     "end": 105.36,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "CHORUS 3",
+     "first_line": "Years come n\u2019 go without explanation (If I could)",
+     "last_line": "I\u2019d do it all again without hesitation",
+     "start": 108.59,
+     "end": 117.63,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "VERSE 3",
+     "first_line": "The only thing diff\u2019rent I\u2019d need to do",
+     "last_line": "That\u2019s a Have-To",
+     "start": 118.43,
+     "end": 129.09,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "VERSE 4",
+     "first_line": "Daddy didn\u2019t make it to my wedding day",
+     "last_line": "\u2026That night I placed a flower on his tombstone",
+     "start": 131.05,
+     "end": 162.96,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK8",
+     "label": "CHORUS 4",
+     "first_line": "Years come n\u2019 go without explanation",
+     "last_line": "(If I could) I\u2019d do it all again without hesitation",
+     "start": 170.64,
+     "end": 173.71,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK9",
+     "label": "CHORUS 5",
+     "first_line": "The only thing diff\u2019rent I\u2019d need to do,",
+     "last_line": "Yeah\u2026that\u2019s a Have-To",
+     "start": 176.36,
+     "end": 186.32,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK10",
+     "label": "OUTRO",
+     "first_line": "That\u2019s a have-to",
+     "last_line": "Never will forget that day or that yard",
+     "start": 197.73,
+     "end": 206.87,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": [
+    {
+     "start": 0.0,
+     "end": 4.24,
+     "where": "opening",
+     "vocal_frames_share": 0.0
+    }
+   ]
+  },
+  "c32efb1fc484": {
+   "stl_track_id": "80962200",
+   "duration_sec": 168.73,
+   "fit": {
+    "best_shift_sec": 0.1,
+    "score_at_zero": 2.285,
+    "best_score": 2.289,
+    "median_score": 1.082
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.063402,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "She had her feet up on the dashboard",
+     "last_line": "Yeah she\u2019s all mine",
+     "start": 12.57,
+     "end": 44.0,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "That\u2019s my girl dancing in the green summer dress",
+     "last_line": "That\u2019s my girl",
+     "start": 46.0,
+     "end": 59.48,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "When she wakes up in the light of morning",
+     "last_line": "But we\u2019ll give it one hell of a spin",
+     "start": 60.52,
+     "end": 92.55,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "That\u2019s my girl dancing in the green summer dress",
+     "last_line": "That\u2019s my girl",
+     "start": 94.62,
+     "end": 105.14,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "VERSE 3",
+     "first_line": "I can\u2019t ever picture my life without her in it",
+     "last_line": "I\u2019ll stand by her side every day, every minute",
+     "start": 118.8,
+     "end": 135.17,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 3",
+     "first_line": "That\u2019s my girl dancing in the green summer dress",
+     "last_line": "That\u2019s my girl",
+     "start": 135.44,
+     "end": 147.29,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "OUTRO",
+     "first_line": "That\u2019s my girl",
+     "last_line": "Yeah that\u2019s my girl",
+     "start": 148.97,
+     "end": 157.99,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC"
+    }
+   ],
+   "instrumental": [
+    {
+     "start": 158.03,
+     "end": 168.73,
+     "where": "ending",
+     "vocal_frames_share": 0.0
+    }
+   ]
+  },
+  "e1e048d691ee": {
+   "stl_track_id": "64066851",
+   "duration_sec": 135.29,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 2.328,
+    "best_score": 2.328,
+    "median_score": 1.145
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.089976,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "If you wander the woods at midnight on Halloween",
+     "last_line": "you'll hear a sound that chills you to the bone!",
+     "start": 3.24,
+     "end": 24.88,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "When the witches wizards and warlocksall romp",
+     "last_line": "The Cemetery Stomp!",
+     "start": 26.45,
+     "end": 57.36,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "Well the trolls 2-step like they're in a trance.",
+     "last_line": "Zombies try to keep up & sing along.",
+     "start": 61.46,
+     "end": 85.52,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "When the witches wizards and warlocks all romp.",
+     "last_line": "When they're doing a dance they call",
+     "start": 86.21,
+     "end": 130.69,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "8769ea74c740": {
+   "stl_track_id": "106757197",
+   "duration_sec": 20.41,
+   "fit": {
+    "best_shift_sec": 0.3,
+    "score_at_zero": 4.208,
+    "best_score": 4.374,
+    "median_score": 0.0
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "72e8ab0e85d7": {
+   "stl_track_id": "120388421",
+   "duration_sec": 135.26,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 2.28,
+    "best_score": 2.28,
+    "median_score": 1.138
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.093469,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "If you wander the woods at midnight on Halloween",
+     "last_line": "you'll hear a sound that chills you to the bone!",
+     "start": 3.24,
+     "end": 24.88,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "When the witches wizards and warlocksall romp",
+     "last_line": "The Cemetery Stomp!",
+     "start": 26.45,
+     "end": 57.36,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "Well the trolls 2-step like they're in a trance.",
+     "last_line": "Zombies try to keep up & sing along.",
+     "start": 61.76,
+     "end": 85.52,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "When the witches wizards and warlocks all romp.",
+     "last_line": "When they're doing a dance they call",
+     "start": 86.2,
+     "end": 130.69,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "62057d3ed498": {
+   "stl_track_id": "89051849",
+   "duration_sec": 218.7,
+   "fit": {
+    "best_shift_sec": 16.5,
+    "score_at_zero": 1.046,
+    "best_score": 1.25,
+    "median_score": 1.088
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "b15b886dcd30": {
+   "stl_track_id": "148169111",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 242.31
+  },
+  "4e7e0ca60459": {
+   "stl_track_id": "105852568",
+   "duration_sec": 230.93,
+   "fit": {
+    "best_shift_sec": 0.1,
+    "score_at_zero": 3.937,
+    "best_score": 3.967,
+    "median_score": 1.437
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.040345,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "Been tastin' dirt - ev'ry step gets worse",
+     "last_line": "Do what you got to to have work",
+     "start": 1.85,
+     "end": 34.04,
+     "start_ok": true,
+     "end_ok": false,
+     "start_why": "IN_THE_MUSIC",
+     "end_why": "CROSSES_THE_NEXT_SECTION"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Cowboyin' is knowin' -- seasons n' reasons",
+     "last_line": "Just ride--- off----in--to-----the new sunset",
+     "start": 34.02,
+     "end": 65.65,
+     "start_ok": false,
+     "end_ok": true,
+     "start_why": "CROSSES_THE_NEXT_SECTION",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "Countless miles, seein' so-long tears in her eyes (so I)",
+     "last_line": "Feel that way with ev'ry goodbye",
+     "start": 65.77,
+     "end": 104.54,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "Cowboyin' is knowin' -- seasons n' reasons",
+     "last_line": "Just ride--- off----in--to-----the new sunset",
+     "start": 104.89,
+     "end": 135.18,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "BRIDGE",
+     "first_line": "Can sit around n' gather dust (or)",
+     "last_line": "Yo, Buck ----- cowboy up!",
+     "start": 139.37,
+     "end": 165.12,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 3",
+     "first_line": "Cowboyin' is knowin' -- seasons n' reasons",
+     "last_line": "Just ride--- off----in--to-----the new sunset",
+     "start": 166.47,
+     "end": 198.23,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "OUTRO",
+     "first_line": "Replayin' memories...of th' last time I left",
+     "last_line": "Just ride off into the new sunset",
+     "start": 198.45,
+     "end": 220.29,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "f0bed75175f6": {
+   "stl_track_id": "106875238",
+   "duration_sec": 246.07,
+   "fit": {
+    "best_shift_sec": -0.1,
+    "score_at_zero": 2.858,
+    "best_score": 2.864,
+    "median_score": 1.267
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.11051,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "I went out to be alone 'neath the moon n' stars",
+     "last_line": "A final goodbye - played your last card",
+     "start": 12.69,
+     "end": 44.39,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "VERSE 2",
+     "first_line": "PreCh1",
+     "last_line": "I'm stumblin' - crumblin' - my life's been scarred",
+     "start": 44.97,
+     "end": 62.07,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "CHORUS 1",
+     "first_line": "Now you're a mem'ry trapped in time n'",
+     "last_line": "The only forever's that you're gone",
+     "start": 63.29,
+     "end": 109.64,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "VERSE 2",
+     "first_line": "A broken heart needs time to heal for real n'",
+     "last_line": "Tragedies don't come light - they draw dark",
+     "start": 111.94,
+     "end": 165.79,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "CHORUS 2",
+     "first_line": "Now you're a mem'ry trapped in time n'",
+     "last_line": "The real real forever ....",
+     "start": 166.62,
+     "end": 242.17,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC"
+    }
+   ],
+   "instrumental": []
+  },
+  "c5b99f54a09b": {
+   "stl_track_id": "69168066",
+   "duration_sec": 183.72,
+   "fit": {
+    "best_shift_sec": 3.8,
+    "score_at_zero": 1.142,
+    "best_score": 1.225,
+    "median_score": 0.982
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "b1840f155eee": {
+   "stl_track_id": "110595160",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 172.28
+  },
+  "70f0df948e4a": {
+   "stl_track_id": "148169263",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 245.84
+  },
+  "c7b42ee2d22a": {
+   "stl_track_id": "167191228",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 176.52
+  },
+  "1928ef722287": {
+   "stl_track_id": "104282855",
+   "duration_sec": 257.59,
+   "fit": {
+    "best_shift_sec": 0.2,
+    "score_at_zero": 2.288,
+    "best_score": 2.322,
+    "median_score": 1.194
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.035413,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "Imagine him - 20 years ago",
+     "last_line": "With the woman who held his heart",
+     "start": 13.57,
+     "end": 44.93,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Took his time growin' up - wasn't in no kinda rush n'",
+     "last_line": "This time--it's love",
+     "start": 45.57,
+     "end": 83.08,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "Hearts that don't love, won't get broken (but)",
+     "last_line": "Now, he's ready to take those vows",
+     "start": 95.01,
+     "end": 125.16,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "Took time growin' up - wasn't in no kinda rush n'",
+     "last_line": "This time--it's love",
+     "start": 128.9,
+     "end": 169.63,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC"
+    },
+    {
+     "blk": "BLK5",
+     "label": "BRIDGE",
+     "first_line": "He didn't need to see it written in bright lights (no)",
+     "last_line": "For the rest of his life...it's love",
+     "start": 177.45,
+     "end": 193.37,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 3",
+     "first_line": "Took time growin' up - wasn't in no kinda rush n'",
+     "last_line": "This time--it's love",
+     "start": 200.14,
+     "end": 238.34,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": [
+    {
+     "start": 0.0,
+     "end": 13.47,
+     "where": "opening",
+     "vocal_frames_share": 0.0
+    },
+    {
+     "start": 169.94,
+     "end": 177.34,
+     "where": "between",
+     "vocal_frames_share": 0.0
+    }
+   ]
+  },
+  "5e86cf4d2760": {
+   "stl_track_id": "106952469",
+   "duration_sec": 241.76,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 3.152,
+    "best_score": 3.152,
+    "median_score": 1.45
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.081321,
+   "sections": [
+    {
+     "blk": "BLK1+BLK2",
+     "label": "VERSE 1",
+     "first_line": "Time has moved so fast since I grew up",
+     "last_line": "Rang my boss",
+     "start": 5.81,
+     "end": 64.69,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3+BLK4",
+     "label": "CHORUS 1",
+     "first_line": "Said I wanted Friday off",
+     "last_line": "We don\u2019t get many of those days.............these days",
+     "start": 66.01,
+     "end": 96.65,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5+BLK6",
+     "label": "VERSE 2",
+     "first_line": "My wife phoned - needed to talk",
+     "last_line": "Rang my boss",
+     "start": 96.83,
+     "end": 125.28,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7+BLK8",
+     "label": "CHORUS 2",
+     "first_line": "Said I needed some time off",
+     "last_line": "We don\u2019t get many of those days.............these days",
+     "start": 125.97,
+     "end": 148.18,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK9",
+     "label": "VERSE 3",
+     "first_line": "Life\u2019s not about makin\u2019 money",
+     "last_line": "Said I need next week off",
+     "start": 149.59,
+     "end": 189.2,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK10+BLK11",
+     "label": "CHORUS 3",
+     "first_line": "To spend more time with my kid",
+     "last_line": "Not these days...",
+     "start": 189.87,
+     "end": 235.15,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC"
+    }
+   ],
+   "instrumental": [
+    {
+     "start": 0.0,
+     "end": 5.71,
+     "where": "opening",
+     "vocal_frames_share": 0.0
+    },
+    {
+     "start": 235.45,
+     "end": 241.76,
+     "where": "ending",
+     "vocal_frames_share": 0.0
+    }
+   ]
+  },
+  "7d6baeb0c495": {
+   "stl_track_id": "64057105",
+   "duration_sec": 205.3,
+   "fit": {
+    "best_shift_sec": 16.4,
+    "score_at_zero": 1.083,
+    "best_score": 1.203,
+    "median_score": 1.062
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "5c4920c75d32": {
+   "stl_track_id": "71121598",
+   "duration_sec": 170.42,
+   "fit": {
+    "best_shift_sec": -0.1,
+    "score_at_zero": 1.52,
+    "best_score": 1.524,
+    "median_score": 1.159
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.124392,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "V1)",
+     "last_line": "For the child I have been____",
+     "start": 12.71,
+     "end": 33.29,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "BRIDGE",
+     "first_line": "Ch1)",
+     "last_line": "We wish upon to a twinklin\u2019 star",
+     "start": 36.7,
+     "end": 48.04,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "We wonder who we are",
+     "last_line": "V2)",
+     "start": 50.12,
+     "end": 84.16,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "VERSE 3",
+     "first_line": "(Oh)",
+     "last_line": "OUTRO)",
+     "start": 85.61,
+     "end": 153.85,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "VERSE 4",
+     "first_line": "Time keeps on movin' n' movin'",
+     "last_line": "I think she knew",
+     "start": 159.0,
+     "end": 161.55,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "e28d81519912": {
+   "stl_track_id": "199390490",
+   "duration_sec": 264.44,
+   "fit": {
+    "best_shift_sec": 35.2,
+    "score_at_zero": 1.005,
+    "best_score": 2.464,
+    "median_score": 1.005
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "23c1563c1cc8": {
+   "stl_track_id": "99647594",
+   "duration_sec": 168.8,
+   "fit": {
+    "best_shift_sec": 1.3,
+    "score_at_zero": 1.183,
+    "best_score": 1.204,
+    "median_score": 1.02
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.123667,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "Makin\u2019 tire tracks - way out back",
+     "last_line": "Stand up wherever you fall",
+     "start": 0.0,
+     "end": 38.75,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Find a way to get through it all, \u2018cause",
+     "last_line": "Find a way to get through it all, \u2018cause",
+     "start": 40.53,
+     "end": 46.67,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "You\u2019ll see all we need",
+     "last_line": "Whoa - All we really need are times like these",
+     "start": 50.23,
+     "end": 68.75,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "VERSE 3",
+     "first_line": "Radio up - fire risin\u2019 high",
+     "last_line": "Some you miss n\u2019 some you grab (so)",
+     "start": 69.07,
+     "end": 86.27,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "CHORUS 2",
+     "first_line": "Stand up wherever you fall Find a way to get through it all, \u2018cause",
+     "last_line": "Stand up wherever you fall Find a way to get through it all, \u2018cause",
+     "start": 89.45,
+     "end": 90.0,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "BRIDGE",
+     "first_line": "You\u2019ll see all we need \u2026",
+     "last_line": "Whoa - All we really need are times like these",
+     "start": 97.76,
+     "end": 108.35,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "VERSE 4",
+     "first_line": "Let\u2019s get the most of tonight See what fun we can find",
+     "last_line": "Whoa - All we really need are times like these",
+     "start": 114.19,
+     "end": 165.47,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "1a5f26907e30": {
+   "stl_track_id": "161432944",
+   "duration_sec": 218.09,
+   "fit": {
+    "best_shift_sec": 0.1,
+    "score_at_zero": 2.269,
+    "best_score": 2.276,
+    "median_score": 1.323
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.050871,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "You know I know, you know I love you",
+     "last_line": "holding you's all I ever want",
+     "start": 10.87,
+     "end": 54.13,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "You nourish my soul, how ocean waves roll",
+     "last_line": "For you to love me",
+     "start": 55.59,
+     "end": 91.96,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "We can go by land, water, or air",
+     "last_line": "Loving the love we're making",
+     "start": 104.85,
+     "end": 126.09,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "You nourish my soul, how ocean waves roll",
+     "last_line": "For you to love me",
+     "start": 126.51,
+     "end": 152.47,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "BRIDGE",
+     "first_line": "You can't know the holes your love fills",
+     "last_line": "And it'll be lasting",
+     "start": 155.96,
+     "end": 165.94,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 3",
+     "first_line": "You nourish my soul, how ocean waves roll",
+     "last_line": "To love me",
+     "start": 167.77,
+     "end": 208.47,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "36659fdc41f1": {
+   "stl_track_id": "99647598",
+   "duration_sec": 203.83,
+   "fit": {
+    "best_shift_sec": 25.7,
+    "score_at_zero": 1.008,
+    "best_score": 1.24,
+    "median_score": 0.994
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "ec9c5f402398": {
+   "stl_track_id": "84325799",
+   "duration_sec": 225.57,
+   "fit": {
+    "best_shift_sec": 4.5,
+    "score_at_zero": 1.38,
+    "best_score": 1.492,
+    "median_score": 1.169
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "81f9d05aa8e6": {
+   "stl_track_id": "73928045",
+   "duration_sec": 166.79,
+   "fit": {
+    "best_shift_sec": 0.1,
+    "score_at_zero": 1.24,
+    "best_score": 1.242,
+    "median_score": 1.05
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.133911,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "When I see your eyes shine, oh the way they do",
+     "last_line": "Feels like fantasy was meant to be found",
+     "start": 10.89,
+     "end": 30.26,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Take hold of my hand n\u2019",
+     "last_line": "And these moments end too soon",
+     "start": 31.5,
+     "end": 53.3,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "Boy, this feelin\u2019s magic in a world grown so cold",
+     "last_line": "Tonight\u2019s meant for love, let\u2019s follow our free wills (so)",
+     "start": 58.42,
+     "end": 88.64,
+     "start_ok": true,
+     "end_ok": false,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "VOICES_RUN_TOGETHER"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "Take hold of my hand n\u2019",
+     "last_line": "And these moments end too soon",
+     "start": 88.64,
+     "end": 115.87,
+     "start_ok": false,
+     "end_ok": false,
+     "start_why": "VOICES_RUN_TOGETHER",
+     "end_why": "CROSSES_THE_NEXT_SECTION"
+    },
+    {
+     "blk": "BLK5",
+     "label": "BRIDGE",
+     "first_line": "Let\u2019s run with the night n\u2019 leave the world behind",
+     "last_line": "This feelin\u2019 feels so right, n\u2019 there\u2019s much more to find",
+     "start": 115.57,
+     "end": 126.33,
+     "start_ok": false,
+     "end_ok": true,
+     "start_why": "CROSSES_THE_NEXT_SECTION",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 3",
+     "first_line": "Take hold of my hand n\u2019",
+     "last_line": "These moments end too soon",
+     "start": 136.2,
+     "end": 164.33,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC"
+    }
+   ],
+   "instrumental": []
+  },
+  "5b1f26b431a4": {
+   "stl_track_id": "183026769",
+   "duration_sec": 209.42,
+   "fit": {
+    "best_shift_sec": 35.6,
+    "score_at_zero": 1.121,
+    "best_score": 2.434,
+    "median_score": 1.268
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "8f14314558f5": {
+   "stl_track_id": "104835505",
+   "duration_sec": 30.54,
+   "fit": {
+    "best_shift_sec": -26.2,
+    "score_at_zero": 1.13,
+    "best_score": 1.657,
+    "median_score": 0.945
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "0c8df4c0b6f6": {
+   "stl_track_id": "86744337",
+   "duration_sec": 144.12,
+   "fit": {
+    "best_shift_sec": 0.1,
+    "score_at_zero": 1.21,
+    "best_score": 1.213,
+    "median_score": 1.052
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "092ea12ad69a": {
+   "stl_track_id": "148168882",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 283.22
+  },
+  "d979af8b5246": {
+   "stl_track_id": "148169321",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 276.27
+  },
+  "aa0a7a5e8e04": {
+   "stl_track_id": "182116622",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 286.15
+  },
+  "7ab5750bd928": {
+   "stl_track_id": "75958831",
+   "duration_sec": 196.88,
+   "fit": {
+    "best_shift_sec": 31.1,
+    "score_at_zero": 1.062,
+    "best_score": 1.137,
+    "median_score": 1.027
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "9d3cbd0bf918": {
+   "stl_track_id": "152025173",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 286.27
+  },
+  "36cf136ef062": {
+   "stl_track_id": "145591582",
+   "duration_sec": 205.56,
+   "fit": {
+    "best_shift_sec": 0.1,
+    "score_at_zero": 1.223,
+    "best_score": 1.226,
+    "median_score": 1.107
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "5179e037bd2f": {
+   "stl_track_id": "113922063",
+   "duration_sec": 213.52,
+   "fit": {
+    "best_shift_sec": -8.1,
+    "score_at_zero": 1.761,
+    "best_score": 1.877,
+    "median_score": 1.399
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "bac852b46268": {
+   "stl_track_id": "143240033",
+   "duration_sec": 229.28,
+   "fit": {
+    "best_shift_sec": 0.8,
+    "score_at_zero": 2.675,
+    "best_score": 2.688,
+    "median_score": 1.495
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.03832,
+   "sections": [
+    {
+     "blk": "BLK8+BLK9",
+     "label": "VERSE 1",
+     "first_line": "Where's my friend? Where are you now?",
+     "last_line": "Amen",
+     "start": 9.63,
+     "end": 47.12,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5+BLK6+BLK7",
+     "label": "VERSE 2",
+     "first_line": "You're not around - I'm ready...for...it all...to..just...end",
+     "last_line": "My sounds go nowhere - end up lost (like me)",
+     "start": 50.28,
+     "end": 105.63,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK10+BLK11",
+     "label": "VERSE 3",
+     "first_line": "Where's my friend? Where are you now?",
+     "last_line": "...my friend....",
+     "start": 110.03,
+     "end": 162.11,
+     "start_ok": true,
+     "end_ok": false,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "CROSSES_THE_NEXT_SECTION"
+    },
+    {
+     "blk": "BLK1+BLK2+BLK3+BLK4",
+     "label": "VERSE 4",
+     "first_line": "Wand'rin' round here all alone --",
+     "last_line": "I need someone - oh I SAW no countdown n'",
+     "start": 161.99,
+     "end": 196.85,
+     "start_ok": false,
+     "end_ok": true,
+     "start_why": "CROSSES_THE_NEXT_SECTION",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "942052dca282": {
+   "stl_track_id": "116311552",
+   "duration_sec": 228.08,
+   "fit": {
+    "best_shift_sec": -34.7,
+    "score_at_zero": 1.029,
+    "best_score": 1.117,
+    "median_score": 1.034
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "52181d7fd3fb": {
+   "stl_track_id": "152025171",
+   "state": "NO_SECTION_MAP",
+   "duration_sec": 297.38
+  },
+  "35821e124119": {
+   "stl_track_id": "123174367",
+   "duration_sec": 253.34,
+   "fit": {
+    "best_shift_sec": -6.7,
+    "score_at_zero": 1.652,
+    "best_score": 2.684,
+    "median_score": 1.509
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "ec77634d9e61": {
+   "stl_track_id": "64057117",
+   "duration_sec": 216.03,
+   "fit": {
+    "best_shift_sec": -0.2,
+    "score_at_zero": 1.308,
+    "best_score": 1.313,
+    "median_score": 1.093
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.019199,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "Holding hands the other day",
+     "last_line": "Your eyes fly n\u2019 I can\u2019t see",
+     "start": 2.25,
+     "end": 49.09,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "You stop talking",
+     "last_line": "I start walking\u2026walking away",
+     "start": 61.1,
+     "end": 69.03,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "Will you please give me a hand",
+     "last_line": "They're just stories \u2013 baby, it\u2019s not me",
+     "start": 72.5,
+     "end": 112.42,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "You stop talking",
+     "last_line": "I start walking\u2026walking away",
+     "start": 124.98,
+     "end": 141.75,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "BRIDGE",
+     "first_line": "By now we've gone too far",
+     "last_line": "C\u2019mon girl, let me back inside",
+     "start": 156.8,
+     "end": 174.0,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 3",
+     "first_line": "You stop talking",
+     "last_line": "I start walking\u2026walking away",
+     "start": 188.28,
+     "end": 194.79,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "OUTRO",
+     "first_line": "You stop talkin'",
+     "last_line": "Your eyes say that there's nothin' left to find\u2026\u2026",
+     "start": 195.48,
+     "end": 202.63,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "b42f284c732b": {
+   "stl_track_id": "121721707",
+   "duration_sec": 170.53,
+   "fit": {
+    "best_shift_sec": 21.1,
+    "score_at_zero": 1.212,
+    "best_score": 1.224,
+    "median_score": 1.05
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.095714,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "What do you think about standin' alone each day",
+     "last_line": "Runnin' free of fences - runnin' with the power of a train",
+     "start": 1.61,
+     "end": 16.59,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "I'm soakin' soggy sloppy - my body's wet as it can get n'",
+     "last_line": "When I feel your heart poundin'? (oh yeah)",
+     "start": 17.78,
+     "end": 37.94,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "What do you think about layin' alone each night?",
+     "last_line": "(oh, I'm Screamin' (yeah)",
+     "start": 49.71,
+     "end": 70.09,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "I'm soakin' soggy sloppy - my body's wet as it can get n'",
+     "last_line": "When I feel your heart poundin' (oh yeah)",
+     "start": 70.55,
+     "end": 96.08,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "VERSE 3",
+     "first_line": "Steamin' - dreamin' - I'm screamin' - out your name",
+     "last_line": "When it pours, I'll stop the rain",
+     "start": 102.95,
+     "end": 109.99,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 3",
+     "first_line": "I'm soakin' soggy sloppy - my body's wet as it can get n'",
+     "last_line": "When I feel your heart poundin'",
+     "start": 119.9,
+     "end": 146.51,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "VERSE 4",
+     "first_line": " When I feel your heart poundin'",
+     "last_line": "Love how that\u2019s soundin\u2019",
+     "start": 149.7,
+     "end": 164.95,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "2fd46946265b": {
+   "stl_track_id": "91923415",
+   "duration_sec": 242.52,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 1.86,
+    "best_score": 1.86,
+    "median_score": 1.529
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.052106,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "When I was young \u2013 I\u2019d take the long way",
+     "last_line": "Ma just grinned \u2013 she tried to hold the laughter in",
+     "start": 7.03,
+     "end": 54.64,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "She said, boy, ya\u2019 just take your time",
+     "last_line": "It\u2019s just fine \u2013 this is your time",
+     "start": 55.61,
+     "end": 92.26,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "Now I\u2019m racin\u2019 \u2013 chasin - deadlines from behind",
+     "last_line": "Go-in\u2019 way, way too fast -- to see what I\u2019m leavin\u2019 back",
+     "start": 93.11,
+     "end": 134.23,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "She said boy, ya\u2019 just take your time",
+     "last_line": "It\u2019s just fine \u2013 this is your time",
+     "start": 138.64,
+     "end": 168.05,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "VERSE 3",
+     "first_line": "Oh, I\u2019ve gotta take my time",
+     "last_line": "Yeah, it\u2019s just fine - this is your time",
+     "start": 172.09,
+     "end": 194.92,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 3",
+     "first_line": "She said, boy, ya' just take your time",
+     "last_line": "It\u2019s just fine \u2013 this is your time",
+     "start": 224.37,
+     "end": 225.81,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    }
+   ],
+   "instrumental": []
+  },
+  "10ad7f72c4e5": {
+   "stl_track_id": "104283183",
+   "duration_sec": 209.42,
+   "fit": {
+    "best_shift_sec": -25.3,
+    "score_at_zero": 1.236,
+    "best_score": 1.249,
+    "median_score": 1.124
+   },
+   "state": "SECTIONS_WITHHELD_TIMELINE_NOT_PROVEN_ON_THE_STREAM"
+  },
+  "93fc0577fa92": {
+   "stl_track_id": "164105457",
+   "duration_sec": 172.88,
+   "fit": {
+    "best_shift_sec": 0.0,
+    "score_at_zero": 2.631,
+    "best_score": 2.631,
+    "median_score": 1.054
+   },
+   "state": "MEASURED_ON_THE_STREAM",
+   "level": 0.066577,
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "The field's always tipped, on levels so I slipped, and hours passed",
+     "last_line": "Won't be any going back",
+     "start": 0.23,
+     "end": 2.19,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Oh, oh, I ain't gonna stop",
+     "last_line": "I'm coming back in when I do, you better watch out",
+     "start": 15.21,
+     "end": 39.49,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK3",
+     "label": "VERSE 2",
+     "first_line": "I can take life's punches, even in bunches.",
+     "last_line": "You're done messing with me.",
+     "start": 42.43,
+     "end": 65.43,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK4",
+     "label": "CHORUS 2",
+     "first_line": "Oh, oh, I ain't gonna stop",
+     "last_line": "I'm coming back in when I do, you better watch out",
+     "start": 66.65,
+     "end": 94.61,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK5",
+     "label": "BRIDGE",
+     "first_line": "I ain't talking mean",
+     "last_line": "A determined dangerous man",
+     "start": 114.37,
+     "end": 119.45,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK6",
+     "label": "CHORUS 3",
+     "first_line": "Oh, oh, I ain't gonna stop",
+     "last_line": "I'm coming back in when I do, you better watch out",
+     "start": 124.73,
+     "end": 153.05,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC_PAST_AN_ADLIB"
+    },
+    {
+     "blk": "BLK7",
+     "label": "OUTRO",
+     "first_line": "You better watch out",
+     "last_line": "You better watch out",
+     "start": 160.93,
+     "end": 162.95,
+     "start_ok": true,
+     "end_ok": true,
+     "start_why": "IN_THE_MUSIC_PAST_AN_ADLIB",
+     "end_why": "IN_THE_MUSIC"
+    }
+   ],
+   "instrumental": [
+    {
+     "start": 163.21,
+     "end": 172.88,
+     "where": "ending",
+     "vocal_frames_share": 0.0
+    }
+   ]
+  }
+ }
+}

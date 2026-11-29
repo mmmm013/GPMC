@@ -45,7 +45,7 @@ export default function MarketingDashboard() {
           <div className="space-y-4">
             <AuditItem label="Test Brave Eagle" sub="Does the modal open?" active={audit.braveFly} onClick={() => toggleAudit('braveFly')} />
             <AuditItem label="Check Kleigh Clips" sub="Are videos loading?" active={audit.kleighClips} onClick={() => toggleAudit('kleighClips')} />
-            <AuditItem label="Verify MIP Access" sub="Does gpmpro26 work?" active={audit.mipPass} onClick={() => toggleAudit('mipPass')} />
+            <AuditItem label="Verify MIP Access" sub="Does /mip open /sync?" active={audit.mipPass} onClick={() => toggleAudit('mipPass')} />
             <AuditItem label="Review Stripe Ledger" sub="Check for failed payments" active={audit.stripeCheck} onClick={() => toggleAudit('stripeCheck')} />
           </div>
         </div>

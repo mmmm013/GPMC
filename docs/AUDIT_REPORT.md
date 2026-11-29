@@ -155,7 +155,7 @@ if (supabase) {
 **Status:** ⚠️ CONDITIONAL - Requires Supabase  
 **Silo:** ✅ ESTABLISHED - Password-protected professional portal  
 **Path:** `/mip` - Optimized static route  
-**Security:** ✅ PROTECTED - Password gate: "gpmpro26"  
+**Security:** RETIRED 2026-11-29 - /mip now redirects to /sync; its password gate is gone  
 **Audio:** ✅ FULL FUNCTIONALITY with Supabase  
 **Features:**
 - ✅ Password authentication
@@ -274,7 +274,7 @@ Hybrid: Supabase + local JSON
 - /kleigh, /heroes, /jazz, /ships, /who - No sensitive data
 
 ### ✅ Protected Pages
-- **/mip** - Password protected ("gpmpro26")
+- **/mip** - RETIRED 2026-11-29, redirects to /sync
 
 ### ✅ Environment Variable Handling
 All pages check for env vars before using Supabase:
