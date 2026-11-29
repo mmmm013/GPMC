@@ -54,6 +54,28 @@ for (const f of files) {
   if (VALUE_IMPORT.test(s)) problems.push(`${f} imports the stripe package as a value. Use stripeClient() from ${ONE_PLACE} (import type is fine).`);
 }
 
+// Hard-coded Stripe payment links (buy.stripe.com / donate.stripe.com). Each must be a link that lives in
+// acct_1UH2VsRBP1Y9IAbL (the account GD can reach).
+// A link from any other account charges into an account nobody can open. Add a new link here only after
+// creating it in acct_1UH2VsRBP1Y9IAbL, with an after_completion redirect back to gputnammusic.com
+// (k-kut LLBP-051: Stripe's own thank-you page is a dead end).
+const NEW_ACCOUNT_LINKS = new Map([
+  ['https://buy.stripe.com/3cI4gB79T5CidHz7c4es00n', 'plink_1UhGFrRBP1Y9IAbLtFhxRnUE KLEAN KUTs - Digital Music Link $49'],
+  ['https://buy.stripe.com/28E4gBam53uagTL9kces00o', 'plink_1UhGFwRBP1Y9IAbLyecqsbcr Mini-KUT Audio Experience $29'],
+  ['https://buy.stripe.com/fZu4gBdyh3uadHz7c4es00p', 'plink_1UhGFzRBP1Y9IAbL3hs6cTaq kUpId Creator Suite $99/year'],
+]);
+const LINK = /https?:\/\/(?:buy|donate)\.stripe\.com\/[A-Za-z0-9_-]+/g;
+let links = 0;
+for (const f of files) {
+  const s = fs.readFileSync(path.join(root, f), 'utf8');
+  for (const m of s.matchAll(LINK)) {
+    links++;
+    const u = m[0].replace(/^http:/, 'https:');
+    if (NEW_ACCOUNT_LINKS.has(u)) continue;
+    problems.push(`${f} has payment link ${m[0]}, which is not a known link in acct_1UH2VsRBP1Y9IAbL. Create it there and add it to NEW_ACCOUNT_LINKS in this guard.`);
+  }
+}
+
 const one = fs.existsSync(path.join(root, ONE_PLACE)) ? fs.readFileSync(path.join(root, ONE_PLACE), 'utf8') : '';
 if (!one) problems.push(`${ONE_PLACE} is missing.`);
 else {
@@ -71,4 +93,4 @@ if (problems.length) {
   for (const p of problems) console.error(`  - ${p}`);
   process.exit(1);
 }
-console.log(`audit-stripe-key-one-place: ok (${checked} files; every Stripe client comes from ${ONE_PLACE})`);
+console.log(`audit-stripe-key-one-place: ok (${checked} files; every Stripe client comes from ${ONE_PLACE}; ${links} payment links all known)`);
