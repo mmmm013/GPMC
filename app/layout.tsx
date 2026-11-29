@@ -7,9 +7,26 @@ import SiteVisit from "@/components/SiteVisit";
 import HelpLine988 from "@/components/HelpLine988";
 import SeasonalTouch from "@/components/SeasonalTouch";
 
+// Share card: without og:image a shared link showed bare. Card made by
+// scripts/share-images/render_og_card.py.
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.gputnammusic.com"),
   title: "G Putnam Music",
   description: "G Putnam Music: songs to hear, and HUGs to send.",
+  openGraph: {
+    title: "G Putnam Music",
+    description: "G Putnam Music: songs to hear, and HUGs to send.",
+    url: "https://www.gputnammusic.com",
+    siteName: "G Putnam Music",
+    type: "website",
+    images: [{ url: "/share/og.png", width: 1200, height: 630, alt: "G Putnam Music: songs to hear, and HUGs to send." }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "G Putnam Music",
+    description: "G Putnam Music: songs to hear, and HUGs to send.",
+    images: ["/share/og.png"],
+  },
 };
 
 export default function RootLayout({
