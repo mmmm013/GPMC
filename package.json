@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/sync/audit-sync.mjs && node scripts/audit-heroes-and-supervisors-apart.mjs",
+    "prebuild": "node scripts/sync/audit-sync.mjs && node scripts/audit-heroes-and-supervisors-apart.mjs && node scripts/audit-stripe-key-one-place.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "echo \"lint skipped: next lint is not supported in this Next.js version; build/type-check CI remains active\"",

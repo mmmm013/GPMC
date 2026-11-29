@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
+import { stripeClient } from '@/lib/stripeSecretKey';
 
 export const runtime = 'nodejs';
 
@@ -34,21 +35,16 @@ const clean = (v: unknown, max = 500) => (typeof v === 'string' ? v.trim().slice
 
 export async function POST(req: NextRequest) {
   try {
-    const stripeKey = process.env.STRIPE_SECRET_KEY;
-    if (!stripeKey) {
+    const stripe = stripeClient();
+    if (!stripe) {
       return NextResponse.json(
         {
-          error: 'Checkout unavailable: STRIPE_SECRET_KEY is not configured',
-          missingEnv: ['STRIPE_SECRET_KEY'],
+          error: 'Checkout unavailable: no Stripe key is configured',
+          missingEnv: ['GPM_STRIPE_SECRET_KEY'],
         },
         { status: 503 }
       );
     }
-
-    const Stripe = (await import('stripe')).default;
-    const stripe = new Stripe(stripeKey, {
-      apiVersion: '2025-12-15.clover',
-    });
 
     let body: CheckoutBody;
     try {

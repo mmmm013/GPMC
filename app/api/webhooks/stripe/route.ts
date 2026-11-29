@@ -1,44 +1,44 @@
 import { NextRequest, NextResponse } from 'next/server';
-import Stripe from 'stripe';
+import type Stripe from 'stripe';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
-
-function getStripe() {
-  return new Stripe(process.env.STRIPE_SECRET_KEY!, {
-    apiVersion: '2025-12-15.clover',
-  });
-}
+import { stripeClient, stripeWebhookSecrets } from '@/lib/stripeSecretKey';
 
 export async function POST(req: NextRequest) {
-  const stripeKey = process.env.STRIPE_SECRET_KEY;
-  const webhookSecret = process.env.STRIPE_WEBHOOK_SECRET;
-  if (!stripeKey || !webhookSecret) {
+  const stripe = stripeClient();
+  const webhookSecrets = stripeWebhookSecrets();
+  if (!stripe || webhookSecrets.length === 0) {
     return NextResponse.json(
       {
         error: 'Webhook unavailable: Stripe environment is not configured',
         missingEnv: [
-          ...(!stripeKey ? ['STRIPE_SECRET_KEY'] : []),
-          ...(!webhookSecret ? ['STRIPE_WEBHOOK_SECRET'] : []),
+          ...(!stripe ? ['GPM_STRIPE_SECRET_KEY'] : []),
+          ...(webhookSecrets.length === 0 ? ['GPM_STRIPE_WEBHOOK_SECRET'] : []),
         ],
       },
       { status: 503 }
     );
   }
 
-  const stripe = getStripe();
   const body = await req.text();
   const sig = req.headers.get('stripe-signature');
   if (!sig) {
     return NextResponse.json({ error: 'Missing stripe-signature header' }, { status: 400 });
   }
 
-  let event: Stripe.Event;
-
-  try {
-    event = stripe.webhooks.constructEvent(body, sig, webhookSecret);
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : 'Unknown error';
-    console.error('Webhook signature verification failed:', message);
-    return NextResponse.json({ error: message }, { status: 400 });
+  // New account's endpoint first, then the old one's (see lib/stripeSecretKey.ts).
+  let event: Stripe.Event | null = null;
+  let lastError = 'Unknown error';
+  for (const secret of webhookSecrets) {
+    try {
+      event = stripe.webhooks.constructEvent(body, sig, secret);
+      break;
+    } catch (err: unknown) {
+      lastError = err instanceof Error ? err.message : 'Unknown error';
+    }
+  }
+  if (!event) {
+    console.error('Webhook signature verification failed:', lastError);
+    return NextResponse.json({ error: lastError }, { status: 400 });
   }
 
   switch (event.type) {

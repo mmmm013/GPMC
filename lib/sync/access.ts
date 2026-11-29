@@ -2,6 +2,7 @@
 import { sessionEmail } from './session';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { planOf, type Plan } from './plans';
+import { stripeClient } from '@/lib/stripeSecretKey';
 
 /**
  * Sign-in needs no email and no password (lib/sync/session.ts). GD hates logins for himself; a supervisor
@@ -34,11 +35,9 @@ export type Viewer = {
 
 export const OPEN_STATUSES = new Set(['trialing', 'active']);
 
+/** The account is decided in one place, lib/stripeSecretKey.ts. Kept async for its callers. */
 export async function stripe() {
-  const key = process.env.STRIPE_SECRET_KEY;
-  if (!key) return null;
-  const Stripe = (await import('stripe')).default;
-  return new Stripe(key, { apiVersion: '2025-12-15.clover' });
+  return stripeClient();
 }
 
 export const signedInEmail = sessionEmail;
