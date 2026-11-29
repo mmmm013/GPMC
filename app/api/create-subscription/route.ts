@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { stripeClient } from '@/lib/stripeSecretKey';
 
 // Pride tier pricing (cents/month)
 const TIER_AMOUNTS: Record<string, number> = {
@@ -17,21 +18,16 @@ const TIER_LABELS: Record<string, string> = {
 
 export async function POST(req: NextRequest) {
   try {
-    const stripeKey = process.env.STRIPE_SECRET_KEY;
-    if (!stripeKey) {
+    const stripe = stripeClient();
+    if (!stripe) {
       return NextResponse.json(
         {
-          error: 'Subscription checkout unavailable: STRIPE_SECRET_KEY is not configured',
-          missingEnv: ['STRIPE_SECRET_KEY'],
+          error: 'Subscription checkout unavailable: no Stripe key is configured',
+          missingEnv: ['GPM_STRIPE_SECRET_KEY'],
         },
         { status: 503 }
       );
     }
-
-    const Stripe = (await import('stripe')).default;
-    const stripe = new Stripe(stripeKey, {
-      apiVersion: '2025-12-15.clover',
-    });
 
     const body = await req.json();
     const { tier } = body;

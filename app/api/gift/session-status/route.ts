@@ -1,19 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server'
-import Stripe from 'stripe'
+import { stripeClient } from '@/lib/stripeSecretKey'
 
 export const runtime = 'nodejs'
 
-function getStripe() {
-  return new Stripe(process.env.STRIPE_SECRET_KEY!, { apiVersion: '2025-12-15.clover' })
-}
-
 export async function GET(req: NextRequest) {
-  const stripeKey = process.env.STRIPE_SECRET_KEY
-  if (!stripeKey) {
+  const stripe = stripeClient()
+  if (!stripe) {
     return NextResponse.json(
       {
-        error: 'Session status unavailable: STRIPE_SECRET_KEY is not configured',
-        missingEnv: ['STRIPE_SECRET_KEY'],
+        error: 'Session status unavailable: no Stripe key is configured',
+        missingEnv: ['GPM_STRIPE_SECRET_KEY'],
       },
       { status: 503 }
     )
@@ -26,7 +22,6 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    const stripe = getStripe()
     const session = await stripe.checkout.sessions.retrieve(sessionId)
 
     if (session.payment_status !== 'paid') {
