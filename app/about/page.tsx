@@ -3,7 +3,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
 /**
- * ABOUT. GD, 2026-11-29: "put it up." His own story, word for word
+ * ABOUT. GD, 2026-11-29: "put it up" (revised text, approved the same day). His own story, word for word
  * (ADD NOTHING). The old K-KUT explainer, video script and bot endpoint box
  * are gone from this page; /api/public/kkut-guide itself is untouched.
  * Calm and readable on a phone: large type, generous spacing, no motion.
@@ -34,14 +34,28 @@ export default function AboutPage() {
         <p className={p}>
           {"It started with fear. I spent three years at State Farm building their cybersecurity program. I learned what happens when the wrong people get hold of what matters to us: a family's savings, a person's medical history, the private things we never meant anyone to see. When AI arrived, I saw how fast it could take what belongs to people: their voices, their words, their work. I was afraid. I decided not to run from it. I decided to learn to steer it."}
         </p>
+        <p className={p}>{"I was not trained for this. I taught myself everything, one problem at a time."}</p>
         <p className={p}>
-          {"So for almost two years, I built. Every day, often 18 hours a day. There were days I didn't understand what I was looking at, and days when everything I'd built that morning broke by night and had to be built again. I kept going because I believed in what was on the other side."}
+          {"I fell off the mountaintops. I swerved off the cliffs. I almost drowned in the rivers. Some of the hurdles I faced included the total loss of my hard drive, losing the platform several times, software and hardware failures, and a lot of my own errors."}
+        </p>
+        <p className={p}>
+          {"Along the way, I was lied to, deceived, and ignored by big companies. Every time it happened, it made me more determined to invent this before they did."}
+        </p>
+        <p className={p}>
+          {"So for almost two years, I built. Every day, often 18 hours a day. I did the work that whole teams do inside corporations, by myself. There were days I didn't understand what I was looking at, and days when everything I'd built that morning broke by night and had to be built again. I kept going because I believed in what was on the other side."}
+        </p>
+
+        <h2 className={h2}>For the small guys</h2>
+        <p className={p}>
+          {"I think big companies have a place in the world. But someone needs to take care of the small guys: the individual, the private owner, the family business. That's who all of this is for. I'm going to give them an advantage."}
         </p>
 
         <h2 className={h2}>What I built</h2>
         <p className={p}>
           {"I built a way for people to send each other real feelings in real songs: a whole verse, one line, or a single sung word. I made one law and I've never broken it: no AI in the music. All tracks are written and sung by people. Every word you send was sung by a human voice."}
         </p>
+        {/* EXCEPTION, this page only: 4PE is normally never shown to a buyer.
+            GD ruled, 2026-11-29: "keep 4PE in it." His own story names his engine. */}
         <p className={p}>
           {"Underneath it all is 4PE, the engine I designed to stay off the big networks on purpose, so the people who trust it are safer. Every site I've built is set up for the people it serves, and each one has its own protections."}
         </p>
