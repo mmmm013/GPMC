@@ -9,7 +9,8 @@
  *   Licenses are always quoted separately by GD per use. The subscription buys access and speed, never rights.
  *
  * Studio seats: 15. GD named "more" than Team's 5 and no number; GD, 2026-11-29: "yes to all" -- Studio = 15.
- * Prices live in Stripe under the lookup keys below, created only by scripts/sync/create-stripe-prices.mjs.
+ * THIS FILE IS THE ONE PLACE THE PRICES LIVE. Stripe is handed them at checkout (lib/sync/billing.ts, inline
+ * price_data), so nothing has to be set up in Stripe first. The guard (scripts/sync/audit-sync.mjs) holds them.
  */
 export type PlanKey = 'solo' | 'team' | 'studio';
 export type Interval = 'month' | 'year';
@@ -85,7 +86,7 @@ export const PLANS: Plan[] = [
 
 export const planOf = (key: string | null | undefined): Plan | null => PLANS.find((p) => p.key === key) ?? null;
 
-/** The Stripe price lookup key for a plan and interval. One place, read by the app and the price script. */
-export const lookupKey = (plan: PlanKey, interval: Interval) => `gpm_sync_${plan}_${interval}ly_v1`;
+/** What Stripe charges, in cents. */
+export const cents = (plan: Plan, interval: Interval) => (interval === 'year' ? plan.yearly : plan.monthly) * 100;
 
 export const money = (n: number) => `$${n.toLocaleString('en-US')}`;

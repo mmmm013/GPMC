@@ -1,11 +1,12 @@
-import { guard, json, clean, isEmail } from '@/lib/sync/http';
+import { guard, json, clean, isEmail, origin } from '@/lib/sync/http';
+import { makeLink } from '@/lib/sync/session';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 
 export const dynamic = 'force-dynamic';
 
 /* Seats. The account owner adds or removes people by email, up to the plan's seats (Solo 1, Team 5,
-   Studio 15). A person added signs in with the emailed link, the same way the owner does. No letter is
-   sent from here: the owner tells their own people. */
+   Studio 15). Adding a person gives the owner a one-time join link (14 days) to send them however they
+   like; no letter is sent from here. "New link" makes a fresh one for someone already added. */
 export async function GET() {
   const g = await guard();
   if ('res' in g) return g.res;
@@ -23,6 +24,12 @@ export async function POST(req: Request) {
   const email = clean(b.email, 200).toLowerCase();
   if (!isEmail(email)) return json({ error: 'email' }, 400);
   const id = g.v.account.id;
+  if (b.action === 'link') {
+    const { data: m } = await supabaseAdmin.from('sync_members').select('email').eq('account_id', id).eq('email', email).maybeSingle();
+    if (!m) return json({ error: 'not_found' }, 404);
+    const t = await makeLink('invite', email, id, g.v.email);
+    return t ? json({ ok: true, link: `${origin(req)}/sync/go/${t}` }) : json({ error: 'not_saved' }, 503);
+  }
   if (b.action === 'remove') {
     if (email === g.v.email) return json({ error: 'owner' }, 400);
     await supabaseAdmin.from('sync_members').delete().eq('account_id', id).eq('email', email).eq('role', 'member');
@@ -32,5 +39,6 @@ export async function POST(req: Request) {
   if ((count ?? 0) >= g.v.account.seats) return json({ error: 'seats_full' }, 409);
   const { error } = await supabaseAdmin.from('sync_members').insert({ account_id: id, email, role: 'member' });
   if (error) return json({ error: error.code === '23505' ? 'already_on_an_account' : 'not_saved' }, 409);
-  return json({ ok: true });
+  const t = await makeLink('invite', email, id, g.v.email);
+  return json({ ok: true, link: t ? `${origin(req)}/sync/go/${t}` : null });
 }

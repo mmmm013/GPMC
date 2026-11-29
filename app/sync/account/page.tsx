@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import SyncNav from '@/components/sync/SyncNav';
 import TeamSeats from '@/components/sync/TeamSeats';
 import ManageBilling from '@/components/sync/ManageBilling';
+import { OtherDevice, ChangePlan, SignOut } from '@/components/sync/AccountActions';
 import { viewer } from '@/lib/sync/access';
 
 export const metadata = { robots: { index: false, follow: false } };
@@ -38,7 +39,10 @@ export default async function SyncAccount() {
             {v.role === 'owner' && a?.stripe_customer_id && <div className="mt-4"><ManageBilling /></div>}
           </div>
         )}
+        {v.role === 'owner' && a?.stripe_subscription_id && <ChangePlan current={a.plan} interval={a.billing_interval === 'year' ? 'year' : 'month'} />}
         {v.hasAccess && (v.plan?.seats ?? 1) > 1 && <TeamSeats owner={v.role === 'owner'} />}
+        {(a || v.preview) && <OtherDevice />}
+        <SignOut />
       </section>
     </>
   );

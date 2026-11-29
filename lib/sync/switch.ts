@@ -5,7 +5,7 @@
  * default, no preview exception, no query string. Off, every /sync page and /api/sync route answers
  * 404 as if it did not exist. Guard: scripts/sync/audit-sync.mjs ("the switch is off by default").
  *
- * To turn it on, after GD's yes: Vercel, project gputnam-music-mothership, Settings, Environment
+ * To turn it on, after GD's yes: Vercel, project gputnam-music-final-site (it serves www.gputnammusic.com), Settings, Environment
  * Variables, add SYNC_TOOL = on for Production, then redeploy.
  */
 export function syncIsOn(): boolean {

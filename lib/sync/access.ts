@@ -1,11 +1,11 @@
 /* Server only. Who is signed in to the music supervisor tool, and what their plan lets them do. */
-import { createClient } from '@/utils/supabase/server';
+import { sessionEmail } from './session';
 import { supabaseAdmin } from '@/lib/supabaseAdmin';
 import { planOf, type Plan } from './plans';
 
 /**
- * Sign-in is an emailed link (Supabase magic link): no password to keep. GD hates logins for himself;
- * a supervisor needs an account, so it is the lightest one there is.
+ * Sign-in needs no email and no password (lib/sync/session.ts). GD hates logins for himself; a supervisor
+ * needs an account, so it is the lightest one there is.
  *
  * Access = a member of an account whose Stripe subscription is trialing or active. The status is read
  * from Stripe again when it is more than an hour old, so a cancelled plan closes without a webhook.
@@ -41,15 +41,7 @@ export async function stripe() {
   return new Stripe(key, { apiVersion: '2025-12-15.clover' });
 }
 
-export async function signedInEmail(): Promise<string | null> {
-  try {
-    const supabase = await createClient();
-    const { data } = await supabase.auth.getUser();
-    return data.user?.email?.toLowerCase() ?? null;
-  } catch {
-    return null;
-  }
-}
+export const signedInEmail = sessionEmail;
 
 /**
  * LOCAL PREVIEW ONLY. `next dev` on a developer's own machine, with SYNC_LOCAL_PREVIEW_PLAN set, shows

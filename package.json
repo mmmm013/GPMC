@@ -29,7 +29,7 @@
     "seasonal:audit": "node scripts/audit-seasonal-calendar.mjs",
     "sync:audit": "node scripts/sync/audit-sync.mjs",
     "sync:catalog": "node scripts/sync/build-catalog.mjs --kkut ../k-kut",
-    "sync:stripe-prices": "node scripts/sync/create-stripe-prices.mjs"
+    "sync:sign-in-link": "node scripts/sync/issue-sign-in-link.mjs"
   },
   "dependencies": {
     "@simplewebauthn/browser": "^13.3.0",

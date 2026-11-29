@@ -10,9 +10,21 @@
   ],
   "what": "gputnammusic.com/sync: a subscription tool for new music supervisors, with a free month first. Behind the switch SYNC_TOOL (lib/sync/switch.ts); off until turned on in Vercel.",
   "pricing": {
-    "solo": { "month_usd": 29, "year_usd": 290, "seats": 1 },
-    "team": { "month_usd": 79, "year_usd": 790, "seats": 5 },
-    "studio": { "month_usd": 199, "year_usd": 1990, "seats": 15 },
+    "solo": {
+      "month_usd": 29,
+      "year_usd": 290,
+      "seats": 1
+    },
+    "team": {
+      "month_usd": 79,
+      "year_usd": 790,
+      "seats": 5
+    },
+    "studio": {
+      "month_usd": 199,
+      "year_usd": 1990,
+      "seats": 15
+    },
     "trial_days": 30,
     "licenses": "Always quoted separately by GD, per use. The subscription buys access and speed, never rights."
   },
@@ -23,5 +35,12 @@
     "unmatched_ascap_songs": "The songs with no matching ASCAP work stay out of the supervisor catalog for now (data/sync/catalog.v1.json held_out).",
     "retire_mip_and_supe": "/mip and /supe are retired and redirect permanently to /sync (next.config.ts). /mip's download button and its passcode were removed; /supe's hello@ address was removed with the page."
   },
-  "guard": "scripts/sync/audit-sync.mjs (npm prebuild)"
+  "guard": "scripts/sync/audit-sync.mjs (npm prebuild)",
+  "no_dashboard_chores_2026_11_29": {
+    "why": "GD has a TBI; dashboard chores are hard for him. Nothing in Stripe or Supabase is set up by hand.",
+    "prices": "Handed to Stripe inline at checkout from lib/sync/plans.ts; one fixed product per plan (gpm_sync_solo/team/studio) is created by the code on first use.",
+    "plan_switching": "Stripe's own billing page cannot switch between inline prices, so plan and monthly/yearly changes are on /sync/account (owner only). Stripe's page keeps card, invoices and cancel.",
+    "billing_page": "Configured through the Stripe API on first use (lib/sync/billing.ts ensurePortal). On 2026-11-29 the live account had no billing-page configuration at all.",
+    "sign_in": "No Supabase emailed link: on 2026-11-29 Supabase Auth on this project had no users, its Site URL was the default http://localhost:3000 and gputnammusic.com was not an allowed redirect, and no mail service exists. Sign-in is a signed cookie set by finishing checkout, by an owner's join link, or by a link made on another signed-in device (lib/sync/session.ts). Lost every device: scripts/sync/issue-sign-in-link.mjs, answered from reachus@."
+  }
 }

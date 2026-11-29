@@ -13,7 +13,7 @@ export default function ManageBilling() {
   };
   return (
     <button onClick={go} disabled={busy} className="rounded-full border border-[#8B4513]/40 bg-white px-5 py-3 font-bold disabled:opacity-60">
-      {busy ? 'One moment…' : 'Add a card, change or cancel your plan'}
+      {busy ? 'One moment…' : 'Add a card, see invoices, or cancel'}
     </button>
   );
 }

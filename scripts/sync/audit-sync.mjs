@@ -13,8 +13,11 @@
  *   5. DISPLAY WORDS NEVER USE INTERNAL LETTERS (CLAUDE.md "Never displays").
  *   6. THE PRICES ARE HIS: Solo 29 / Team 79 / Studio 199 a month; 290 / 790 / 1,990 a year; 30 days free.
  *
- * It reads files; it does not run the app. NOT CHECKED: what Stripe holds (scripts/sync/create-stripe-prices.mjs
- * prints that), and the database (the migration is applied by hand).
+ *   7. NOTHING TO SET UP BY HAND: prices go to Stripe inline from lib/sync/plans.ts; Stripe's billing page is
+ *      configured through the API; sign-in uses no emailed Supabase link (so no dashboard redirect setting).
+ *
+ * It reads files; it does not run the app. NOT CHECKED: Stripe itself, and the database (the migration is
+ * applied by hand).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -92,7 +95,7 @@ if (!cat.tracks.length) fail('the catalog is empty.');
 /* 4. No phone, no private email, no co-writer name */
 const ALLOWED_EMAIL = new Set(['reachus@gputnammusic.com', 'you@studio.com', 'colleague@studio.com', 'preview@localhost']);
 const PHONE = /(?<![\d.])(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?!\d)/;
-for (const f of [...CODE, ...DATA, 'scripts/sync/create-stripe-prices.mjs']) {
+for (const f of [...CODE, ...DATA, 'scripts/sync/issue-sign-in-link.mjs']) {
   if (!exists(f)) continue;
   const s = read(f);
   const m = s.match(PHONE);
@@ -142,9 +145,22 @@ for (const [key, mo, yr] of [['solo', 29, 290], ['team', 79, 790], ['studio', 19
   if (!re.test(plans)) fail(`lib/sync/plans.ts: ${key} must be $${mo}/month and $${yr}/year (GD, 2026-11-29).`);
 }
 if (!/TRIAL_DAYS = 30;/.test(plans)) fail('lib/sync/plans.ts: every plan starts with a 30-day free trial.');
-const script = exists('scripts/sync/create-stripe-prices.mjs') ? read('scripts/sync/create-stripe-prices.mjs') : '';
-for (const n of ['month: 2900, year: 29000', 'month: 7900, year: 79000', 'month: 19900, year: 199000']) if (!script.includes(n)) fail(`scripts/sync/create-stripe-prices.mjs lost "${n}".`);
-if (!/process\.argv\.includes\('--yes'\)/.test(script)) fail('scripts/sync/create-stripe-prices.mjs must create nothing without --yes.');
+if (!/export const cents = \(plan: Plan, interval: Interval\) => \(interval === 'year' \? plan\.yearly : plan\.monthly\) \* 100;/.test(plans)) {
+  fail('lib/sync/plans.ts: cents() must charge exactly the plan price (yearly or monthly) x 100.');
+}
+
+/* 7. Nothing to set up by hand */
+const billing = exists('lib/sync/billing.ts') ? read('lib/sync/billing.ts') : '';
+const checkout = exists('app/api/sync/checkout/route.ts') ? stripComments(read('app/api/sync/checkout/route.ts')) : '';
+if (!/unit_amount:\s*cents\(plan, interval\)/.test(billing)) fail('lib/sync/billing.ts must take the amount from lib/sync/plans.ts cents().');
+if (!/price_data:\s*await priceData\(/.test(checkout)) fail('app/api/sync/checkout/route.ts must hand Stripe the price inline (priceData), not a price set up by hand.');
+if (/lookup_keys|price:\s*['"]price_/.test(checkout + billing)) fail('checkout must not depend on a Stripe price created by hand.');
+if (!/trial_period_days:\s*TRIAL_DAYS/.test(checkout)) fail('checkout must start every plan with the free month.');
+if (!/const TRIAL_NEEDS_CARD = false;/.test(checkout)) fail('GD, 2026-11-29: the free month needs no card (TRIAL_NEEDS_CARD = false).');
+if (!/billingPortal\.configurations\.create/.test(billing) || !/configuration:\s*await ensurePortal\(/.test(read('app/api/sync/portal/route.ts'))) fail("Stripe's billing page must be configured through the API, not by hand.");
+for (const f of CODE) if (/signInWithOtp|exchangeCodeForSession|utils\/supabase/.test(stripComments(read(f)))) fail(`${f} uses Supabase's emailed sign-in, which needs dashboard settings. Use lib/sync/session.ts.`);
+const sess = exists('lib/sync/session.ts') ? stripComments(read('lib/sync/session.ts')) : '';
+if (!/httpOnly:\s*true/.test(sess) || !/timingSafeEqual/.test(sess)) fail('lib/sync/session.ts must use an httpOnly cookie and a constant-time check.');
 
 console.log('\nMUSIC SUPERVISOR TOOL -- switch off by default, no download, GPM songs only, no phone or private email');
 console.log(`  files checked ........ ${CODE.length} tool files, ${DATA.length} data files`);
