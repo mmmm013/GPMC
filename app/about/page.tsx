@@ -1,92 +1,106 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
+/**
+ * ABOUT. GD, 2026-11-29: "put it up." His own story, word for word
+ * (ADD NOTHING). The old K-KUT explainer, video script and bot endpoint box
+ * are gone from this page; /api/public/kkut-guide itself is untouched.
+ * Calm and readable on a phone: large type, generous spacing, no motion.
+ */
 export const metadata: Metadata = {
-  title: 'How K-KUT Works | G Putnam Music',
-  description: 'Quick explainer for K-KUTs, mini-KUTs, and K-kUpId with a bot-readable endpoint.',
+  title: 'About | G Putnam Music',
+  description:
+    'Why Gregory D. Putnam built G Putnam Music: real songs sung by real people, made to be a safe space.',
   alternates: {
     canonical: '/about',
   },
 };
 
-const scriptLines = [
-  'You know that one moment in a song - the hook that wrecks you?',
-  'We call that the Sweet Spot. And we built a way to gift it.',
-  'A K-KUT is a 6-character link - short enough to text - that opens a curated excerpt of a G Putnam Music track. No app. No account. Just tap and hear it.',
-  'A mini-KUT, or mKUT, goes further. It streams a specific verse, bridge, or chorus - the exact moment, packaged.',
-  'K-kUpId is the gifting layer. Pick a song. Choose your moment. Generate a link, then share it instantly as a complete digital experience.',
-  'Music has always been the best gift. Now you can send exactly the right note.',
-];
-
-const botNames = ['MC-BOT', 'LF-BOT', 'GD-BOT', 'PIXIE-BOT'];
+const h2 = 'mt-14 text-3xl font-black leading-snug text-[#8B4513] md:text-4xl';
+const p = 'mt-5 text-xl leading-relaxed md:text-2xl md:leading-relaxed';
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-[#12080c] via-[#1a0c12] to-black text-[#ffe9ef]">
+    <main className="min-h-screen bg-[#F5E6D3] text-[#2C2418]">
       <Header />
 
-      <section className="max-w-4xl mx-auto px-4 pt-24 pb-14">
-        <p className="inline-block text-[11px] uppercase tracking-[0.35em] text-[#f1a8bb] border border-[#f1a8bb]/30 rounded-full px-4 py-1">
-          Quick Guide
-        </p>
-        <h1 className="mt-5 text-4xl md:text-6xl font-black leading-tight">
-          K-KUTs, mini-KUTs, and K-kUpId
-        </h1>
-        <p className="mt-4 text-[#ffdbe4]/80 text-lg max-w-2xl">
-          A short user explainer with bot-readable access.
-        </p>
-      </section>
+      <article className="mx-auto max-w-2xl px-5 pb-20 pt-24">
+        <h1 className="text-4xl font-black leading-tight text-[#8B4513] md:text-6xl">A safe space</h1>
 
-      <section className="max-w-4xl mx-auto px-4 pb-10">
-        <div className="rounded-3xl border border-[#f3a9bc]/25 bg-[#1b0b12]/70 p-6 md:p-8 shadow-[0_20px_60px_rgba(219,64,107,0.25)]">
-          <h2 className="text-2xl font-bold mb-3">Brief Video Script (75s)</h2>
-          <p className="text-[#ffd5e0]/70 text-sm mb-6">
-            Use this exact sequence for your recording voiceover.
-          </p>
-          <ol className="space-y-3 text-[#ffe9ef]/90">
-            {scriptLines.map((line, index) => (
-              <li key={line} className="flex gap-3">
-                <span className="text-[#f3a9bc] font-bold w-6 shrink-0">{index + 1}.</span>
-                <span>{line}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+        <p className={p}>I started this on February 1, 2025.</p>
 
-      <section className="max-w-4xl mx-auto px-4 pb-16">
-        <div className="rounded-2xl border border-[#8dc8ff]/25 bg-[#0d1822]/60 p-5 md:p-6">
-          <h3 className="text-xl font-bold text-[#bfe2ff]">Bot Access Endpoint</h3>
-          <p className="mt-2 text-sm text-[#d1ebff]/75">
-            Public JSON for bots, assistants, and integrations.
-          </p>
-          <p className="mt-2 text-xs text-[#9fd5ff]/85">
-            Known bots: {botNames.join(', ')}
-          </p>
-          <code className="block mt-3 text-xs md:text-sm text-[#9fd5ff] break-all">
-            /api/public/kkut-guide
-          </code>
-          <code className="block mt-2 text-xs md:text-sm text-[#9fd5ff] break-all">
-            /api/public/kkut-guide?bot=MC-BOT
-          </code>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <Link
-              href="/api/public/kkut-guide"
-              className="px-4 py-2 rounded-lg bg-[#44a5ff]/20 border border-[#44a5ff]/35 text-[#bfe2ff] text-sm font-semibold hover:bg-[#44a5ff]/30"
-            >
-              Open JSON
-            </Link>
-            <Link
-              href="/kkut/create"
-              className="px-4 py-2 rounded-lg bg-[#f3a9bc]/20 border border-[#f3a9bc]/35 text-[#ffdce5] text-sm font-semibold hover:bg-[#f3a9bc]/30"
-            >
-              Create a K-KUT
-            </Link>
-          </div>
-        </div>
-      </section>
+        <h2 className={h2}>Where it came from</h2>
+        <p className={p}>
+          {"It started with fear. I spent three years at State Farm building their cybersecurity program. I learned what happens when the wrong people get hold of what matters to us: a family's savings, a person's medical history, the private things we never meant anyone to see. When AI arrived, I saw how fast it could take what belongs to people: their voices, their words, their work. I was afraid. I decided not to run from it. I decided to learn to steer it."}
+        </p>
+        <p className={p}>
+          {"So for almost two years, I built. Every day, often 18 hours a day. There were days I didn't understand what I was looking at, and days when everything I'd built that morning broke by night and had to be built again. I kept going because I believed in what was on the other side."}
+        </p>
+
+        <h2 className={h2}>What I built</h2>
+        <p className={p}>
+          {"I built a way for people to send each other real feelings in real songs: a whole verse, one line, or a single sung word. I made one law and I've never broken it: no AI in the music. All tracks are written and sung by people. Every word you send was sung by a human voice."}
+        </p>
+        <p className={p}>
+          {"Underneath it all is 4PE, the engine I designed to stay off the big networks on purpose, so the people who trust it are safer. Every site I've built is set up for the people it serves, and each one has its own protections."}
+        </p>
+
+        <h2 className={h2}>Personal helpers</h2>
+        <p className={p}>
+          {"A personal helper is built for one person, around their own life. You talk to it, and it keeps track of what you'd otherwise lose: bills, doctor's appointments, calls, and family birthdays and events, all by voice. What it holds belongs to you. It isn't sold, it isn't shared, and it isn't used to train anybody's AI. The helpers are still growing; what exists today is a working sample."}
+        </p>
+
+        <h2 className={h2}>Built to protect you</h2>
+        <ul className="mt-5 list-disc space-y-5 pl-7 text-xl leading-relaxed md:text-2xl md:leading-relaxed">
+          <li>
+            <strong>Your own private link.</strong>
+            {" Every song someone sends you arrives on a link of its own. It plays, but it's never handed over as a file."}
+          </li>
+          <li>
+            <strong>{"Photos that never leave your phone."}</strong>
+            {" When you dress up a holiday or birthday page with your own pictures, they stay on your device."}
+          </li>
+          <li>
+            <strong>Help, one tap away.</strong>
+            {" Every page carries the 988 help line."}
+          </li>
+          <li>
+            <strong>A place for heroes.</strong>
+            {" Nurses, doctors, police, and first responders send songs free."}
+          </li>
+          <li>
+            <strong>A vault with your own key.</strong>
+            {" I'm building a vault where small businesses can keep their records, locked with a key only they hold, so not even I can read them."}
+          </li>
+        </ul>
+
+        <h2 className={h2}>New ideas</h2>
+        <p className={p}>
+          {"I've filed a patent application for the way this works: new ways to send music that can be heard but never taken, so a person can say exactly what they mean."}
+        </p>
+
+        <h2 className={h2}>A safe space</h2>
+        <p className={p}>
+          {"When I look at all of it together, I see what I've really been doing. I've been making a safe space. For people who want to say something they can't find the words for. For heroes. For people healing from abuse, who need to hear \"you're not alone\" in a voice that means it. For small business owners who are scared of what's coming. For anyone who wants help with their life without giving their life away."}
+        </p>
+        <p className={p}>
+          {"It has always been positive. It has always been about building something good. And it has taken a persistence I didn't know I had."}
+        </p>
+        <p className={p}>
+          {"I would not have ever been successful without the constant support and love from my wife."}
+        </p>
+
+        <p className="mt-14 text-xl leading-relaxed md:text-2xl md:leading-relaxed">
+          Gregory D. Putnam
+          <br />
+          G Putnam Music, Normal, Illinois
+          <br />
+          <a href="mailto:reachus@gputnammusic.com" className="font-semibold text-[#8B4513] underline underline-offset-4">
+            reachus@gputnammusic.com
+          </a>
+        </p>
+      </article>
 
       <Footer />
     </main>
