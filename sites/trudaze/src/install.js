@@ -26,7 +26,7 @@
   var IOS_STEPS = [
     'At the bottom of Safari, tap <b>&#8801;</b> (three lines, next to trudaze.com). In that menu, tap only <b>Share</b> (a square with an arrow). Skip everything else, such as a password app.<br><span class="tz-small">Older iPhone: tap the <b>Share</b> square with the arrow at the bottom instead.</span>',
     'Scroll down. Tap <b>Add to Home Screen</b>.<br><span class="tz-small">Don&rsquo;t see it? Tap <b>More</b> first.</span>',
-    'Tap <b>Add</b> (top right).<br><span class="tz-small">If you see <b>Open as Web App</b>, leave it on (green).</span>'
+    'Tap <b>Add</b> (top right).<br><span class="tz-small">If you see <b>Open as Web App</b>, leave it on (green). Your phone then jumps to the home screen; come back here to finish.</span>'
   ];
   var OTHER_STEPS = [
     'Tap your browser&rsquo;s <b>menu</b> <span aria-hidden="true">&#8942;</span> (top right).',
@@ -42,7 +42,7 @@
         '<span class="tz-txt">' + txt + '</span>' +
         (st === 'now' ? '<button class="btn p tz-next" type="button">' + (k === list.length - 1 ? 'Done' : 'Done, next step') + '</button>' : '') +
         '</li>';
-    }).join('') + (at >= list.length ? '<li class="tz-step tz-finish"><span class="tz-mark" aria-hidden="true">&#10003;</span><span class="tz-txt"><b>TruDaze is on your home screen.</b><br><span class="tz-small">To remove it later: press and hold the icon, then tap <b>Remove App</b> or <b>Uninstall</b>.</span></span></li>' : '');
+    }).join('') + (at >= list.length ? '<li class="tz-step tz-finish"><span class="tz-mark" aria-hidden="true">&#10003;</span><span class="tz-txt"><b>TruDaze is on your home screen.</b><br><span class="tz-small">Your phone puts it on the <b>last page</b> of your home screen. Can&rsquo;t find it? Swipe down from the middle of your home screen and type <b>TruDaze</b>.</span><br><span class="tz-small">To remove it later: press and hold the icon, then tap <b>Remove App</b> or <b>Uninstall</b>.</span></span></li>' : '');
     var nb = steps.querySelector('.tz-next');
     if (nb) { nb.addEventListener('click', function () { at++; render(); }); nb.focus({ preventScroll: true }); }
     var cur = steps.querySelector('.tz-now, .tz-finish');
