@@ -5,7 +5,8 @@
   var steps = document.getElementById('install-steps');
   if (!btn || !help || !steps) return;
   var installed = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
-  if (installed) return;
+  var safe = document.getElementById('install-safe');
+  if (installed) { if (safe) safe.hidden = true; return; }
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('/sw.js'); } catch (e) {} }
   var ua = navigator.userAgent || '';
   var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -18,11 +19,13 @@
     if (isIOS) {
       show('<li>Tap the <b>Share</b> button <span aria-hidden="true">&#x2B06;&#xFE0E;</span> (the square with an arrow, at the bottom of Safari).</li>' +
            '<li>Scroll down and tap <b>Add to Home Screen</b>.</li>' +
-           '<li>Tap <b>Add</b>. TruDaze is now on your home screen.</li>');
+           '<li>Tap <b>Add</b>. TruDaze is now on your home screen.</li>' +
+           '<li>To remove it later: press and hold the icon, then tap <b>Remove App</b>.</li>');
     } else {
       show('<li>Tap your browser&rsquo;s <b>menu</b> <span aria-hidden="true">&#8942;</span> (top right).</li>' +
            '<li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li>' +
-           '<li>Tap <b>Install</b> or <b>Add</b>. TruDaze is now on your home screen.</li>');
+           '<li>Tap <b>Install</b> or <b>Add</b>. TruDaze is now on your home screen.</li>' +
+           '<li>To remove it later: press and hold the icon, then tap <b>Uninstall</b> or <b>Remove</b>.</li>');
     }
   });
   var close = document.getElementById('install-close');
