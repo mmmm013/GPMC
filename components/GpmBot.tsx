@@ -171,7 +171,7 @@ export const DEFAULT_STEPS: JourneyStep[] = [
     title: 'Choose a HUG, TUG or BUG',
     hint: 'HUGs, TUGs and BUGs are pre-made and ready to send in one tap.',
     action: 'Send a HUG',
-    href: '/kupid',
+    href: '/',
   },
   {
     title: 'Select or resolve your link',

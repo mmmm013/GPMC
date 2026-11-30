@@ -8,8 +8,8 @@ export default function ContactPage() {
       <div className="space-y-4 text-center">
         <p className="text-amber-300">
           <span className="font-semibold">Email: </span>
-          <a href="mailto:Gputnam@gputnammusic.com" className="underline hover:text-white">
-            Gputnam@gputnammusic.com
+          <a href="mailto:reachus@gputnammusic.com" className="underline hover:text-white">
+            reachus@gputnammusic.com
           </a>
         </p>
         <p className="text-amber-300">

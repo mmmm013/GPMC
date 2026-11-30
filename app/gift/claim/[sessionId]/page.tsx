@@ -86,7 +86,7 @@ export default function GiftClaimPage() {
             )}
 
             <div className="mt-10 flex flex-wrap justify-center gap-4">
-              <Link href="/kupid" className="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-black font-bold text-sm hover:opacity-90 transition-opacity">
+              <Link href="/" className="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-black font-bold text-sm hover:opacity-90 transition-opacity">
                 Explore K-KUTs
               </Link>
               <Link href="/" className="px-6 py-3 rounded-xl bg-white/10 border border-white/20 text-white/80 font-semibold text-sm hover:bg-white/20 transition-colors">

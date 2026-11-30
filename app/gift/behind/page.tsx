@@ -116,7 +116,7 @@ function GiftBehindPageContent() {
 
         <div className="mt-10 flex flex-wrap justify-center gap-4">
           <Link
-            href="/kupid"
+            href="/"
             className="px-6 py-3 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-600 text-white font-bold text-sm hover:opacity-90 transition-opacity"
           >
             Get Your Own K-KUT

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { shareCard } from '@/lib/shareCard';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
@@ -15,6 +16,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/about',
   },
+  ...shareCard(
+    'A safe space · G Putnam Music',
+    'Why Gregory D. Putnam built G Putnam Music: real songs sung by real people, made to be a safe space.',
+    '/about',
+  ),
 };
 
 const h2 = 'mt-14 text-3xl font-black leading-snug text-[#8B4513] md:text-4xl';

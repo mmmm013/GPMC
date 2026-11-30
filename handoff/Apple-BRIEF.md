@@ -6,7 +6,7 @@
 ### Apple Developer Program: ACTIVE
 - **Team ID:** VAVA94C24T
 - **License Agreement Signed:** February 23, 2026
-- **Account Email:** gputnam@gputnammusic.com
+- **Account Email:** the owner's own address (kept off this public repository)
 - **AuthKeys present in repo root:**
   - AuthKey_39DJJ7BT9X.p8
   - AuthKey_678VL857AT.p8

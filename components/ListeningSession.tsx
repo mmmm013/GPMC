@@ -61,7 +61,9 @@ function writeStopped(v: boolean) {
   }
 }
 
-export default function ListeningSession({ pieces, heading = 'Listening session' }: { pieces: SessionPiece[]; heading?: string }) {
+/* hideHeading: a page whose own <h1> already says "Listening session" (app/listening-session) keeps the
+   label for screen readers only, so the words show once. */
+export default function ListeningSession({ pieces, heading = 'Listening session', hideHeading = false }: { pieces: SessionPiece[]; heading?: string; hideHeading?: boolean }) {
   const rootRef = useRef<HTMLElement | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [queue, setQueue] = useState<SessionPiece[]>([]);
@@ -246,7 +248,7 @@ export default function ListeningSession({ pieces, heading = 'Listening session'
       className="mx-auto mt-10 max-w-xl rounded-3xl bg-white/80 p-6 text-left shadow-lg ring-1 ring-[#8B4513]/20"
     >
       <audio ref={audioRef} preload="none" playsInline />
-      <p className="text-sm font-black uppercase tracking-[0.2em] text-[#8B4513]">{heading}</p>
+      {!hideHeading && <p className="text-sm font-black uppercase tracking-[0.2em] text-[#8B4513]">{heading}</p>}
       <p className="mt-1 text-sm text-[#5D4037]">Ten seconds from each song, mixed up.</p>
 
       {idle ? (

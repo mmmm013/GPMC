@@ -59,10 +59,13 @@ for (const f of files) {
 // A link from any other account charges into an account nobody can open. Add a new link here only after
 // creating it in acct_1UH2VsRBP1Y9IAbL, with an after_completion redirect back to gputnammusic.com
 // (k-kut LLBP-051: Stripe's own thank-you page is a dead end).
-const NEW_ACCOUNT_LINKS = new Map([
-  ['https://buy.stripe.com/3cI4gB79T5CidHz7c4es00n', 'plink_1UhGFrRBP1Y9IAbLtFhxRnUE KLEAN KUTs - Digital Music Link $49'],
-  ['https://buy.stripe.com/28E4gBam53uagTL9kces00o', 'plink_1UhGFwRBP1Y9IAbLyecqsbcr Mini-KUT Audio Experience $29'],
-  ['https://buy.stripe.com/fZu4gBdyh3uadHz7c4es00p', 'plink_1UhGFzRBP1Y9IAbL3hs6cTaq kUpId Creator Suite $99/year'],
+// 2026-11-30: the three kUpId links (KLEAN KUTs $49, Mini-KUT Audio Experience $29, kUpId Creator Suite $99/yr)
+// were deactivated and /kupid taken down (GD: "Take it down."). None is carried any more, and none may come back.
+const NEW_ACCOUNT_LINKS = new Map([]);
+const RETIRED_LINKS = new Set([
+  'https://buy.stripe.com/3cI4gB79T5CidHz7c4es00n',
+  'https://buy.stripe.com/28E4gBam53uagTL9kces00o',
+  'https://buy.stripe.com/fZu4gBdyh3uadHz7c4es00p',
 ]);
 const LINK = /https?:\/\/(?:buy|donate)\.stripe\.com\/[A-Za-z0-9_-]+/g;
 let links = 0;
@@ -71,6 +74,7 @@ for (const f of files) {
   for (const m of s.matchAll(LINK)) {
     links++;
     const u = m[0].replace(/^http:/, 'https:');
+    if (RETIRED_LINKS.has(u)) { problems.push(`${f} carries ${m[0]}, a retired kUpId link that was deactivated 2026-11-30.`); continue; }
     if (NEW_ACCOUNT_LINKS.has(u)) continue;
     problems.push(`${f} has payment link ${m[0]}, which is not a known link in acct_1UH2VsRBP1Y9IAbL. Create it there and add it to NEW_ACCOUNT_LINKS in this guard.`);
   }

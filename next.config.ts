@@ -19,6 +19,9 @@ const nextConfig: NextConfig = {
       { source: "/mip/:path*", destination: "/sync", permanent: true },
       { source: "/supe", destination: "/sync", permanent: true },
       { source: "/supe/:path*", destination: "/sync", permanent: true },
+      /* GD, 2026-11-30: "Take it down." kUpId is retired and its payment links are off; old links land home. */
+      { source: "/kupid", destination: "/", permanent: true },
+      { source: "/kupid/:path*", destination: "/", permanent: true },
     ];
   },
   async rewrites() {
