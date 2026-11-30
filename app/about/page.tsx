@@ -66,6 +66,15 @@ export default function AboutPage() {
           {"Underneath it all is 4PE, the engine I designed to stay off the big networks on purpose, so the people who trust it are safer. Every site I've built is set up for the people it serves, and each one has its own protections."}
         </p>
 
+        {/* GD, 2026-11-30, on the DNA comparison: "there was a lot more" ... "I like it." Approved as written. */}
+        <h2 className={h2}>The rest of the code</h2>
+        <p className={p}>
+          {"For years, scientists thought only a small part of our DNA mattered, the genes, and they called the rest junk. Then they found there was a lot more to it. The “junk” was doing the real work, deciding what gets used, when, and how, and one gene could be read many different ways."}
+        </p>
+        <p className={p}>
+          {"Music has been treated the same way. For a hundred years, it was sold as whole songs, start to finish. But there was a lot more in a song. A verse, a line, a single sung word, even the wind at the end of a recording can say exactly what one person means to another. I built a way to read the rest of the code, and send each piece to the one person it’s meant for."}
+        </p>
+
         <h2 className={h2}>Personal helpers</h2>
         <p className={p}>
           {"A personal helper is built for one person, around their own life. You talk to it, and it keeps track of what you'd otherwise lose: bills, doctor's appointments, calls, and family birthdays and events, all by voice. What it holds belongs to you. It isn't sold, it isn't shared, and it isn't used to train anybody's AI. The helpers are still growing; what exists today is a working sample."}
