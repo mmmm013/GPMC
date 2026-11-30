@@ -114,16 +114,6 @@ export const FREE_GIFT_CATALOG: FreeGiftItem[] = [
     deliveryUrl: 'https://gputnammusic.com/k/h-hlwn',
     description: 'Halloween resonance mini-KUT.',
   },
-
-  // ── K-kUpIds (third priority) ─────────────────────────────────────────────
-  {
-    title: 'K-kUpId Starter Link',
-    type: 'K-kUpId',
-    costCents: 0,
-    isHistoric: false,
-    deliveryUrl: 'https://gputnammusic.com/kupid',
-    description: 'Digital K-kUpId activation link. Tap to engage the 4PE.',
-  },
 ];
 
 // ---------------------------------------------------------------------------

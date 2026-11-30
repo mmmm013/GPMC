@@ -113,7 +113,7 @@ export default function ValentinesPage() {
                 Heart-Tap from $1.99
               </Link>
               <Link
-                href="/kupid"
+                href="/"
                 className="px-6 py-3 rounded-full border border-amber-400/40 text-amber-400 font-bold hover:bg-amber-400/10 transition-all"
               >
                 Explore K-KUT & mini-KUT

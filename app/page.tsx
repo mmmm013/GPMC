@@ -1,9 +1,12 @@
+import type { Metadata } from 'next';
 import RiffRunsBanner from '@/components/RiffRunsBanner';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FreeSendStrip from '@/components/FreeSendStrip';
 import ListeningSession from '@/components/ListeningSession';
 import { sessionPieces } from '@/lib/listeningSession';
+import { HUMAN_VOICE_PROMISE } from '@/lib/humanVoicePromise';
+import { shareCard } from '@/lib/shareCard';
 
 /**
  * HOME. GD, 2026-10-11, "do A": point the home page at Listen with one line.
@@ -14,6 +17,14 @@ import { sessionPieces } from '@/lib/listeningSession';
 // It drops itself after Halloween.
 const HALLOWEEN_ENDS = Date.parse('2026-11-01T12:00:00Z');
 export const revalidate = 3600;
+
+/* The home page's own card: his heading and his approved words, so a pasted home link never looks like
+   any other page's (k-kut LLBP-049). */
+export const metadata: Metadata = shareCard(
+  'Songs for Mo-MEANTs · G Putnam Music',
+  `Tap to listen. ${HUMAN_VOICE_PROMISE}`,
+  '/',
+);
 
 export default async function HomePage() {
   const showHalloween = Date.now() < HALLOWEEN_ENDS;
@@ -30,8 +41,13 @@ export default async function HomePage() {
             His own spelling of his own heading: this one heading may show MEANTs
             (docs/governance/HOME-HEADING-AND-TAN-2026-11-28.md). */}
         <h1 className="text-4xl font-black leading-tight text-[#8B4513] md:text-6xl">
-          Songs for Mo-MEANTs. Tap to listen.
+          {/* "Mo-MEANTs." stays on one line: on a phone the hyphen broke it into "Mo-" / "MEANTs". */}
+          Songs for <span className="whitespace-nowrap">Mo-MEANTs.</span> Tap to listen.
         </h1>
+        {/* GD, 2026-11-27: "Yes, as is." His words, exactly (lib/humanVoicePromise.ts), as /about has them. */}
+        <p data-human-voice-promise className="mt-4 text-base font-bold leading-6 text-[#5D4037]">
+          {HUMAN_VOICE_PROMISE}
+        </p>
         {/* GD, 2026-11-30: one listen button, not two. The separate "Listen" link that sat here is gone; the
             listening session below starts on the visitor's first touch anywhere on the page. */}
         <ListeningSession pieces={pieces} />

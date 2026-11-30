@@ -57,7 +57,7 @@ export default function Header() {
      read from the template slot, so a stored "MIP1" can never bring the old name back. */
   const menuSupervisors = 'For Music Supervisors';
   const menuHeroes = asMenuLabel(templateSlots.menu_item_heroes, 'heroes', 'Heroes');
-  const checkoutHref = '/api/checkout-attribution?utm_source=header&utm_medium=site&utm_campaign=cash_sprint_apr2026&utm_content=explore_kkuts';
+  const checkoutHref = '/api/checkout-attribution?utm_source=header&utm_medium=site&utm_content=explore_kkuts';
 
   return (
     <>

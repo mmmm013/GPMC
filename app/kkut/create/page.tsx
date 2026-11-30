@@ -171,7 +171,7 @@ export default function KKKCreatorPage() {
       }
       case 'BTI': return `/gift/behind?track=${encodeURIComponent(itemId)}`;
       case 'FP':  return `/gift/playlists?playlist=${encodeURIComponent(itemId)}`;
-      default:    return '/kupid';
+      default:    return '/';
     }
   };
 
@@ -567,7 +567,7 @@ export default function KKKCreatorPage() {
           <p className="text-sm text-[#F5E6D3]/40 mb-4">
             K-KUTs are permanent 6-character links. mKUTs use canonical IDs for prefab container routing.
           </p>
-          <Link href="/kupid" className="inline-flex items-center gap-2 text-[#8B4513] hover:text-[#8B4513]/80 font-bold transition-colors">
+          <Link href="/" className="inline-flex items-center gap-2 text-[#8B4513] hover:text-[#8B4513]/80 font-bold transition-colors">
             <span>←</span> Back to K-KUT Hub
           </Link>
         </div>
