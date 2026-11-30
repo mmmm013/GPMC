@@ -52,7 +52,8 @@
     expired: ['That took too long. Please try again.', true],
     failed: ['That did not work. Please try again.', true],
     'not-owner': ['That account is not set up for TruDaze yet.', true],
-    'no-offline': ['Almost: please connect that account once more and tap Allow.', true]
+    'not-ready': ['TruDaze is not switched on yet. Nothing was connected.', true],
+    'no-offline':['Almost: please connect that account once more and tap Allow.', true]
   };
   var params = new URLSearchParams(location.search);
   var pending = NOTES[params.get('note')];
