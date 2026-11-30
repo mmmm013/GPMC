@@ -108,13 +108,7 @@ footer p{margin:0 0 8px}
   <div class="grid">
     <div>
       <h2>See a day</h2>
-      <p class="sub">Follow one sample day on the phone. Press Play, or step through with Next.</p>
-      <ul class="points">
-        <li>People, not apps. Each card is a person, with everything they sent you.</li>
-        <li>Talk to it. "Tell Ray yes, Wednesday at 9" becomes the email and the calendar entry.</li>
-        <li>You decide. It points things out and waits for your yes.</li>
-        <li>Your information stays where it lives. Only the results pass through, and then they're gone.</li>
-      </ul>
+      <p class="sub">One sample day on the phone. It plays by itself; tap Pause, Back or Next any time.</p>
     </div>
     <div>
       <div class="ctrl">
@@ -139,17 +133,6 @@ footer p{margin:0 0 8px}
   </div>
 </section>
 
-<section id="first">
-  <h2>Get it first</h2>
-  <p class="sub">TruDaze is opening soon. Leave your email and you'll hear the moment it's ready. That's the only email you'll get, and we never sell or share it.</p>
-  <form class="wl" id="wl">
-    <label for="em" style="position:absolute;left:-9999px">Email address</label>
-    <input id="em" type="email" required placeholder="you@example.com" autocomplete="email">
-    <button class="btn p" type="submit">Get it first</button>
-  </form>
-  <p class="msg" id="wlmsg" role="status"></p>
-</section>
-
 <footer>
   <p style="font-weight:700;color:var(--fg)">Changed your mind? Removing TruDaze takes two taps: press and hold its icon, then tap <b>Remove App</b> (iPhone) or <b>Uninstall</b> (Android). No questions asked, and you&rsquo;re always welcome back.</p>
   <p>We are all independent artists. We are not owned by any company or any agency. We are independent.</p>
@@ -168,7 +151,6 @@ function joinList(email,interest,out){
   .catch(function(){out.textContent="That didn't save. Please try again in a minute.";return false});
 }
 document.getElementById("wl-top").addEventListener("submit",function(e){e.preventDefault();var i=document.getElementById("em-top");joinList(i.value.trim(),"panel",document.getElementById("wlmsg-top")).then(function(ok){if(ok)i.value=""})});
-document.getElementById("wl").addEventListener("submit",function(e){e.preventDefault();var i=document.getElementById("em");joinList(i.value.trim(),"panel",document.getElementById("wlmsg")).then(function(ok){if(ok)i.value=""})});
 
 var mic='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><line x1="12" y1="17" x2="12" y2="22"></line></svg>';
 var S=[
@@ -193,6 +175,12 @@ play.onclick=function(){if(timer){stop();return}play.textContent="Pause";timer=s
 document.getElementById("next").onclick=function(){stop();show(i+1)};
 document.getElementById("back").onclick=function(){stop();show(i-1)};
 show(0);
+/* GD, 2026-11-30: "start the sample day by itself." Starts once when it comes into view; stops at the end. */
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){
+ var started=false,io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!started&&!timer){started=true;play.onclick();io.disconnect()}})},{threshold:0.5});
+ io.observe(ph);
+ [document.getElementById("next"),document.getElementById("back"),play].forEach(function(b){b.addEventListener("click",function(){started=true;io.disconnect()})});
+}
 </script>
 <script src="/install.js" defer></script>
 </body>
