@@ -15,22 +15,48 @@
   var ua = navigator.userAgent || '';
   var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   var deferred = null;
-  function show(html) { steps.innerHTML = html; help.hidden = false; help.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+  /* GD, 2026-11-30: "Go to step one, highlight it. Then when it's done, go to step two and highlight step two,
+     but keep step one visible." "It's all about orientation." One step lit at a time; done steps stay, checked. */
+  var IOS_STEPS = [
+    'At the bottom of Safari, tap <b>&#8801;</b> (three lines, next to trudaze.com). Then tap <b>Share</b>.<br><span class="tz-small">Older iPhone: tap the <b>Share</b> square with the arrow instead.</span>',
+    'Scroll down. Tap <b>Add to Home Screen</b>.<br><span class="tz-small">Don&rsquo;t see it? Tap <b>More</b> first.</span>',
+    'Tap <b>Add</b>.'
+  ];
+  var OTHER_STEPS = [
+    'Tap your browser&rsquo;s <b>menu</b> <span aria-hidden="true">&#8942;</span> (top right).',
+    'Tap <b>Install app</b> or <b>Add to Home screen</b>.',
+    'Tap <b>Install</b> or <b>Add</b>.'
+  ];
+  var list = null, at = 0;
+  function render() {
+    steps.innerHTML = list.map(function (txt, k) {
+      var st = k < at ? 'done' : k === at ? 'now' : 'later';
+      return '<li class="tz-step tz-' + st + '"' + (st === 'now' ? ' aria-current="step"' : '') + '>' +
+        '<span class="tz-mark" aria-hidden="true">' + (st === 'done' ? '&#10003;' : (k + 1)) + '</span>' +
+        '<span class="tz-txt">' + txt + '</span>' +
+        (st === 'now' ? '<button class="btn p tz-next" type="button">' + (k === list.length - 1 ? 'Done' : 'Done, next step') + '</button>' : '') +
+        '</li>';
+    }).join('') + (at >= list.length ? '<li class="tz-step tz-finish"><span class="tz-mark" aria-hidden="true">&#10003;</span><span class="tz-txt"><b>TruDaze is on your home screen.</b><br><span class="tz-small">To remove it later: press and hold the icon, then tap <b>Remove App</b> or <b>Uninstall</b>.</span></span></li>' : '');
+    var nb = steps.querySelector('.tz-next');
+    if (nb) { nb.addEventListener('click', function () { at++; render(); }); nb.focus({ preventScroll: true }); }
+    var cur = steps.querySelector('.tz-now, .tz-finish');
+    if (cur) cur.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  function walk(s) { list = s; at = 0; help.hidden = false; render(); }
+  var css = document.createElement('style');
+  css.textContent = '#install-steps{list-style:none;padding:0}' +
+    '.tz-step{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start;padding:14px;border-radius:14px;margin:0 0 10px;border:3px solid transparent}' +
+    '.tz-mark{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;background:var(--line);color:var(--dim)}' +
+    '.tz-now{background:var(--card);border-color:var(--accent);font-size:20px}.tz-now .tz-mark{background:var(--accent);color:var(--accent-fg)}' +
+    '.tz-done{opacity:.6}.tz-done .tz-mark{background:var(--ok-bg);color:var(--ok)}' +
+    '.tz-later{opacity:.35}.tz-finish{background:var(--ok-bg)}.tz-finish .tz-mark{background:var(--ok);color:#fff}' +
+    '.tz-next{grid-column:2;margin-top:10px;justify-self:start}.tz-small{font-size:16px;color:var(--dim)}';
+  document.head.appendChild(css);
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; btn.hidden = false; });
   window.addEventListener('appinstalled', function () { btn.hidden = true; help.hidden = true; });
   btn.addEventListener('click', function () {
     if (deferred) { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; }); return; }
-    if (isIOS) {
-      show('<li>At the bottom of Safari, tap the <b>&#8801;</b> button (three lines, just left of trudaze.com), then tap <b>Share</b>. On older iPhones, tap the <b>Share</b> button <span aria-hidden="true">&#x2B06;&#xFE0E;</span> (a square with an arrow) instead.</li>' +
-           '<li>Scroll down and tap <b>Add to Home Screen</b>. If you don&rsquo;t see it, tap <b>More</b> first.</li>' +
-           '<li>Tap <b>Add</b>. TruDaze is now on your home screen.</li>' +
-           '<li>To remove it later: press and hold the icon, then tap <b>Remove App</b>.</li>');
-    } else {
-      show('<li>Tap your browser&rsquo;s <b>menu</b> <span aria-hidden="true">&#8942;</span> (top right).</li>' +
-           '<li>Tap <b>Install app</b> or <b>Add to Home screen</b>.</li>' +
-           '<li>Tap <b>Install</b> or <b>Add</b>. TruDaze is now on your home screen.</li>' +
-           '<li>To remove it later: press and hold the icon, then tap <b>Uninstall</b> or <b>Remove</b>.</li>');
-    }
+    walk(isIOS ? IOS_STEPS : OTHER_STEPS);
   });
   var close = document.getElementById('install-close');
   if (close) close.addEventListener('click', function () { help.hidden = true; });
