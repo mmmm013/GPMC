@@ -2,6 +2,8 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import KleighT20Grid from '@/components/KleighT20Grid';
 import { Mic2, BookOpen, Heart } from 'lucide-react';
+import ListeningSession from '@/components/ListeningSession';
+import { sessionPieces } from '@/lib/listeningSession';
 
 export const metadata = {
   title: 'KLEIGH | G Putnam Music',
@@ -42,7 +44,10 @@ const TRACK_STORIES = [
   },
 ];
 
-export default function KleighPage() {
+export default async function KleighPage() {
+  /* GD, 2026-11-29: the 2KLEIGH listening session. Ten seconds from each proven BLK1/BLK2 start, mixed up
+     (data/sync/listening-session.v1.json, sessions.kleigh). */
+  const pieces = await sessionPieces('kleigh');
   return (
     <main className="min-h-screen bg-[#FFFDF5] text-[#2C241B]">
       <Header />
@@ -84,6 +89,10 @@ export default function KleighPage() {
           </div>
         </div>
       </section>
+
+      <div className="px-4 pb-6 bg-[#FFFDF5]">
+        <ListeningSession pieces={pieces} heading="KLEIGH listening session" />
+      </div>
 
       {/* ══════════════════════════════════════════════
           TIER STRUCTURE CARDS

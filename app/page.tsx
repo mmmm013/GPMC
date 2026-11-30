@@ -3,6 +3,8 @@ import RiffRunsBanner from '@/components/RiffRunsBanner';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FreeSendStrip from '@/components/FreeSendStrip';
+import ListeningSession from '@/components/ListeningSession';
+import { sessionPieces } from '@/lib/listeningSession';
 
 /**
  * HOME. GD, 2026-10-11, "do A": point the home page at Listen with one line.
@@ -14,8 +16,11 @@ import FreeSendStrip from '@/components/FreeSendStrip';
 const HALLOWEEN_ENDS = Date.parse('2026-11-01T12:00:00Z');
 export const revalidate = 3600;
 
-export default function HomePage() {
+export default async function HomePage() {
   const showHalloween = Date.now() < HALLOWEEN_ENDS;
+  /* GD, 2026-11-29: a listening session on arrival. Ten seconds from each proven BLK1/BLK2 start, mixed up;
+     the visitor can pause, skip or stop it (components/ListeningSession.tsx). */
+  const pieces = await sessionPieces('gpm');
   return (
     <main className="min-h-screen bg-[#F5E6D3] text-[#2C2418]">
       <Header />
@@ -36,6 +41,7 @@ export default function HomePage() {
             ▶ Listen
           </Link>
         </div>
+        <ListeningSession pieces={pieces} />
         {/*
           GD, 2026-11-13: "we need to get a link, a very opulent link, on the Gputnam Music site on the
           landing page, alerting people to the opportunity to send a sentiment ... people are going to

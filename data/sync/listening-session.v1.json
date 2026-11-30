@@ -1,0 +1,473 @@
+{
+ "schema_version": "GPM_LISTENING_SESSION_V1",
+ "measured_on": "2026-11-29",
+ "piece_rule": "Each piece starts at a proven BLK1 or BLK2 start and plays 10 s (fading over the last 1 s). Every BLK offered here runs longer than 10 s, so no BLK end is needed.",
+ "start_rule": "A start is offered only where BOTH measurements agree nothing is sung: (1) a word-timed transcript of the stream file itself (k-kut.com/api/fm, scripts/sync/transcribe-stream.py) and (2) the master word timing in K-KUT tlv_word_seq_v1 for the same STL piece, checked to sit on the stream's timeline (their times for the neighbouring words agree within about 0.5 s; where the two disagree on a first word, the earlier time is used). The cut is 0.45 s before the earlier of the two first-word times (the in-pix-riff-register breath margin), or the first audio after digital silence when the song is sung from its first note. Where either measurement runs the previous words straight into the section, or only one measurement exists, the start is withheld, never guessed.",
+ "section_rule": "BLK1 = the first verse (I LIVE FREE opens on its chorus, so BLK1 is that chorus). BLK2 = the next section, the first chorus: the lyric block that repeats word for word later in the song.",
+ "tracks": {
+  "aeb01d9d7478": {
+   "title": "BEAUTIFUL WORLD",
+   "stl_track_id": "115489320",
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "Oh what a beautiful world we live in",
+     "start": 9.71,
+     "start_ok": true,
+     "start_why": "0.45s_BEFORE_THE_FIRST_SUNG_WORD",
+     "evidence": {
+      "stream_transcript": {
+       "first_word": "Oh",
+       "start": 10.16,
+       "before": "nothing sung"
+      },
+      "master_word_timing": {
+       "piece": "src-115489320",
+       "first_word": "oh",
+       "start": 10.214,
+       "before": "nothing sung"
+      }
+     }
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "start_ok": false,
+     "start_why": "NO_PAUSE_BEFORE_IT_IN_EITHER_MEASUREMENT: 'be' runs into 'And this right here' (stream 49.92, master 49.954)"
+    }
+   ]
+  },
+  "6cd55247995f": {
+   "title": "IMAGINE IF",
+   "stl_track_id": "69206458",
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "Imagine if we could all sing beautifully",
+     "start": 0.65,
+     "start_ok": true,
+     "start_why": "FIRST_AUDIO_AFTER_DIGITAL_SILENCE_SUNG_FROM_THE_FIRST_NOTE",
+     "evidence": {
+      "stream_transcript": {
+       "first_word": "Imagine",
+       "start": 0.0,
+       "silence_until": 0.654
+      },
+      "master_word_timing": {
+       "piece": "src-69206458",
+       "first_word": "imagine",
+       "start": 0.0
+      }
+     }
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Imagine if we could all trade places",
+     "start": 33.85,
+     "start_ok": true,
+     "start_why": "0.45s_BEFORE_THE_FIRST_SUNG_WORD",
+     "evidence": {
+      "stream_transcript": {
+       "prev_word": "for?",
+       "prev_end": 33.1,
+       "first_word": "Imagine",
+       "start": 34.3
+      },
+      "master_word_timing": {
+       "piece": "src-69206458",
+       "prev_word": "for",
+       "prev_end": 33.24,
+       "prev_proven": true
+      }
+     }
+    }
+   ]
+  },
+  "5b180ecf1061": {
+   "title": "MY ROCK",
+   "stl_track_id": "76135655",
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "On a bright spring day - water creeps down a creek",
+     "start": 10.66,
+     "start_ok": true,
+     "start_why": "0.45s_BEFORE_THE_EARLIER_OF_THE_TWO_FIRST_WORD_TIMES",
+     "evidence": {
+      "stream_transcript": {
+       "first_word": "On",
+       "start": 12.24,
+       "before": "nothing sung"
+      },
+      "master_word_timing": {
+       "piece": "src-76135655",
+       "first_word": "on",
+       "start": 11.106,
+       "before": "nothing sung"
+      }
+     }
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "start_ok": false,
+     "start_why": "NO_PAUSE_BEFORE_IT_IN_EITHER_MEASUREMENT: 'colossal stone' runs into 'That's who you are to me' (stream 48.92, master 49.015)"
+    }
+   ],
+   "note": "stream-edges.v1.json BLK1 0.0-35.05 / BLK2 37.55-61.59 do not match their own lyric labels on this stream: 35.05-37.55 is the pause after 'down by where the water bends' (mid verse) and 61.59 is after 'off my feet' (mid chorus). Not used."
+  },
+  "2943431e25fe": {
+   "title": "I DO SWEAR",
+   "stl_track_id": "68836598",
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "start_ok": false,
+     "start_why": "ONE_MEASUREMENT_ONLY: the master word timing has no words before 29.6s; the stream transcript alone puts 'There's no promise' at 9.14"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "I can guarantee I'll try to do what you want",
+     "start": 41.05,
+     "start_ok": true,
+     "start_why": "0.45s_BEFORE_THE_FIRST_SUNG_WORD",
+     "evidence": {
+      "stream_transcript": {
+       "prev_word": "close",
+       "prev_end": 40.24,
+       "first_word": "I",
+       "start": 41.5
+      },
+      "master_word_timing": {
+       "piece": "src-68836598",
+       "prev_word": "close",
+       "prev_end": 40.6,
+       "first_word": "i",
+       "start": 41.586
+      }
+     }
+    }
+   ]
+  },
+  "c6ab0668964f": {
+   "title": "EMPTY OF HATE",
+   "stl_track_id": "104846325",
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "Hey, come on, now - - - in the end",
+     "start": 10.31,
+     "start_ok": true,
+     "start_why": "0.45s_BEFORE_THE_EARLIER_OF_THE_TWO_FIRST_WORD_TIMES",
+     "evidence": {
+      "stream_transcript": {
+       "first_word": "Hey",
+       "start": 14.04,
+       "before": "nothing sung"
+      },
+      "master_word_timing": {
+       "piece": "src-104846325",
+       "first_word": "hey",
+       "start": 10.759,
+       "before": "nothing sung"
+      }
+     }
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "start_ok": false,
+     "start_why": "NO_PAUSE_BEFORE_IT_IN_EITHER_MEASUREMENT: 'with a trace' runs into 'If anger's what rules' (stream 45.56, master 45.693)"
+    }
+   ]
+  },
+  "6a7a4b365ad4": {
+   "title": "BELIEVE IN LOVE",
+   "stl_track_id": "142442066",
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "Feels like the worst day of your life",
+     "start": 9.89,
+     "start_ok": true,
+     "start_why": "0.45s_BEFORE_THE_FIRST_SUNG_WORD",
+     "evidence": {
+      "stream_transcript": {
+       "first_word": "Feels",
+       "start": 10.34,
+       "before": "nothing sung"
+      },
+      "master_word_timing": {
+       "piece": "src-142442066",
+       "first_word": "feels",
+       "start": 10.367,
+       "before": "nothing sung"
+      }
+     }
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Good times come n' go in spells",
+     "start": 38.11,
+     "start_ok": true,
+     "start_why": "0.45s_BEFORE_THE_FIRST_SUNG_WORD",
+     "evidence": {
+      "stream_transcript": {
+       "prev_word": "mind",
+       "prev_end": 36.42,
+       "first_word": "Good",
+       "start": 38.56
+      },
+      "master_word_timing": {
+       "piece": "src-142442066",
+       "prev_word": "mind",
+       "prev_end": 36.466,
+       "first_word": "good",
+       "start": 38.673
+      }
+     }
+    }
+   ]
+  },
+  "5fd8dc3c9164": {
+   "title": "MY BABY LEFT ME - Female",
+   "stl_track_id": "73381075",
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "V1",
+     "first_line": "Lookin' into his eyes",
+     "start": 12.35,
+     "start_ok": true,
+     "start_why": "0.45s_BEFORE_THE_FIRST_SUNG_WORD",
+     "evidence": {
+      "stream_transcript": {
+       "first_word": "Looking",
+       "start": 12.8,
+       "before": "nothing sung"
+      },
+      "master_word_timing": {
+       "piece": "src-73381075",
+       "first_word": "into",
+       "start": 13.421,
+       "before": "nothing sung"
+      }
+     }
+    },
+    {
+     "blk": "BLK2",
+     "label": "Ch 1",
+     "first_line": "So how can I tell him I love him?",
+     "start": 59.51,
+     "start_ok": true,
+     "start_why": "0.45s_BEFORE_THE_FIRST_SUNG_WORD",
+     "evidence": {
+      "stream_transcript": {
+       "prev_word": "me",
+       "prev_end": 56.7,
+       "first_word": "So",
+       "start": 59.96
+      },
+      "master_word_timing": {
+       "piece": "src-73381075",
+       "prev_word": "me",
+       "prev_end": 56.146,
+       "first_word": "so",
+       "start": 60.096
+      }
+     }
+    }
+   ],
+   "note": "Section names are the owner lyric sheet's own headers (V1, Pre-Ch, Ch 1). BLK2 here is Ch 1, the first chorus."
+  },
+  "a64f81e7b52e": {
+   "title": "I LIVE FREE",
+   "stl_track_id": "142929340",
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "CHORUS 1",
+     "first_line": "In your eyes I felt free",
+     "start": 0.22,
+     "start_ok": true,
+     "start_why": "FIRST_AUDIO_AFTER_DIGITAL_SILENCE_SUNG_FROM_THE_FIRST_NOTE",
+     "evidence": {
+      "stream_transcript": {
+       "first_word": "In",
+       "start": 0.0,
+       "silence_until": 0.22
+      },
+      "master_word_timing": {
+       "piece": "src-142929340",
+       "first_word": "in",
+       "start": 0.0
+      }
+     }
+    },
+    {
+     "blk": "BLK2",
+     "label": "VERSE 1",
+     "first_line": "Opened up to explore",
+     "start": 22.24,
+     "start_ok": true,
+     "start_why": "0.45s_BEFORE_THE_FIRST_SUNG_WORD",
+     "evidence": {
+      "stream_transcript": {
+       "prev_word": "free (echo)",
+       "prev_end": 21.9,
+       "first_word": null,
+       "note": "the transcript does not hear this verse's first words; nothing it hears falls between 21.90 and the master's first word"
+      },
+      "master_word_timing": {
+       "piece": "src-142929340",
+       "prev_word": "free",
+       "prev_end": 15.657,
+       "first_word": "opened",
+       "start": 22.691
+      }
+     }
+    }
+   ],
+   "note": "stream-edges.v1.json BLK1 start 0.79 is after the first sung word on this stream (sung from 0.22); not used."
+  },
+  "092ea12ad69a": {
+   "title": "WALK WITH ME",
+   "stl_track_id": "148168882",
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "Don't let yourself be taken over",
+     "start": 18.21,
+     "start_ok": true,
+     "start_why": "0.45s_BEFORE_THE_FIRST_SUNG_WORD",
+     "evidence": {
+      "stream_transcript": {
+       "first_word": "Don't",
+       "start": 18.66,
+       "before": "nothing sung"
+      },
+      "master_word_timing": {
+       "piece": "src-148168882",
+       "first_word": "don't",
+       "start": 18.723,
+       "before": "nothing sung"
+      }
+     }
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "first_line": "Sometimes we go through trials",
+     "start": 56.15,
+     "start_ok": true,
+     "start_why": "0.45s_BEFORE_THE_FIRST_SUNG_WORD",
+     "evidence": {
+      "stream_transcript": {
+       "prev_word": "out",
+       "prev_end": 53.78,
+       "first_word": "Sometimes",
+       "start": 53.78,
+       "end": 58.1,
+       "note": "one 4.3s word: the transcript stretched the word over the pause"
+      },
+      "master_word_timing": {
+       "piece": "src-148168882",
+       "prev_word": "out",
+       "prev_end": 53.683,
+       "first_word": "sometimes",
+       "start": 56.597
+      }
+     }
+    }
+   ]
+  },
+  "ca55b9a7bcf2": {
+   "title": "THAT MOUNTAIN",
+   "stl_track_id": "148168845",
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "first_line": "Sometimes I wonder deep inside",
+     "start": 18.06,
+     "start_ok": true,
+     "start_why": "0.45s_BEFORE_THE_EARLIER_OF_THE_TWO_FIRST_WORD_TIMES",
+     "evidence": {
+      "stream_transcript": {
+       "first_word": "Sometimes",
+       "start": 18.82,
+       "before": "nothing sung"
+      },
+      "master_word_timing": {
+       "piece": "src-148168845",
+       "first_word": "sometimes",
+       "start": 18.509,
+       "before": "nothing sung"
+      }
+     }
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "start_ok": false,
+     "start_why": "NO_PAUSE_BEFORE_IT_IN_EITHER_MEASUREMENT: 'so much higher' runs into 'Oh, I can see the mountain' (stream 57.38, master 57.467)"
+    }
+   ]
+  },
+  "a36c0ff6c383": {
+   "title": "Back to the Water",
+   "stl_track_id": "148168984",
+   "sections": [
+    {
+     "blk": "BLK1",
+     "label": "VERSE 1",
+     "start_ok": false,
+     "start_why": "ONE_MEASUREMENT_ONLY: no master word timing for src-148168984"
+    },
+    {
+     "blk": "BLK2",
+     "label": "CHORUS 1",
+     "start_ok": false,
+     "start_why": "ONE_MEASUREMENT_ONLY: no master word timing for src-148168984"
+    }
+   ]
+  }
+ },
+ "sessions": {
+  "gpm": [
+   "aeb01d9d7478",
+   "6cd55247995f",
+   "DARK CLOUD (Cello)",
+   "5b180ecf1061",
+   "2943431e25fe",
+   "c6ab0668964f",
+   "6a7a4b365ad4",
+   "I SAID NO (Amanda Blake)",
+   "5fd8dc3c9164",
+   "COOL (Anjanel Folkens)",
+   "a64f81e7b52e"
+  ],
+  "kleigh": [
+   "aeb01d9d7478",
+   "092ea12ad69a",
+   "ca55b9a7bcf2",
+   "a64f81e7b52e",
+   "a36c0ff6c383"
+  ]
+ },
+ "not_streamable": {
+  "DARK CLOUD (Cello)": "Not in k-kut.com/api/fm. The feed's only DARK CLOUD is ce053052bf48 'DARK CLOUD - 5 - 50s AM Radio-Like' (master 'Dark Cloud-Katie-Vintage Country'), not the cello version ('DARK CLOUD - 2 - Cello' exists in K-KUT but does not stream).",
+  "I SAID NO (Amanda Blake)": "Not in k-kut.com/api/fm. Adding it needs a change to the feed in mmmm013/k-kut.",
+  "COOL (Anjanel Folkens)": "Not in k-kut.com/api/fm ('COOL - HUMOROUS' exists in K-KUT but does not stream)."
+ }
+}
