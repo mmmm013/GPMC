@@ -24,7 +24,7 @@
   /* GD, 2026-11-30: "Go to step one, highlight it. Then when it's done, go to step two and highlight step two,
      but keep step one visible." "It's all about orientation." One step lit at a time; done steps stay, checked. */
   var IOS_STEPS = [
-    'At the bottom of Safari, tap <b>&#8801;</b> (three lines, next to trudaze.com). Then tap <b>Share</b>.<br><span class="tz-small">Older iPhone: tap the <b>Share</b> square with the arrow instead.</span>',
+    'At the bottom of Safari, tap <b>&#8801;</b> (three lines, next to trudaze.com). In that menu, tap only <b>Share</b> (a square with an arrow). Skip everything else, such as a password app.<br><span class="tz-small">Older iPhone: tap the <b>Share</b> square with the arrow at the bottom instead.</span>',
     'Scroll down. Tap <b>Add to Home Screen</b>.<br><span class="tz-small">Don&rsquo;t see it? Tap <b>More</b> first.</span>',
     'Tap <b>Add</b>.'
   ];
