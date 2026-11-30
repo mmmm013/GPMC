@@ -17,8 +17,8 @@
   btn.addEventListener('click', function () {
     if (deferred) { deferred.prompt(); deferred.userChoice.then(function () { deferred = null; }); return; }
     if (isIOS) {
-      show('<li>Tap the <b>Share</b> button <span aria-hidden="true">&#x2B06;&#xFE0E;</span> (the square with an arrow, at the bottom of Safari).</li>' +
-           '<li>Scroll down and tap <b>Add to Home Screen</b>.</li>' +
+      show('<li>At the bottom of Safari, tap the <b>&#8801;</b> button (three lines, just left of trudaze.com), then tap <b>Share</b>. On older iPhones, tap the <b>Share</b> button <span aria-hidden="true">&#x2B06;&#xFE0E;</span> (a square with an arrow) instead.</li>' +
+           '<li>Scroll down and tap <b>Add to Home Screen</b>. If you don&rsquo;t see it, tap <b>More</b> first.</li>' +
            '<li>Tap <b>Add</b>. TruDaze is now on your home screen.</li>' +
            '<li>To remove it later: press and hold the icon, then tap <b>Remove App</b>.</li>');
     } else {
