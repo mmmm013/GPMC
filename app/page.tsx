@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import RiffRunsBanner from '@/components/RiffRunsBanner';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -33,14 +32,8 @@ export default async function HomePage() {
         <h1 className="text-4xl font-black leading-tight text-[#8B4513] md:text-6xl">
           Songs for Mo-MEANTs. Tap to listen.
         </h1>
-        <div className="mt-10 flex flex-wrap justify-center gap-4">
-          <Link
-            href="/listen"
-            className="rounded-full bg-[#FFD54F] px-10 py-5 text-xl font-black text-[#2A1506] shadow-lg hover:bg-[#FFE082]"
-          >
-            ▶ Listen
-          </Link>
-        </div>
+        {/* GD, 2026-11-30: one listen button, not two. The separate "Listen" link that sat here is gone; the
+            listening session below starts on the visitor's first touch anywhere on the page. */}
         <ListeningSession pieces={pieces} />
         {/*
           GD, 2026-11-13: "we need to get a link, a very opulent link, on the Gputnam Music site on the

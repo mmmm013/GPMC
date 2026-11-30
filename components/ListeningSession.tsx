@@ -118,6 +118,23 @@ export default function ListeningSession({ pieces, heading = 'Listening session'
     start(queue[0], true);
   }, [queue, start]);
 
+  /* GD, 2026-11-30: "We want the first touch anywhere on the page starts music." Phones refuse sound until the
+     visitor touches the page, so when autoplay is refused ('blocked'), the visitor's FIRST touch anywhere starts the
+     session. A touch on another link or button is theirs and is left alone (the halt listener below handles it). */
+  useEffect(() => {
+    if (state !== 'blocked' || !queue.length) return;
+    const onFirst = (e: Event) => {
+      const t = e.target as Element | null;
+      if (t?.closest('a, button, [role="button"], input, select, textarea, audio, video')) return;
+      cleanup();
+      if (stateRef.current === 'blocked') start(queue[0], false);
+    };
+    const types = ['pointerdown', 'touchend', 'keydown'] as const;
+    const cleanup = () => types.forEach((t) => document.removeEventListener(t, onFirst, true));
+    types.forEach((t) => document.addEventListener(t, onFirst, true));
+    return cleanup;
+  }, [state, queue, start]);
+
   const next = useCallback(() => {
     if (!queue.length) return;
     const n = (index + 1) % queue.length;
