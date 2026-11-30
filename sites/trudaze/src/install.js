@@ -12,6 +12,10 @@
   var installed = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   var safe = document.getElementById('install-safe');
   if (installed) return;
+  /* GD, 2026-11-30: "I see two things there, and I don't know which to do." One thing per screen:
+     once installing is offered, the "opens soon" sign-up steps aside. */
+  var signup = document.getElementById('signup-top');
+  if (signup) signup.hidden = true;
   if (safe) safe.hidden = false;
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('/sw.js'); } catch (e) {} }
   var ua = navigator.userAgent || '';
