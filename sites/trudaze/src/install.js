@@ -2,7 +2,9 @@
 (function () {
   /* GD, 2026-11-30: hide "Add to your phone" until the real panel opens. Flip OPEN to true that day. */
   var OPEN = false;
-  if (!OPEN) return;
+  /* Owner's test link: trudaze.com/?try=1 shows it before opening day. Nobody else sees it. */
+  var TRY = /[?&]try=1(&|$)/.test(location.search);
+  if (!OPEN && !TRY) return;
   var btn = document.getElementById('install');
   var help = document.getElementById('install-help');
   var steps = document.getElementById('install-steps');
