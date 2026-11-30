@@ -1,6 +1,8 @@
 /* TruDaze: "Add TruDaze to your phone". Android installs in one tap; iPhone shows the 3 steps Apple requires. */
 (function () {
-  /* GD, 2026-11-30: hide "Add to your phone" until the real panel opens. Flip OPEN to true that day. */
+  /* GD, 2026-11-30: hide "Add to your phone" until the real panel opens.
+     Then, after testing it on his iPhone: "I can't have consumers going through this crap." -- option 1: no install
+     for consumers; TruDaze opens from a link. Leave OPEN false. The steps live on /help#add for anyone who asks. */
   var OPEN = false;
   /* Owner's test link: trudaze.com/?try=1 shows it before opening day. Nobody else sees it. */
   var TRY = /[?&]try=1(&|$)/.test(location.search);
