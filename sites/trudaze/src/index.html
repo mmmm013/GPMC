@@ -12,6 +12,9 @@
 @media (prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#1a1f27;--fg:#eef0f3;--dim:#a9afba;--line:#2b313b;--accent:#7fb0ee;--accent-fg:#0f1218;--soft:#22324a;--warn:#f0a35c;--warn-bg:#3a2717;--ok:#86c79a;--ok-bg:#17301f}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+ol.how{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px;max-width:640px}
+ol.how li{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;font-size:20px;line-height:1.45}
+ol.how .n{width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--accent-fg);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px}
 .grid>*{min-width:0}
 .ctrl{flex-wrap:wrap}
 @media (max-width:480px){.ctrl .btn{padding:0 16px;min-height:52px;font-size:18px}.dots{order:3;width:100%;justify-content:center}}
@@ -105,22 +108,12 @@ footer p{margin:0 0 8px}
 </header>
 
 <section id="day">
-  <div class="grid">
-    <div>
-      <h2>See a day</h2>
-      <p class="sub">One sample day on the phone. It plays by itself; tap Pause, Back or Next any time.</p>
-    </div>
-    <div>
-      <div class="ctrl">
-        <button class="btn s" id="back" type="button">Back</button>
-        <div class="dots" id="dots" aria-hidden="true"></div>
-        <button class="btn p" id="play" type="button">Play</button>
-        <button class="btn s" id="next" type="button">Next</button>
-      </div>
-      <div class="phone" id="phone" aria-live="polite"></div>
-      <p class="psub" style="margin-top:8px;text-align:center">A sample day with made-up people. Nothing here is connected to real accounts.</p>
-    </div>
-  </div>
+  <h2>How it works</h2>
+  <ol class="how">
+    <li><span class="n">1</span><div><b>See who needs you today.</b><br>Family, doctor, bills, friends, all on one calm screen.</div></li>
+    <li><span class="n">2</span><div><b>Say what you want done.</b><br>&ldquo;Tell Ray yes, Wednesday at 9.&rdquo;</div></li>
+    <li><span class="n">3</span><div><b>Say yes, and it&rsquo;s done.</b><br>Nothing goes out until you do.</div></li>
+  </ol>
 </section>
 
 <section id="christmas">
@@ -153,35 +146,6 @@ function joinList(email,interest,out){
 }
 document.getElementById("wl-top").addEventListener("submit",function(e){e.preventDefault();var i=document.getElementById("em-top");joinList(i.value.trim(),"panel",document.getElementById("wlmsg-top")).then(function(ok){if(ok)i.value=""})});
 
-var mic='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><line x1="12" y1="17" x2="12" y2="22"></line></svg>';
-var S=[
-{t:'7:00',h:'<div class="card"><div class="row"><span class="who">Your town · 38°</span><span class="psub">High 46° · Low 31°</span></div><div>Cloudy this morning. Rain after 3 PM, so take a jacket to your 5:30.</div></div><p class="ptitle">Who needs you today</p><p class="psub">3 people are waiting.</p><div class="card"><div class="row"><span class="who">Doctor\'s office</span><span class="chip">Health</span></div><div class="psub">Plays its own sung alert, so you know it\'s the doctor by ear</div><div><span class="src">Patient portal</span> · Lab results are ready</div><div><span class="src">Calendar</span> · Checkup Thursday 10:00 AM</div></div><div class="card"><div class="row"><span class="who">Electric company</span><span class="chip">Money</span></div><div>Bill due today · auto-pay is off</div></div><div class="card"><div class="row"><span class="who">Ray</span><span class="psub">Waiting 2 days</span></div><div><span class="src">Email</span> · Coffee this week?</div><div><span class="src">Phone</span> · Missed call yesterday</div></div><div class="card"><div class="row"><span class="who">"Your bank"</span><span class="chip">Scam?</span></div><div class="flag">This didn\'t come from your bank\'s real address. Don\'t tap its link.</div></div>'},
-{t:'8:15',say:'Tell Ray yes, Wednesday at 9, and put it on my calendar.',h:'<p class="ptitle">Say it.</p><p class="psub">Hold the button and talk.</p><button class="mic" type="button" aria-label="Talk">'+mic+'</button><div class="said" id="said"></div>'},
-{t:'8:16',h:'<p class="ptitle">Here\'s what I\'ll do</p><div class="card"><div><span class="src">Email to Ray</span></div><div>"Yes, Wednesday at 9:00 works. See you then."</div></div><div class="card"><div><span class="src">Calendar</span> · Wednesday 9:00 AM · Coffee with Ray</div></div><div class="pb"><button class="pbtn p" type="button">Save and send</button><button class="pbtn" type="button">Change it</button></div><p class="psub">Nothing goes out until you say yes.</p>'},
-{t:'9:30',h:'<p class="ptitle">Electric company</p><div class="card"><div class="row"><span class="who">Bill due today</span><span class="chip">Money</span></div><div>Auto-pay is off.</div><div class="pb"><button class="pbtn p" type="button">Set up auto-pay</button></div><div class="psub">Opens the electric company\'s own page. TruDaze never moves money.</div></div><div class="done">Next month: "Paid automatically on the 24th."</div>'},
-{t:'2:40',h:'<p class="ptitle">Heads up</p><div class="card"><div class="row"><span class="who">Rain starting</span><span class="psub">41° · 3:00 PM</span></div><div>Showers until about 8 PM.</div></div><div class="card"><div class="flag">Two things at 5:30 PM</div><div><span class="src">Ellen</span> · Text: dinner with Carol at 5:30?</div><div><span class="src">Calendar</span> · Call with Marcus, 5:30 PM</div><div class="pb"><button class="pbtn p" type="button">Move Marcus to 4:30</button><button class="pbtn" type="button">Keep both</button></div></div><p class="psub">You decide. TruDaze only points it out.</p>'},
-{t:'8:00',h:'<p class="ptitle">Handled today</p><div class="done">Ray: yes for Wednesday, on your calendar</div><div class="done">Electric bill: auto-pay set up</div><div class="done">Marcus moved to 4:30, dinner kept</div><div class="card"><div class="psub">Promises you made</div><div>You told Ray you\'d bring the photos Friday.</div></div><div class="card"><div class="psub">Haven\'t heard from</div><div>It\'s been 3 weeks since you talked to Tom.</div><div class="pb"><button class="pbtn" type="button">Call Tom</button></div></div><p class="psub">Tomorrow: 9:00 AM dentist.</p>'},
-{t:'8:30',h:'<p class="ptitle">Family view</p><p class="psub">Shared by Mom, with her OK. You see what\'s waiting, never what\'s inside.</p><div class="card"><div class="row"><span class="who">Mom</span><span class="chip">Needs help?</span></div><div><span class="src">Bill</span> · Water bill due Friday</div><div><span class="src">Doctor</span> · A message is waiting</div><div class="pb"><button class="pbtn p" type="button">Call Mom</button></div></div>'},
-{t:'',h:'<p class="q">What would you hand to it first?</p><p class="line">Your information stays where it lives. Only the results pass through, to you, and then they\'re gone.</p><button class="mic" type="button" aria-label="Talk">'+mic+'</button><p class="line"><b>Say it. It\'s done.</b></p>'}
-];
-var i=0,timer=null,typer=null,ph=document.getElementById("phone"),dots=document.getElementById("dots"),play=document.getElementById("play");
-dots.innerHTML=S.map(function(){return"<i></i>"}).join("");
-function show(n){i=(n+S.length)%S.length;clearInterval(typer);var s=S[i];
- ph.innerHTML=(s.t?'<div class="time"><b>'+s.t+'</b><span>'+(i<4?"Morning":i<5?"Afternoon":"Evening")+'</span></div>':"")+s.h;
- [].forEach.call(dots.children,function(d,k){d.classList.toggle("on",k===i)});
- if(s.say){var el=document.getElementById("said"),k=0;if(matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent='"'+s.say+'"';return}
-  typer=setInterval(function(){k++;el.textContent='"'+s.say.slice(0,k);if(k>=s.say.length){clearInterval(typer);el.textContent='"'+s.say+'"'}},45)}}
-function stop(){clearInterval(timer);timer=null;play.textContent="Play"}
-play.onclick=function(){if(timer){stop();return}play.textContent="Pause";timer=setInterval(function(){if(i===S.length-1){stop();return}show(i+1)},4500)};
-document.getElementById("next").onclick=function(){stop();show(i+1)};
-document.getElementById("back").onclick=function(){stop();show(i-1)};
-show(0);
-/* GD, 2026-11-30: "start the sample day by itself." Starts once when it comes into view; stops at the end. */
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){
- var started=false,io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!started&&!timer){started=true;play.onclick();io.disconnect()}})},{threshold:0.5});
- io.observe(ph);
- [document.getElementById("next"),document.getElementById("back"),play].forEach(function(b){b.addEventListener("click",function(){started=true;io.disconnect()})});
-}
 </script>
 <script src="/install.js" defer></script>
 </body>
