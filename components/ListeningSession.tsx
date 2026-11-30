@@ -28,7 +28,7 @@ const NO_AUTOPLAY = /(checkout|buy|pay|sign-?in|sign-?up|login|join|contact|form
 
 type State = 'loading' | 'playing' | 'paused' | 'blocked' | 'stopped' | 'off';
 
-function shuffle<T>(arr: T[]): T[] {
+function shuffle<T extends { id: string }>(arr: T[]): T[] {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
