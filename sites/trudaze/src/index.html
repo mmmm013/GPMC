@@ -77,6 +77,16 @@ footer p{margin:0 0 8px}
   <h1>Your personal control panel.</h1>
   <p class="lede">One calm screen that shows who needs you today: family, doctor, bills, and friends, all in one place. Say what you want done. Nothing goes out until you say yes.</p>
   <p class="tag">Life's a true daze until you have trudaze.com.</p>
+  <div style="margin-top:22px;max-width:560px">
+    <p style="margin:0 0 10px;font-weight:700;font-size:19px">TruDaze opens soon. Get it first:</p>
+    <form class="wl" id="wl-top">
+      <label for="em-top" style="position:absolute;left:-9999px">Email address</label>
+      <input id="em-top" type="email" required placeholder="you@example.com" autocomplete="email">
+      <button class="btn p" type="submit">Get it first</button>
+    </form>
+    <p class="msg" id="wlmsg-top" role="status"></p>
+    <p style="margin:6px 0 0;font-size:16px;color:var(--dim)">One email when it&rsquo;s ready. Never sold or shared.</p>
+  </div>
   <p style="margin:22px 0 0"><button class="btn p" id="install" type="button" hidden>Add TruDaze to your phone</button></p>
   <div id="install-safe" hidden style="margin-top:14px;max-width:560px;color:var(--dim);font-size:17px;line-height:1.55">
     <p style="margin:0 0 6px;font-weight:700;color:var(--fg)">Safe and simple.</p>
@@ -156,6 +166,7 @@ function joinList(email,interest,out){
   .then(function(r){out.textContent=r.ok?"You're on the list. Thank you.":"That didn't save. Please try again in a minute.";return r.ok})
   .catch(function(){out.textContent="That didn't save. Please try again in a minute.";return false});
 }
+document.getElementById("wl-top").addEventListener("submit",function(e){e.preventDefault();var i=document.getElementById("em-top");joinList(i.value.trim(),"panel",document.getElementById("wlmsg-top")).then(function(ok){if(ok)i.value=""})});
 document.getElementById("wl").addEventListener("submit",function(e){e.preventDefault();var i=document.getElementById("em");joinList(i.value.trim(),"panel",document.getElementById("wlmsg")).then(function(ok){if(ok)i.value=""})});
 
 var mic='<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"></rect><path d="M5 10a7 7 0 0 0 14 0"></path><line x1="12" y1="17" x2="12" y2="22"></line></svg>';
