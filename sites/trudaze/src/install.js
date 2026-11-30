@@ -1,12 +1,16 @@
 /* TruDaze: "Add TruDaze to your phone". Android installs in one tap; iPhone shows the 3 steps Apple requires. */
 (function () {
+  /* GD, 2026-11-30: hide "Add to your phone" until the real panel opens. Flip OPEN to true that day. */
+  var OPEN = false;
+  if (!OPEN) return;
   var btn = document.getElementById('install');
   var help = document.getElementById('install-help');
   var steps = document.getElementById('install-steps');
   if (!btn || !help || !steps) return;
   var installed = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
   var safe = document.getElementById('install-safe');
-  if (installed) { if (safe) safe.hidden = true; return; }
+  if (installed) return;
+  if (safe) safe.hidden = false;
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('/sw.js'); } catch (e) {} }
   var ua = navigator.userAgent || '';
   var isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
