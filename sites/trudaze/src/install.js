@@ -26,7 +26,7 @@
   var IOS_STEPS = [
     'At the bottom of Safari, tap <b>&#8801;</b> (three lines, next to trudaze.com). In that menu, tap only <b>Share</b> (a square with an arrow). Skip everything else, such as a password app.<br><span class="tz-small">Older iPhone: tap the <b>Share</b> square with the arrow at the bottom instead.</span>',
     'Scroll down. Tap <b>Add to Home Screen</b>.<br><span class="tz-small">Don&rsquo;t see it? Tap <b>More</b> first.</span>',
-    'Tap <b>Add</b>.'
+    'Tap <b>Add</b> (top right).<br><span class="tz-small">If you see <b>Open as Web App</b>, leave it on (green).</span>'
   ];
   var OTHER_STEPS = [
     'Tap your browser&rsquo;s <b>menu</b> <span aria-hidden="true">&#8942;</span> (top right).',
