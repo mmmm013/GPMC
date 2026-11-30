@@ -145,10 +145,12 @@ const INTERNAL_BOT_PATTERNS: RegExp[] = [
 // SECURITY HEADERS (OWASP / CIS hardened set)
 // ---------------------------------------------------------------------------
 
-/* The music supervisor tool's speak-to-search needs the microphone, on /sync only, for this site itself
-   (GD, 2026-11-29). Everywhere else it stays off. The browser hears it; nothing is recorded or kept. */
-function securityHeaders(path = ''): Record<string, string> {
-  const mic = path === '/sync' || path.startsWith('/sync/') ? 'microphone=(self)' : 'microphone=()';
+/* The microphone, for this site itself only (self), never for anything it embeds. First for the music
+   supervisor tool's speak-to-search on /sync (GD, 2026-11-29); now on every page, for the MC-BOT corner's
+   mic (components/VoiceControl.tsx). GD, 2026-11-27: "I want voice control on all the pages. I want it
+   ever present." The mic opens only when tapped; the browser hears it; nothing is recorded or kept. */
+function securityHeaders(): Record<string, string> {
+  const mic = 'microphone=(self)';
   return {
     'X-Frame-Options': 'SAMEORIGIN',
     'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
@@ -283,7 +285,7 @@ export function proxy(req: NextRequest) {
   if (blocked) {
     response.headers.set('X-Bot-Class', 'blocked-bypass');
   }
-  for (const [key, value] of Object.entries(securityHeaders(path))) {
+  for (const [key, value] of Object.entries(securityHeaders())) {
     response.headers.set(key, value);
   }
   if (botClass !== 'unknown') {

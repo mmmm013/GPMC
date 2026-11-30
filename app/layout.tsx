@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import SiteVisit from "@/components/SiteVisit";
 import HelpLine988 from "@/components/HelpLine988";
 import SeasonalTouch from "@/components/SeasonalTouch";
+import AskMcBot from "@/components/AskMcBot";
 
 // Share card: without og:image a shared link showed bare. Card made by
 // scripts/share-images/render_og_card.py.
@@ -40,6 +41,10 @@ export default function RootLayout({
         <SeasonalTouch />
         {children}
         <HelpLine988 />
+        {/* MC-BOT and the mic, on every page, the same corner as k-kut.com. GD, 2026-11-27: "I want voice
+            control on all the pages. I want it ever present." It hides itself only where something is
+            received, on admin, and on the supervisors' tool (components/AskMcBot.tsx). */}
+        <AskMcBot site="gputnammusic.com" />
         <SiteVisit />
 
         {/* === GLOBAL TELEMETRY: PAGE VIEW === */}
