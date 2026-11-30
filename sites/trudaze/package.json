@@ -1,0 +1,14 @@
+{
+  "name": "trudaze",
+  "private": true,
+  "type": "module",
+  "description": "trudaze.com: the static site (src/) and the TruDaze panel's server functions (api/).",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "TRUDAZE_DEMO=1 TRUDAZE_INSECURE_COOKIES=1 TRUDAZE_SECRET=local-test-secret-not-for-production-0123456789 node dev/server.mjs",
+    "test": "node --test tests/unit.test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.14.0"
+  }
+}

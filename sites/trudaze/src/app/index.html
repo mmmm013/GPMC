@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TruDaze</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Your TruDaze panel: who needs you today.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/app/manifest.webmanifest">
+<meta name="theme-color" content="#1d4f91">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TruDaze">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="/app/app.css">
+</head>
+<body>
+<header class="top">
+  <div class="bar">
+    <span class="brand">TruDaze</span>
+    <nav id="nav" hidden>
+      <button type="button" class="navbtn" data-go="today">Today</button>
+      <button type="button" class="navbtn" data-go="settings">Settings</button>
+    </nav>
+  </div>
+  <p class="clock" aria-live="off"><span id="day"></span><br><span id="time" class="dim"></span></p>
+  <p class="where">You are on: <b id="where">TruDaze</b></p>
+</header>
+
+<main id="main">
+  <p id="note" class="note" role="status" hidden></p>
+
+  <section id="s-loading" class="screen">
+    <h1 tabindex="-1">One moment.</h1>
+    <p class="dim">Getting your day ready.</p>
+  </section>
+
+  <section id="s-signin" class="screen" hidden data-where="Sign in">
+    <h1 tabindex="-1">Sign in to TruDaze.</h1>
+    <p class="lede">One calm screen that shows who needs you today. Nothing goes out until you say yes.</p>
+    <a class="btn p big" href="/api/auth/start?provider=microsoft">Sign in with Microsoft</a>
+    <p class="or">or</p>
+    <a class="btn s" href="/api/auth/start?provider=google">Sign in with Google</a>
+    <p class="privacy">You are in 100% control of your data. We never see it. We never use it. We look at processes only.</p>
+  </section>
+
+  <section id="s-today" class="screen" hidden data-where="Today">
+    <h1 tabindex="-1">Who needs you today</h1>
+    <div id="fix"></div>
+    <ol id="people" class="people"></ol>
+    <p id="empty" class="empty" hidden>No one is waiting on you right now.</p>
+    <button type="button" class="btn p big say" data-go="say"><span class="micdot" aria-hidden="true"></span>Say what you want done</button>
+  </section>
+
+  <section id="s-say" class="screen" hidden data-where="Say what you want done">
+    <h1 tabindex="-1">Say what you want done.</h1>
+    <p id="for" class="for" hidden></p>
+    <button type="button" id="mic" class="mic" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-2.08A7 7 0 0 0 19 12h-2Z"/></svg>
+      <span id="miclabel">Tap to talk</span>
+    </button>
+    <p id="micnote" class="dim center" hidden>To talk instead of type: tap the box below, then tap the microphone on your keyboard.</p>
+    <label for="said" class="label">Or type it here</label>
+    <textarea id="said" rows="3" placeholder="Tell Caden yes, Wednesday at 9."></textarea>
+    <p class="dim">For example: &ldquo;Tell Caden yes, Wednesday at 9.&rdquo;</p>
+    <button type="button" id="makedraft" class="btn p big">Make the draft</button>
+    <button type="button" class="btn s" data-go="today">Back to today</button>
+  </section>
+
+  <section id="s-who" class="screen" hidden data-where="Who is it for?">
+    <h1 tabindex="-1" id="whoq">Who is it for?</h1>
+    <div id="choices" class="choices"></div>
+    <button type="button" class="btn s" data-go="say-back">Back</button>
+  </section>
+
+  <section id="s-preview" class="screen" hidden data-where="Check before it goes">
+    <h1 tabindex="-1">Here is what will go out.</h1>
+    <div class="card preview">
+      <p><span class="k">To</span><br><b id="pv-to"></b><br><span id="pv-toemail" class="dim"></span></p>
+      <p><span class="k">From</span><br><span id="pv-from"></span></p>
+      <p id="pv-aboutp"><span class="k">About</span><br><span id="pv-about"></span></p>
+      <p><span class="k">Message</span></p>
+      <p id="pv-body" class="body"></p>
+    </div>
+    <p class="promise">Nothing goes out until you say yes.</p>
+    <button type="button" id="yes" class="btn p big">Yes, send it</button>
+    <button type="button" id="notyet" class="btn s">Not yet</button>
+  </section>
+
+  <section id="s-sent" class="screen" hidden data-where="Sent">
+    <h1 tabindex="-1" id="sentmsg">Sent.</h1>
+    <p class="dim">It went from your own account, as if you wrote it yourself.</p>
+    <button type="button" class="btn p big" data-go="today">Back to today</button>
+  </section>
+
+  <section id="s-settings" class="screen" hidden data-where="Settings">
+    <h1 tabindex="-1">Settings</h1>
+    <h2>Your accounts</h2>
+    <ul id="accounts" class="accounts"></ul>
+    <a id="add-ms" class="btn s" href="/api/auth/start?provider=microsoft">Connect Microsoft 365</a>
+    <a class="btn s" href="/api/auth/start?provider=google">Connect a Google account</a>
+    <h2>Your data</h2>
+    <p class="privacy">You are in 100% control of your data. We never see it. We never use it. We look at processes only.</p>
+    <ul class="facts">
+      <li>Your email and calendar are read only while this screen is open. They are never saved.</li>
+      <li>We keep one locked key per account so TruDaze can reach it. Nothing else.</li>
+      <li>Nothing is ever sent until you tap <b>Yes, send it</b>.</li>
+    </ul>
+    <button type="button" class="btn danger" data-go="confirm">Disconnect and delete everything</button>
+    <button type="button" id="signout" class="btn s">Sign out of this phone</button>
+    <p class="dim small">Questions? A real person replies within 24 hours: <a href="mailto:reachus@gputnammusic.com">reachus@gputnammusic.com</a></p>
+  </section>
+
+  <section id="s-confirm" class="screen" hidden data-where="Delete everything?">
+    <h1 tabindex="-1">Delete everything?</h1>
+    <p class="lede">This disconnects every account and deletes everything TruDaze stored. Your email and calendar themselves are not touched.</p>
+    <button type="button" id="deleteall" class="btn danger big">Yes, delete everything</button>
+    <button type="button" class="btn s" data-go="settings">No, keep it</button>
+  </section>
+
+  <section id="s-deleted" class="screen" hidden data-where="Deleted">
+    <h1 tabindex="-1">Everything is deleted.</h1>
+    <p class="lede">TruDaze no longer has any of your accounts. You are signed out.</p>
+    <a class="btn s" href="/">Go to trudaze.com</a>
+  </section>
+</main>
+<script src="/app/app.js" defer></script>
+</body>
+</html>
