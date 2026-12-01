@@ -153,7 +153,10 @@ const chatRoute = exists('app/api/sync/chat/route.ts') ? stripComments(read('app
 if (!/if \(!g\.v\.plan\?\.findTheMoment\) return json\(\{ error: 'team_and_studio' \}, 403\)/.test(chatRoute)) fail('app/api/sync/chat/route.ts must be Team and Studio only.');
 if (/anthropic|openai|generate|synth|render|ffmpeg/i.test(chatRoute + (exists('lib/sync/chat.ts') ? stripComments(read('lib/sync/chat.ts')) : ''))) fail('the chat may only search the catalog; it never makes or changes music.');
 const px = exists('proxy.ts') ? read('proxy.ts') : '';
-if (!/path === '\/sync' \|\| path\.startsWith\('\/sync\/'\) \? 'microphone=\(self\)' : 'microphone=\(\)'/.test(px)) fail('proxy.ts must allow the microphone on /sync only.');
+/* The mic is allowed for this site itself on every page now (the MC-BOT corner, GD 2026-11-27); /sync still
+   needs it. Never for anything embedded: self only. scripts/audit-voice-control-everywhere.mjs checks the same. */
+if (!/const mic = 'microphone=\(self\)';/.test(px)) fail('proxy.ts must allow the microphone for this site itself (self), which /sync needs.');
+if (/microphone=\((?!self\))[^)]*\)|microphone=\*/.test(px)) fail('proxy.ts may allow the microphone to this site only (self), never to another origin.');
 
 /* 6. His prices */
 const plans = exists('lib/sync/plans.ts') ? read('lib/sync/plans.ts') : '';
