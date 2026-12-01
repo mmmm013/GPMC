@@ -85,7 +85,7 @@ export default function Footer() {
         <p className="text-center text-xs text-[#C4A882]/50 mt-2 tracking-widest">
           <span className="inline-block border border-[#C4A882]/30 rounded px-2 py-0.5">ah<sup>c</sup></span> &mdash; All Human Created
         </p>
-        <p className="text-center text-[10px] text-[#C4A882]/30 mt-1">One-Stop Sync &bull; MIP Owned &bull; Broadcast Ready</p>
+        <p className="text-center text-[10px] text-[#C4A882]/30 mt-1">One-Stop Sync &bull; Independently Owned &bull; Broadcast Ready</p>
       </div>
     </footer>
   );
