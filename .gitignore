@@ -35,3 +35,10 @@ source-audio/
 *.flac
 *.aac
 *.ogg
+
+# Private documents never belong in this public repository (GD, 2026-12-01). Guard: scripts/audit-no-private-documents-in-public.mjs
+*.pdf
+!public/**/*.pdf
+*.xlsx
+*.xls
+*.doc
