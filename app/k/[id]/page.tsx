@@ -51,7 +51,7 @@ const resolveRoute = (kutId: string): RouteTarget => {
   }
 
   if (parts.length < 2) {
-    return { href: '/kupid', label: 'KUPID' }
+    return { href: '/', label: 'HOME' }
   }
 
   const type = parts[0]
@@ -65,7 +65,7 @@ const resolveRoute = (kutId: string): RouteTarget => {
     case 'fp':
       return { href: `/gift/playlists?playlist=${itemId}`, label: 'PLAYLIST' }
     default:
-      return { href: '/kupid', label: 'KUPID' }
+      return { href: '/', label: 'HOME' }
   }
 }
 
@@ -86,7 +86,7 @@ function KUTRedirectContent() {
   // --- Resolve destination (async for K-KUT short codes) ---
   useEffect(() => {
     if (!id) {
-      setResolvedTarget({ href: '/kupid', label: 'KUPID' })
+      setResolvedTarget({ href: '/', label: 'HOME' })
       return
     }
 
@@ -105,10 +105,10 @@ function KUTRedirectContent() {
         })
         .then((data: { destination: string; item_type: string }) => {
           const labels: Record<string, string> = { STI: 'STI', BTI: 'BTI', FP: 'Featured Playlist' }
-          setResolvedTarget({ href: data.destination, label: labels[data.item_type] ?? 'KUPID' })
+          setResolvedTarget({ href: data.destination, label: labels[data.item_type] ?? 'HOME' })
         })
         .catch(() => {
-          setResolvedTarget({ href: '/kupid', label: 'KUPID' })
+          setResolvedTarget({ href: '/', label: 'HOME' })
         })
       return
     }

@@ -127,7 +127,7 @@ function GiftPlaylistsPageContent() {
 
         <div className="mt-10 flex flex-wrap justify-center gap-4">
           <Link
-            href="/kupid"
+            href="/"
             className="px-6 py-3 rounded-xl bg-gradient-to-r from-teal-400 to-cyan-500 text-black font-bold text-sm hover:opacity-90 transition-opacity"
           >
             Get Your Own K-KUT

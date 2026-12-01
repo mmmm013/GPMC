@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { shareCard } from '@/lib/shareCard';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import SongPlayer, { type Playlist, type Track } from '@/components/listen/SongPlayer';
@@ -7,6 +8,7 @@ import { withDisplayTitle } from '@/lib/displayTitle';
 export const metadata: Metadata = {
   title: 'Listen | G Putnam Music',
   description: 'Every G Putnam Music song, ready to play.',
+  ...shareCard('Listen · G Putnam Music', 'Every G Putnam Music song, ready to play.', '/listen'),
 };
 
 /* Every G Putnam Music song that can play. The list and its signed stream

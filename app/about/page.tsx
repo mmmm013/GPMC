@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { shareCard } from '@/lib/shareCard';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 
@@ -15,6 +16,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: '/about',
   },
+  ...shareCard(
+    'A safe space · G Putnam Music',
+    'Why Gregory D. Putnam built G Putnam Music: real songs sung by real people, made to be a safe space.',
+    '/about',
+  ),
 };
 
 const h2 = 'mt-14 text-3xl font-black leading-snug text-[#8B4513] md:text-4xl';
@@ -58,6 +64,15 @@ export default function AboutPage() {
             GD ruled, 2026-11-29: "keep 4PE in it." His own story names his engine. */}
         <p className={p}>
           {"Underneath it all is 4PE, the engine I designed to stay off the big networks on purpose, so the people who trust it are safer. Every site I've built is set up for the people it serves, and each one has its own protections."}
+        </p>
+
+        {/* GD, 2026-11-30, on the DNA comparison: "there was a lot more" ... "I like it." Approved as written. */}
+        <h2 className={h2}>The rest of the code</h2>
+        <p className={p}>
+          {"For years, scientists thought only a small part of our DNA mattered, the genes, and they called the rest junk. Then they found there was a lot more to it. The “junk” was doing the real work, deciding what gets used, when, and how, and one gene could be read many different ways."}
+        </p>
+        <p className={p}>
+          {"Music has been treated the same way. For a hundred years, it was sold as whole songs, start to finish. But there was a lot more in a song. A verse, a line, a single sung word, even the wind at the end of a recording can say exactly what one person means to another. I built a way to read the rest of the code, and send each piece to the one person it’s meant for."}
         </p>
 
         <h2 className={h2}>Personal helpers</h2>

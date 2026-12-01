@@ -29,14 +29,6 @@ const PROMOS = [
     href: '/mkut/swift1',
   },
   {
-    id: 'kpd',
-    bg: 'bg-zinc-900',
-    text: 'text-amber-400',
-    label: '🔗 KPD HUB — All KPD packages are pre-made and ready to send as HUGs and BUGs.',
-    cta: 'OPEN KPD →',
-    href: '/kupid',
-  },
-  {
     id: 'gift',
     bg: 'bg-red-900',
     text: 'text-red-100',
