@@ -1,0 +1,8 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "src",
+  "redirects": [
+    { "source": "/christmas", "destination": "https://www.k-kut.com/christmas", "permanent": true },
+    { "source": "/christmas/:path*", "destination": "https://www.k-kut.com/christmas", "permanent": true }
+  ]
+}
