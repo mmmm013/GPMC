@@ -29,9 +29,14 @@ for (const f of ["app/games/bug-reels/page.tsx", "app/games/heroes-reels/page.ts
   must(f, "redirect('/games')", "a reel machine that cannot sing a line is shown anyway");
   if (/Every pull sings/.test(read(f)) && !read(f).includes("playableReels(")) fail.push(`${f}: says every pull sings without checking`);
 }
-must("app/games/page.tsx", "playableReelGames(", "the games list shows a reel machine that cannot sing a line");
-must("app/games/today/route.ts", "playableReelGames(", "the Game of the day can be a reel machine that cannot sing a line");
+must("app/games/page.tsx", "playableGames(", "the games list shows a reel machine that cannot sing a line");
+must("app/games/today/route.ts", "playableGames(", "the Game of the day can be a reel machine that cannot sing a line");
 must("components/games/BugReels.tsx", "set.bonus.length > 0", "the Golden Pull's fourth reel shows with no word that sings");
+
+for (const f of ["app/games/what-if/page.tsx", "app/games/what-if-heroes/page.tsx"]) {
+  must(f, "redirect('/games')", "What if shows an empty page when no What if has a line to play");
+  must(f, "state.wordSend ?", "What if promises a one-word send that cannot be made");
+}
 
 /* 2. one word is offered only while it can be sent */
 must("components/games/WhatIfGame.tsx", "{wordSend && <form", "What if offers one word to send while single words cannot be sent");

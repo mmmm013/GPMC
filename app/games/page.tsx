@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { GAMES, gameOfTheDay } from '@/lib/games/list';
-import { playableReelGames } from '@/lib/games/heardReels';
+import { playableGames } from '@/lib/games/heardReels';
 
 /* The MEANTs games for the GPM domains: the KLEIGH games of 2kleigh.com, played
    with every G Putnam Music song (GD, 2026-10-21). Catalogued in k-kut
@@ -10,12 +10,12 @@ export const metadata = { title: 'Games | G Putnam Music' };
 export const revalidate = 3600;
 
 
-/* The reel machines are listed only when every reel can stop on a word that really sings (lib/games/heardReels.ts). */
-const REEL_GAMES = new Set(['/games/bug-reels', '/games/heroes-reels']);
+/* The reel machines are listed only when every reel can stop on a word that really sings, and the What ifs only
+   when they have a line to play (lib/games/heardReels.ts). */
 
 export default async function GamesPage() {
-  const reels = await playableReelGames();
-  const games = GAMES.filter((g) => !REEL_GAMES.has(g.href) || reels.has(g.href));
+  const plays = await playableGames();
+  const games = GAMES.filter((g) => plays(g.href));
   const today = gameOfTheDay(new Date(), games);
   return (
     <main className="min-h-screen bg-[#1a1207] px-4 pb-16 pt-24 text-white">

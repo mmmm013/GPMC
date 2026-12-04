@@ -44,3 +44,33 @@ export async function playableReelGames(): Promise<Set<string>> {
   if (playableReels(HERO_REELS, heard)) out.add('/games/heroes-reels');
   return out;
 }
+
+/* WHAT IF LEADS SOMEWHERE. GD, 2026-12-04: "What if leads nowhere? ... Let's fill that out." k-kut lists only the
+   What ifs that have a line to play (a TUG that fits, is on sale and passed TLV). With none, the game is not shown
+   -- never an empty page -- and it comes back by itself when lines pass. */
+export type WhatIfState = { scenarios: number; wordSend: boolean };
+export async function whatIfState(heroes = false): Promise<WhatIfState | null> {
+  try {
+    const r = await fetch(`${GAME_API}&kind=what-ifs${heroes ? '&game=heroes' : ''}`, {
+      next: { revalidate: 600 },
+      headers: { 'User-Agent': 'GPM-flagship/1' },
+    });
+    if (!r.ok) return null;
+    const b = (await r.json()) as { scenarios?: unknown[]; wordSend?: unknown };
+    return { scenarios: Array.isArray(b.scenarios) ? b.scenarios.length : 0, wordSend: b.wordSend === true };
+  } catch {
+    return null;
+  }
+}
+
+/** Every game that can be played today, by its page: the reels and the What ifs are asked; the rest always play. */
+export async function playableGames(): Promise<(href: string) => boolean> {
+  const [reels, main, heroes] = await Promise.all([playableReelGames(), whatIfState(false), whatIfState(true)]);
+  const asked: Record<string, boolean> = {
+    '/games/bug-reels': reels.has('/games/bug-reels'),
+    '/games/heroes-reels': reels.has('/games/heroes-reels'),
+    '/games/what-if': (main?.scenarios ?? 0) > 0,
+    '/games/what-if-heroes': (heroes?.scenarios ?? 0) > 0,
+  };
+  return (href) => asked[href] ?? true;
+}
