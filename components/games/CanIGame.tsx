@@ -6,6 +6,7 @@ import { playVoice } from '@/lib/games/clearVoice';
 import { useEffect, useRef, useState } from 'react';
 import { GAME_API, PRIZES, loadProgress, saveProgress, sendAnswer, type GameElement } from '@/lib/games/meantsGame';
 import PrizeClaim from './PrizeClaim';
+import SendElement from './SendElement';
 import { MOODS_FOR, SERENADE, nextSuggestion, useNugPlayer, usePlayerSense } from '@/lib/games/adaptive';
 
 /* "Can I…?" — the song asks, the listener answers. Each challenge plays a
@@ -33,6 +34,8 @@ export default function CanIGame({ heroes = false }: { heroes?: boolean }) {
   const [active, setActive] = useState<Challenge | null>(null);
   const [search, setSearch] = useState('');
   const [element, setElement] = useState<GameElement | null>(null);
+  /* The line just answered, so the round ends on its send (or the store). */
+  const [heardLast, setHeardLast] = useState<GameElement | null>(null);
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
   const [last, setLast] = useState<{ id: string; yes: boolean } | null>(null);
@@ -111,6 +114,7 @@ export default function CanIGame({ heroes = false }: { heroes?: boolean }) {
     saveProgress(KEY, updated);
     setMessage(heroes ? (yes ? 'Thank you. That one is saved for heroes.' : 'Thanks for telling us. Try another hero.') : yes ? 'The song wins this one!' : 'You win this one. Try another challenge.');
     setLast({ id: active.id, yes });
+    setHeardLast(element);
     setElement(null);
     setActive(null);
     audio.current?.pause();
@@ -162,6 +166,8 @@ export default function CanIGame({ heroes = false }: { heroes?: boolean }) {
       )}
 
       {message && <p className="mt-4 text-[#D7CCC8]" role="status">{message}</p>}
+
+      {last && !active && <SendElement element={heardLast} />}
 
       {last && !active && again && (
         <button type="button" disabled={busy} onClick={() => play(again)}

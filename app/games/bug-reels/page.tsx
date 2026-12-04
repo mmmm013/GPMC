@@ -1,9 +1,20 @@
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import { BugReels } from '@/components/games/ClientGames';
+import FindOneToSend from '@/components/games/FindOneToSend';
+import { BUG_REELS } from '@/lib/games/bugReels';
+import { heardWords, playableReels } from '@/lib/games/heardReels';
 
 export const metadata = { title: 'BUG Reels | G Putnam Music Games' };
 
-export default function BugReelsPage() {
+/* Read when asked: a word joins the reels the day it passes the ear check (lib/games/heardReels.ts). */
+export const revalidate = 600;
+
+export default async function BugReelsPage() {
+  /* Only words that really sing. A reel with none means the machine cannot sing a line: it is not shown. */
+  const set = playableReels(BUG_REELS, await heardWords());
+  if (!set) redirect('/games');
+  const example = set.sweet[0];
   return (
     <main className="min-h-screen bg-[#1a1207] px-4 pb-16 pt-24 text-white">
       <section className="mx-auto max-w-3xl">
@@ -14,12 +25,13 @@ export default function BugReelsPage() {
           from a real song. Every pull sings a line.
         </p>
         <p className="mt-2 text-[#D7CCC8]">
-          Hold a word you like, nudge a reel one step, and find a Sweet Line like &ldquo;I love you&rdquo; for a star.
-          Three stars open a Golden Pull with a fourth reel. Send any line on, free.
+          Hold a word you like, nudge a reel one step{example ? <>, and find a Sweet Line like &ldquo;{example}&rdquo; for a star</> : null}.
+          {set.bonus.length ? ' Three stars open a Golden Pull with a fourth reel.' : ''} Send any line on, free.
         </p>
         <div className="mt-8">
-          <BugReels />
+          <BugReels set={set} />
         </div>
+        <FindOneToSend />
         <details className="mt-10 rounded-2xl border border-white/10 bg-black/30 p-4 text-[#D7CCC8]">
           <summary className="cursor-pointer font-bold text-white">Where the reels come from</summary>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">

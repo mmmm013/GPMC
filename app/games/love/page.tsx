@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import FindOneToSend from '@/components/games/FindOneToSend';
 import { LoveGame } from '@/components/games/ClientGames';
 
 export const metadata = { title: 'Love Game | G Putnam Music Games' };
@@ -15,6 +16,8 @@ export default function LoveGamePage() {
         <div className="mt-6">
           <LoveGame />
         </div>
+        {/* Every game ends with a way to the store (GD, 2026-12-04). */}
+        <FindOneToSend />
       </section>
     </main>
   );

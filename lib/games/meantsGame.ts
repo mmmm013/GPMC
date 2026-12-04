@@ -14,6 +14,10 @@ export type GameElement = {
   song: string;
   src: string;
   reference: string | null;
+  /* The shop's own buy screen for this Element on k-kut.com (paid, LLBP-053) and its price; empty when it is not on
+     sale right now, and then the game offers the store instead. */
+  buyUrl?: string;
+  priceUsd?: string;
 };
 
 export type Prize = { id: string; title: string; what: string };

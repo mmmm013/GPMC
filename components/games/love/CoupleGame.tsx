@@ -3,6 +3,7 @@
 import { gameEvent } from '@/lib/games/gameEvent';
 import { useRef, useState } from 'react';
 import type { GameElement } from '@/lib/games/meantsGame';
+import { useHeardWords } from '@/lib/games/useHeardWords';
 import { FUTURISTIC_NAMES, HISTORIC_NAMES, LOVE_WORDS, fetchHug, fetchLoveBug, lawfulName, sendLove } from '@/lib/games/loveGame';
 import PrizePicker from './PrizePicker';
 import { FailButton } from './FailButton';
@@ -43,6 +44,8 @@ function Pass({ to, onReady }: { to: string; onReady: () => void }) {
 
 export default function CoupleGame() {
   const audio = useRef<HTMLAudioElement>(null);
+  /* Only love words that really sing (k-kut heard list). */
+  const heard = useHeardWords();
   const [step, setStep] = useState<Step>('names');
   const [names, setNames] = useState<[string, string]>(['', '']);
   const [problem, setProblem] = useState('');
@@ -262,7 +265,7 @@ export default function CoupleGame() {
           <p className="text-xl font-black">{me}, send {you} a little love message</p>
           <p className="mt-1 text-sm text-[#D7CCC8]">Pick up to three words. Each one is sung, in order.</p>
           <div className="mt-3 flex flex-wrap gap-2">
-            {LOVE_WORDS.map((w) => {
+            {LOVE_WORDS.filter((w) => !heard.words || heard.words.has(w)).map((w) => {
               const on = words.includes(w);
               return (
                 <button key={w} type="button" aria-pressed={on} className={chip(on)}

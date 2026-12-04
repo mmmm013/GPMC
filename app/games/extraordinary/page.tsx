@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import FindOneToSend from '@/components/games/FindOneToSend';
 import { Wonders } from '@/components/games/ClientGames';
 
 export const metadata = { title: 'Extraordinary | G Putnam Music Games' };
@@ -15,6 +16,8 @@ export default function ExtraordinaryPage() {
         <div className="mt-8">
           <Wonders />
         </div>
+        {/* Every game ends with a way to the store (GD, 2026-12-04). */}
+        <FindOneToSend />
       </section>
     </main>
   );
