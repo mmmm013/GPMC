@@ -13,7 +13,7 @@ export type Heard = { words: string[]; wordSend: boolean };
 
 export async function heardWords(): Promise<Heard | null> {
   try {
-    const r = await fetch(`${GAME_API}&kind=heard-words`, { next: { revalidate: 600 } });
+    const r = await fetch(`${GAME_API}&kind=heard-words`, { next: { revalidate: 600 }, headers: { 'User-Agent': 'GPM-flagship/1' } });
     if (!r.ok) return null;
     const b = (await r.json()) as { words?: unknown; wordSend?: unknown };
     if (!Array.isArray(b.words)) return null;
