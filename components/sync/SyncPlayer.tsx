@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { clock } from '@/lib/sync/match';
+import AllHumanMark from '@/components/AllHumanMark';
 
 /**
  * Plays one stretch of one song: from its start to its end, inside the full song's stream, then stops.
@@ -103,7 +104,10 @@ export default function SyncPlayer({ children }: { children: ReactNode }) {
                   Stop
                 </button>
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-sm font-bold">{now.title}</div>
+                  <div className="flex min-w-0 items-center gap-1.5">
+                    <div className="truncate text-sm font-bold">{now.title}</div>
+                    <AllHumanMark className="flex-shrink-0" />
+                  </div>
                   <div className="truncate text-xs opacity-80">
                     {now.label} · {clock(now.start)} to {clock(now.end)} · {loading ? 'starting…' : clock(Math.max(0, at - now.start))}
                   </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import AllHumanMark from '@/components/AllHumanMark';
 
 /**
  * SEND ONE FREE. GD, 2026-11-26: "when people go to gputnammusic.com, let's feature a promotional tool
@@ -111,7 +112,7 @@ export default function FreeSendStrip() {
             <p className="text-xs font-black uppercase tracking-widest text-[#8B4513]">
               {f.tier} · {f.song}
             </p>
-            <p className="mt-1 text-lg font-bold leading-snug">&ldquo;{f.words}&rdquo;</p>
+            <p className="mt-1 text-lg font-bold leading-snug">&ldquo;{f.words}&rdquo; <AllHumanMark /></p>
             <div className="mt-3 flex flex-wrap gap-3">
               <button
                 type="button"

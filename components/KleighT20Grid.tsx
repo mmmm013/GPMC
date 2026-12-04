@@ -18,6 +18,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Activity, T20_ACTIVITIES } from './T20Grid';
+import AllHumanMark from '@/components/AllHumanMark';
 
 // ---------------------------------------------------------------------------
 // KLEIGH PIX MANIFEST
@@ -329,7 +330,10 @@ export default function KleighT20Grid() {
               ))}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-bold text-[#C8A882] truncate">{nowPlaying.title}</p>
+              <div className="flex min-w-0 items-center gap-1.5">
+                <p className="text-xs font-bold text-[#C8A882] truncate">{nowPlaying.title}</p>
+                <AllHumanMark className="flex-shrink-0 text-[#C8A882]" />
+              </div>
               <p className="text-[10px] text-[#C8A882]/50 truncate">
                 {nowPlaying.vocalist}
                 {nowPlaying.isInstro && (

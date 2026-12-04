@@ -7,6 +7,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { supabase } from '@/lib/supabaseClient'
 import { resolveAudioUrl } from '@/lib/audio/resolveAudioUrl'
+import AllHumanMark from '@/components/AllHumanMark';
 
 interface Playlist {
   id: string
@@ -102,7 +103,7 @@ function GiftPlaylistsPageContent() {
                     {playing ? '⏸' : '▶'}
                   </button>
                   <p className="text-white/30 text-[10px] mt-2 uppercase tracking-widest">
-                    {playing ? 'Now Playing' : 'Tap to preview'}
+                    {playing ? 'Now Playing' : 'Tap to preview'} <AllHumanMark />
                   </p>
                   <audio ref={audioRef} src={audioUrl} preload="metadata"
                     onEnded={() => setPlaying(false)} />

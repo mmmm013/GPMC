@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { EaglesFlyBy } from '@/components/BraveAndBravo';
+import AllHumanMark from '@/components/AllHumanMark';
 
 /* The flyby promo on every page about Michael Scherer: BRAVE and BRAVO fly across, and one of
    his sweet spots waits behind a Play button. One per visit, a different one next visit.
@@ -45,7 +46,7 @@ export default function SchererFlyBy() {
         disabled={n === null}
         className="relative shrink-0 whitespace-nowrap rounded-full bg-[#FFD54F] px-5 py-2 text-sm font-black text-[#2A1506] hover:bg-[#FFE082] disabled:opacity-50"
       >
-        {playing ? '■ Stop' : '▶ Play'}
+        {playing ? '■ Stop' : '▶ Play'} <AllHumanMark />
       </button>
       {problem && <span className="relative text-xs text-amber-200/80">Try again in a moment.</span>}
       <audio

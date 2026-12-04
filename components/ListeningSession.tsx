@@ -18,6 +18,7 @@ import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'reac
 import Link from 'next/link';
 import { safePlay } from '@/lib/audio/safePlay';
 import type { SessionPiece } from '@/lib/listeningSession';
+import AllHumanMark from '@/components/AllHumanMark';
 
 const PIECE_SECONDS = 10;
 const FADE_SECONDS = 1;
@@ -258,7 +259,7 @@ export default function ListeningSession({ pieces, heading = 'Listening session'
       ) : (
         <>
           <p className="mt-4 text-2xl font-black leading-tight text-[#2C2418]" aria-live="polite">
-            {piece?.title}
+            {piece?.title} {piece ? <AllHumanMark /> : null}
             <span className="block text-base font-bold text-[#5D4037]">{piece?.artist}</span>
           </p>
           <Link href="/listen" className="mt-2 inline-block font-bold text-[#8B4513] underline underline-offset-4">

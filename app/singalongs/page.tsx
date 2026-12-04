@@ -4,6 +4,7 @@ import { useState, useRef } from 'react';
 import { Play, Pause, Heart, Star, BookOpen, Sun, Moon, Music } from 'lucide-react';
 import { supabase } from '@/lib/supabaseClient';
 import { resolveAudioUrl } from '@/lib/audio/resolveAudioUrl';
+import AllHumanMark from '@/components/AllHumanMark';
 
 export default function Singalongs() {
   const [activeMood, setActiveMood] = useState<string | null>(null);
@@ -128,7 +129,7 @@ export default function Singalongs() {
                 <div className="animate-pulse w-3 h-3 bg-[#FF7043] rounded-full"></div>
                 <div className="text-left">
                     <div className="text-xs font-bold opacity-50 uppercase tracking-widest">Now Playing From GPM Vault</div>
-                    <div className="text-xl font-black">{cleanTitle(currentTrack?.name || currentTrack?.title)}</div>
+                    <div className="text-xl font-black">{cleanTitle(currentTrack?.name || currentTrack?.title)} {currentTrack ? <AllHumanMark /> : null}</div>
                 </div>
             </div>
                   {audioError && (

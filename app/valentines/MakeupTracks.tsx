@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback , type ChangeEvent } from 'react';
 import { Play, Pause } from 'lucide-react';
+import AllHumanMark from '@/components/AllHumanMark';
 
 interface MakeupTrack {
   title: string;
@@ -145,7 +146,7 @@ function TrackCard({ track, index }: { track: MakeupTrack; index: number }) {
         <span className="text-[10px] font-bold text-[#D4A017]/60 tracking-wider uppercase">{track.badge}</span>
         {error && <span className="text-red-400 text-[10px]">{error}</span>}
       </div>
-      <h3 className="font-bold text-white text-lg mb-1">{track.title}</h3>
+      <h3 className="font-bold text-white text-lg mb-1">{track.title} <AllHumanMark /></h3>
       <p className="text-[#D4A017] text-sm font-semibold mb-4">{track.artist}</p>
       <div className="flex items-center gap-3">
         <button

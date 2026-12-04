@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useParams } from 'next/navigation'
 import Image from 'next/image'
+import AllHumanMark from '@/components/AllHumanMark';
 
 // mKUT prefab container — receives a canonical mKUT ID in the form:
 //   mkut-{type}-{itemId}-{timestamp}  (e.g. mkut-sti-abc123-1712000000)
@@ -287,7 +288,7 @@ export default function MKutPlayer() {
 
         {/* Track info */}
         <div className="track-info mt-4">
-          <h1 className="track-title k-family-capsule-title">{mkut.title}</h1>
+          <h1 className="track-title k-family-capsule-title">{mkut.title} <AllHumanMark /></h1>
           <p className="track-artist">{mkut.artist}</p>
           {durationSec && (
             <p className="track-duration">{durationSec}s excerpt</p>

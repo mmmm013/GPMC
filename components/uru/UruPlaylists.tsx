@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import AllHumanMark from '@/components/AllHumanMark';
 
 /* URU playlists (GD, 2026-11-27). Kept on this phone only (localStorage, wrapped: a private window or blocked
    storage still plays, it just does not remember). A playlist holds song ids, never a stream address: the
@@ -209,7 +210,7 @@ export default function UruPlaylists({ tracks, onRequest = [] }: { tracks: Track
     <div className="space-y-8">
       <div className="sticky top-0 z-20 rounded-2xl bg-[#2A1506] p-4 text-[#F5E6D3] shadow-lg">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFD54F]">Now playing</p>
-        <p className="mt-1 text-lg font-black">{now ? `${now.artist} · ${now.title}` : 'Press Play all on a playlist'}</p>
+        <p className="mt-1 text-lg font-black">{now ? <>{`${now.artist} · ${now.title}`} <AllHumanMark /></> : 'Press Play all on a playlist'}</p>
         <audio ref={audio} controls controlsList="nodownload" preload="none" className="mt-3 w-full" onEnded={next} />
       </div>
 

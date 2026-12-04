@@ -6,6 +6,7 @@ import { gpmET } from '@/lib/gpm-et';
 import { resolveAudioUrl } from '@/lib/audio/resolveAudioUrl';
 import { safePlay } from '@/lib/audio/safePlay';
 import { AUDIO_UI_MESSAGES } from '@/lib/audio/messages';
+import AllHumanMark from '@/components/AllHumanMark';
 
 /**
  * GLOBAL PLAYER - BIC MC BOT Streaming Player
@@ -319,7 +320,10 @@ export default function GlobalPlayer() {
 
         {/* Track Info */}
         <div className="flex-1 min-w-0">
-          <h4 className="text-sm font-semibold text-white truncate">{track.title}</h4>
+          <div className="flex min-w-0 items-center gap-1.5">
+            <h4 className="text-sm font-semibold text-white truncate">{track.title}</h4>
+            {hasTrack ? <AllHumanMark className="flex-shrink-0 text-neutral-300" /> : null}
+          </div>
           <p className="text-xs text-neutral-400 truncate">{track.vocalist}</p>
           {isLoading && (
             <p className="text-[10px] text-neutral-500 animate-pulse">Loading audio...</p>

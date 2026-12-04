@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import AllHumanMark from '@/components/AllHumanMark';
 
 type Track = { id: string; artist: string; title: string; src: string };
 export type SadList = { name: string; tracks: Track[] };
@@ -39,7 +40,7 @@ export default function SadPlayer({ lists }: { lists: SadList[] }) {
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFD54F]">
           {current ? `Now playing · ${lists[current.list].name}` : 'Now playing'}
         </p>
-        <p className="mt-1 text-lg font-black">{now ? `${now.artist} · ${now.title}` : 'Tap any song to play'}</p>
+        <p className="mt-1 text-lg font-black">{now ? <>{`${now.artist} · ${now.title}`} <AllHumanMark /></> : 'Tap any song to play'}</p>
         <audio
           ref={audio}
           controls

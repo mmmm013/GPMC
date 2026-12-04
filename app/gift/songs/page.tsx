@@ -12,6 +12,7 @@ import {
   SECTION_BADGES,
   SectionTag,
 } from '@/lib/kkut-sections'
+import AllHumanMark from '@/components/AllHumanMark';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -205,6 +206,7 @@ function KutSectionPlayer({
               <span>{fmt(currentTime)}</span>
               <span>{fmt(duration)}</span>
             </div>
+            <AllHumanMark under className="text-white/60" />
           </div>
         </div>
       ) : (
@@ -294,6 +296,7 @@ function KutFallbackPlayer({ audioUrl, title, artist }: { audioUrl: string; titl
               <span>{fmt(currentTime)}</span>
               <span>{fmt(duration)}</span>
             </div>
+            <AllHumanMark under className="text-white/60" />
           </div>
         </div>
       )}

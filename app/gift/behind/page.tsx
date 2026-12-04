@@ -7,6 +7,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { supabase } from '@/lib/supabaseClient'
 import { resolveAudioUrl } from '@/lib/audio/resolveAudioUrl'
+import AllHumanMark from '@/components/AllHumanMark';
 
 interface Track {
   id: string
@@ -95,7 +96,7 @@ function GiftBehindPageContent() {
                     {playing ? '⏸' : '▶'}
                   </button>
                   <p className="text-white/30 text-[10px] mt-2 uppercase tracking-widest">
-                    {playing ? 'Now Playing' : 'Tap to play'}
+                    {playing ? 'Now Playing' : 'Tap to play'} <AllHumanMark />
                   </p>
                   <audio ref={audioRef} src={audioUrl} preload="metadata"
                     onEnded={() => setPlaying(false)} />
