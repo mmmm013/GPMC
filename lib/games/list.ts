@@ -19,14 +19,14 @@ export const GAMES: GameCard[] = [
   {
     href: '/games/what-if-heroes',
     title: 'What if…? Heroes',
-    tag: 'New · Heroes · TUGs and BUGs · free · 3 levels',
+    tag: 'New · Heroes · TUGs · free · 3 levels',
     blurb: 'What if your hero is coming home today? Listen to the songs that fit and choose the one you would send.',
   },
   /* New on 2026-10-26: GD's Scenarios game ("Scenarios is my key"). */
   {
     href: '/games/what-if',
     title: 'What if…?',
-    tag: 'New · TUGs and BUGs · free · 3 levels',
+    tag: 'New · TUGs · free · 3 levels',
     blurb: 'What if a hurricane is coming and you have one final text? Pick a What if, listen to the songs that fit, and choose the one you would send.',
   },
   /* New on 2026-10-23 and no visits yet, so it leads the list (GD, 2026-10-23: "do 1"). */
@@ -77,7 +77,7 @@ export const GAMES: GameCard[] = [
 /* One game a day, the same for everyone that day (UTC), walking the list in
    order so every game gets its day. /games/today sends a visitor to it, so one
    link can be shared every day and still lead somewhere new. */
-export function gameOfTheDay(now: Date = new Date()): GameCard {
+export function gameOfTheDay(now: Date = new Date(), games: GameCard[] = GAMES): GameCard {
   const day = Math.floor(now.getTime() / 86_400_000);
-  return GAMES[day % GAMES.length];
+  return games[day % games.length];
 }

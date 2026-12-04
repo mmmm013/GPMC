@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import FindOneToSend from '@/components/games/FindOneToSend';
 import { SixteenBall } from '@/components/games/ClientGames';
 
 /* SootheSinger. GD, 2026-10-24: "NEEDS Catchy name!!!"; spelled "SootheSinger" (GD, 2026-10-26). The flagship
@@ -14,7 +15,7 @@ export default function SootheSingerPage() {
         <h1 className="mt-2 text-5xl font-black tracking-tight">SootheSinger</h1>
         <p className="mt-1 text-lg font-bold text-[#FFD54F]">Ask the Sorceress, the Wizard or The Singster.</p>
         <p className="mt-3 text-[#D7CCC8]">
-          Four kind guides, each a light in a dark world. Ask of the past, the present or the future, for yourself or for someone
+          Three kind guides, each a light in a dark world. Ask of the past, the present or the future, for yourself or for someone
           in your circle, and the answer comes as one word or sound sung from a real song. Read into it what you will.
         </p>
         <details className="mt-4 rounded-2xl border border-white/10 bg-black/30 p-4 text-[#D7CCC8]" open>
@@ -32,6 +33,8 @@ export default function SootheSingerPage() {
         <div className="mt-8">
           <SixteenBall />
         </div>
+        {/* Every game ends with a way to the store (GD, 2026-12-04). */}
+        <FindOneToSend />
       </section>
     </main>
   );

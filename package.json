@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/sync/audit-sync.mjs && node scripts/audit-heroes-and-supervisors-apart.mjs && node scripts/audit-stripe-key-one-place.mjs && node scripts/audit-his-own-email-is-never-public.mjs && node scripts/audit-no-phone-number-in-public.mjs && node scripts/audit-a-song-piece-is-never-a-download.mjs && node scripts/audit-the-human-voice-promise.mjs && node scripts/audit-two-links-never-show-the-same-card.mjs && node scripts/audit-one-slug-name-per-path-position.mjs && node scripts/audit-no-private-documents-in-public.mjs && node scripts/audit-voice-control-everywhere.mjs",
+    "prebuild": "node scripts/audit-games-say-only-what-plays.mjs && node scripts/sync/audit-sync.mjs && node scripts/audit-heroes-and-supervisors-apart.mjs && node scripts/audit-stripe-key-one-place.mjs && node scripts/audit-his-own-email-is-never-public.mjs && node scripts/audit-no-phone-number-in-public.mjs && node scripts/audit-a-song-piece-is-never-a-download.mjs && node scripts/audit-the-human-voice-promise.mjs && node scripts/audit-two-links-never-show-the-same-card.mjs && node scripts/audit-one-slug-name-per-path-position.mjs && node scripts/audit-no-private-documents-in-public.mjs && node scripts/audit-voice-control-everywhere.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "echo \"lint skipped: next lint is not supported in this Next.js version; build/type-check CI remains active\"",

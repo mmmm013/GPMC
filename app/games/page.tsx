@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { GAMES, gameOfTheDay } from '@/lib/games/list';
+import { playableGames } from '@/lib/games/heardReels';
 
 /* The MEANTs games for the GPM domains: the KLEIGH games of 2kleigh.com, played
    with every G Putnam Music song (GD, 2026-10-21). Catalogued in k-kut
@@ -9,8 +10,13 @@ export const metadata = { title: 'Games | G Putnam Music' };
 export const revalidate = 3600;
 
 
-export default function GamesPage() {
-  const today = gameOfTheDay();
+/* The reel machines are listed only when every reel can stop on a word that really sings, and the What ifs only
+   when they have a line to play (lib/games/heardReels.ts). */
+
+export default async function GamesPage() {
+  const plays = await playableGames();
+  const games = GAMES.filter((g) => plays(g.href));
+  const today = gameOfTheDay(new Date(), games);
   return (
     <main className="min-h-screen bg-[#1a1207] px-4 pb-16 pt-24 text-white">
       <section className="mx-auto max-w-3xl">
@@ -23,7 +29,7 @@ export default function GamesPage() {
           <p className="mt-3 text-sm font-black text-[#FFD54F]">Play today&apos;s game →</p>
         </Link>
         <div className="mt-6 grid gap-4">
-          {GAMES.map((g) => (
+          {games.map((g) => (
             <Link key={g.href} href={g.href} className="rounded-2xl border border-white/15 bg-black/30 p-5 hover:border-[#FFD54F]">
               <p className="text-3xl font-black">{g.title}</p>
               <p className="mt-1 text-xs font-bold uppercase tracking-[0.2em] text-[#FFD54F]">{g.tag}</p>

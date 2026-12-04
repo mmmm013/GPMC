@@ -54,6 +54,9 @@ export default function BugReels({ set = BUG_REELS }: { set?: ReelSet }) {
   const [now, setNow] = useState(-1);
   const [sent, setSent] = useState<string[] | null>(null);
   const [message, setMessage] = useState('');
+  /* The fourth reel shows only when it holds a word that really sings (GD, 2026-12-04: "Make reels ... use only
+     words that really play"); with none, there is no Golden Pull. */
+  const goldenReady = progress.golden && set.bonus.length > 0;
   const sense = usePlayerSense();
   const nugs = useNugPlayer();
 
@@ -127,7 +130,7 @@ export default function BugReels({ set = BUG_REELS }: { set?: ReelSet }) {
   async function pull() {
     sense.tap();
     if (busy) return;
-    const count = progress.golden ? 4 : 3;
+    const count = goldenReady ? 4 : 3;
     const keep = held.slice(0, count);
     if (keep.every(Boolean)) {
       setMessage('Let go of one reel to pull.');
@@ -201,10 +204,10 @@ export default function BugReels({ set = BUG_REELS }: { set?: ReelSet }) {
     sing(found, 0);
   }
 
-  const count = progress.golden ? 4 : 3;
+  const count = goldenReady ? 4 : 3;
   const shown = Array.from({ length: Math.max(count, words.length) }, (_, i) => i);
   const done = pulled && !busy && sung.length === words.length && sung.every(Boolean);
-  const filled = progress.golden ? STARS_FOR_GOLDEN : progress.stars % STARS_FOR_GOLDEN;
+  const filled = goldenReady ? STARS_FOR_GOLDEN : progress.stars % STARS_FOR_GOLDEN;
 
   return (
     <div>
@@ -216,11 +219,11 @@ export default function BugReels({ set = BUG_REELS }: { set?: ReelSet }) {
           {progress.stars} {progress.stars === 1 ? 'star' : 'stars'}
         </p>
         <p className="text-sm text-[#D7CCC8]">
-          {progress.golden ? 'Golden Pull ready: a fourth reel!' : `${STARS_FOR_GOLDEN - filled} more for a Golden Pull`}
+          {goldenReady ? 'Golden Pull ready: a fourth reel!' : set.bonus.length ? `${STARS_FOR_GOLDEN - filled} more for a Golden Pull` : ''}
         </p>
       </div>
 
-      <div className={`mt-6 rounded-[2rem] border-4 p-4 shadow-[0_0_60px_rgba(255,213,79,0.2)] ${progress.golden ? 'border-[#FFD54F] bg-[#3a2a07]' : 'border-[#8B4513] bg-[#2a1a0a]'}`}>
+      <div className={`mt-6 rounded-[2rem] border-4 p-4 shadow-[0_0_60px_rgba(255,213,79,0.2)] ${goldenReady ? 'border-[#FFD54F] bg-[#3a2a07]' : 'border-[#8B4513] bg-[#2a1a0a]'}`}>
         <div className={`grid gap-3 ${shown.length === 4 ? 'grid-cols-4' : 'grid-cols-3'}`}>
           {shown.map((i) => {
             const reel = reelFor(i);
@@ -252,7 +255,7 @@ export default function BugReels({ set = BUG_REELS }: { set?: ReelSet }) {
 
         <button type="button" onClick={() => void pull()} disabled={busy}
           className="mt-5 flex min-h-16 w-full items-center justify-center rounded-2xl bg-[#EC407A] px-6 text-2xl font-black text-white shadow-lg disabled:opacity-60">
-          {busy ? 'Spinning…' : progress.golden ? 'Golden Pull!' : 'Pull'}
+          {busy ? 'Spinning…' : goldenReady ? 'Golden Pull!' : 'Pull'}
         </button>
         {pulled && <p className="mt-2 text-center text-xs text-[#D7CCC8]">Tap a word to hear it again. One nudge each pull.</p>}
       </div>

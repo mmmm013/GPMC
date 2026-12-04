@@ -2,6 +2,7 @@
 
 import { gameEvent } from '@/lib/games/gameEvent';
 import VoicePlayer from './VoicePlayer';
+import FindOneToSend from './FindOneToSend';
 import { playVoice } from '@/lib/games/clearVoice';
 import { useEffect, useRef, useState } from 'react';
 import { GAME_API, loadProgress, saveProgress, type GameElement } from '@/lib/games/meantsGame';
@@ -21,6 +22,22 @@ export default function BugStoryGame() {
   const [now, setNow] = useState(-1);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+  /* The box hints are words that really sing (k-kut's heard list, kind=heard-words), so an example never fails;
+     and a STORY is mentioned only while single words can be sent (wordSend). GD, 2026-12-04: "Make reels and send
+     one word use only words that really play. And say so honestly." */
+  const [examples, setExamples] = useState<string[]>([]);
+  const [wordSend, setWordSend] = useState(false);
+  useEffect(() => {
+    fetch(`${GAME_API}&kind=heard-words`, { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((b: { words?: string[]; wordSend?: boolean }) => {
+        const heard = new Set(b.words ?? []);
+        const first = ['love', 'home', 'tonight', 'friend', 'dance', 'forever', 'again', 'time', 'snow'].filter((w) => heard.has(w));
+        setExamples([...new Set([...first, ...(b.words ?? [])])].slice(0, 3));
+        setWordSend(b.wordSend === true);
+      })
+      .catch(() => undefined);
+  }, []);
   const [progress, setProgress] = useState<Progress>(() => loadProgress<Progress>(KEY, { stories: 0, mixed: false }));
   const sense = usePlayerSense();
   const nugs = useNugPlayer();
@@ -120,7 +137,7 @@ export default function BugStoryGame() {
       <form onSubmit={tell} className="mt-6">
         <div className="grid gap-3 sm:grid-cols-3">
           {words.map((w, i) => (
-            <input key={i} value={w} aria-label={`Word ${i + 1}`} placeholder={['e.g. love', 'e.g. home', 'e.g. tonight'][i]}
+            <input key={i} value={w} aria-label={`Word ${i + 1}`} placeholder={examples[i] ? `e.g. ${examples[i]}` : undefined}
               onChange={(e) => setWords(words.map((x, j) => (j === i ? e.target.value : x)))}
               className={`min-h-12 rounded-2xl border bg-black/40 px-4 text-lg text-white placeholder:text-white/40 ${missing.includes(w.trim()) ? 'border-[#FFAB91]' : 'border-white/20'}`} />
           ))}
@@ -142,10 +159,13 @@ export default function BugStoryGame() {
             ))}
           </p>
           <p className="mt-2 text-sm text-[#D7CCC8]">{story.map((s) => s.song).join(' · ')}</p>
-          <p className="mt-3 text-sm text-[#D7CCC8]">
-            Three different words in a row like this can be sent to someone as a STORY.{' '}
-            <a href="https://www.k-kut.com/bug" className="font-bold text-[#FFD54F] underline-offset-4 hover:underline">See how</a>
-          </p>
+          {wordSend ? (
+            <p className="mt-3 text-sm text-[#D7CCC8]">
+              Three different words in a row like this can be sent to someone as a STORY.{' '}
+              <a href="https://www.k-kut.com/bug" className="font-bold text-[#FFD54F] underline-offset-4 hover:underline">See how</a>
+            </p>
+          ) : null}
+          <FindOneToSend />
         </div>
       )}
 

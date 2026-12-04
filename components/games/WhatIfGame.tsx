@@ -6,6 +6,7 @@ import { playVoice } from '@/lib/games/clearVoice';
 import { useEffect, useRef, useState } from 'react';
 import { GAME_API, PRIZES, loadProgress, saveProgress, sendAnswer, type GameElement } from '@/lib/games/meantsGame';
 import PrizeClaim from './PrizeClaim';
+import SendElement from './SendElement';
 
 /* "What if...?" — GD, 2026-10-26: "Scenarios is my key." The game asks a What if
    in a mood picked at random, and the player picks what they would send: one of
@@ -44,11 +45,17 @@ export default function WhatIfGame({ heroes = false }: { heroes?: boolean }) {
   const [word, setWord] = useState('');
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
+  /* One word may be offered only while single words are on sale (k-kut says so: wordSend). Until then the game does
+     not offer it, rather than offer a word it cannot send. */
+  const [wordSend, setWordSend] = useState(false);
+  /* The pick just saved, so "I would send this" leads to its send (or the store). */
+  const [picked, setPicked] = useState<GameElement | null>(null);
 
   useEffect(() => {
     fetch(`${API}&kind=what-ifs`, { cache: 'no-store' })
       .then((r) => r.json())
-      .then((b: { kinds?: Kind[]; scenarios?: WhatIf[]; moods?: Mood[] }) => {
+      .then((b: { kinds?: Kind[]; scenarios?: WhatIf[]; moods?: Mood[]; wordSend?: boolean }) => {
+        setWordSend(b.wordSend === true);
         setKinds(b.kinds ?? []);
         setWhatIfs(b.scenarios ?? []);
         setMoods(b.moods ?? []);
@@ -69,6 +76,7 @@ export default function WhatIfGame({ heroes = false }: { heroes?: boolean }) {
     setPlaying('');
     setWord('');
     setMessage('');
+    setPicked(null);
     setBusy(true);
     audio.current?.pause();
     if (!sameMood) gameEvent('game_start', { game: GAME, round: whatIf.id });
@@ -79,7 +87,7 @@ export default function WhatIfGame({ heroes = false }: { heroes?: boolean }) {
       const body = (await (await fetch(`${API}&${params}`, { cache: 'no-store' })).json()) as { elements?: GameElement[] };
       const found = body.elements ?? [];
       setChoices(found);
-      if (!found.length) setMessage('No song fits this one yet. Type a word below, or try another What if.');
+      if (!found.length) setMessage(wordSend ? 'No song fits this one yet. Type a word below, or try another What if.' : 'No song fits this one yet. Try another What if.');
     } catch {
       setMessage('That did not load. Please try again.');
     } finally {
@@ -99,7 +107,7 @@ export default function WhatIfGame({ heroes = false }: { heroes?: boolean }) {
       const params = new URLSearchParams({ kind: 'bug', word: w, sendable: '1', bare: '1' });
       const body = (await (await fetch(`${GAME_API}&${params}`, { cache: 'no-store' })).json()) as { element: GameElement | null };
       if (!body.element) {
-        setMessage(`No song sings “${w}” yet. Try another word.`);
+        setMessage(`“${w}” cannot be sent yet. Try another word.`);
         return;
       }
       setChoices((c) => [...c.filter((e) => e.tier !== 'BUG'), body.element as GameElement]);
@@ -140,6 +148,7 @@ export default function WhatIfGame({ heroes = false }: { heroes?: boolean }) {
     setProgress(updated);
     saveProgress(KEY, updated);
     setMessage(`Good pick: “${element.words}”. Saved. Try another What if.`);
+    setPicked(element);
     setActive(null);
     setChoices([]);
     audio.current?.pause();
@@ -201,18 +210,20 @@ export default function WhatIfGame({ heroes = false }: { heroes?: boolean }) {
             </button>
           )}
 
-          <form className="mt-4" onSubmit={(e) => { e.preventDefault(); void findWord(); }}>
+          {wordSend && <form className="mt-4" onSubmit={(e) => { e.preventDefault(); void findWord(); }}>
             <label className="block text-sm text-[#D7CCC8]" htmlFor="what-if-word">Or send one word, sung</label>
             <div className="mt-2 flex gap-3">
               <input id="what-if-word" value={word} onChange={(e) => setWord(e.target.value)} placeholder="e.g. home"
                 className="min-h-12 flex-1 rounded-2xl border border-white/20 bg-black/40 px-4 py-2 text-white placeholder:text-white/40" />
               <button type="submit" disabled={busy} className="min-h-12 rounded-2xl border border-[#FFD54F] px-4 py-2 font-bold text-[#FFD54F] disabled:opacity-60">Find it</button>
             </div>
-          </form>
+          </form>}
         </div>
       )}
 
       {message && <p className="mt-4 text-[#D7CCC8]" role="status">{message}</p>}
+
+      {picked && !active && <SendElement element={picked} />}
 
       {cleared.map((l) => (
         <PrizeClaim key={l.level} game={GAME} level={l.level} prize={PRIZES[l.prize]} reference={progress.heard.at(-1) ?? null} />

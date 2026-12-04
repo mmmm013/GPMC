@@ -2,6 +2,7 @@
 
 import { gameEvent } from '@/lib/games/gameEvent';
 import { useEffect, useRef, useState } from 'react';
+import { useHeardWords } from '@/lib/games/useHeardWords';
 import type { GameElement } from '@/lib/games/meantsGame';
 import {
   DEFAULT_BEAR,
@@ -63,7 +64,11 @@ export default function LoveGame() {
   const [problem, setProblem] = useState('');
   const [bear, setBear] = useState<BearLook>(DEFAULT_BEAR);
   const [round, setRound] = useState<Round>('booth');
-  const [length, setLength] = useState<Length>(LENGTHS[0]);
+  /* The Quick game wins a BUG, and a BUG can be given only while single words are on sale to buyers: until then
+     it is not offered, rather than promise a prize that cannot be given. Arrows sing only words that really sing. */
+  const heard = useHeardWords();
+  const lengths = LENGTHS.filter((l) => l.tier !== 'BUG' || heard.wordSend);
+  const [length, setLength] = useState<Length>(LENGTHS[1]);
   const [shots, setShots] = useState(0);
   const [hits, setHits] = useState(0);
   const [inFlight, setInFlight] = useState(false);
@@ -90,7 +95,7 @@ export default function LoveGame() {
     let cancelled = false;
     setLoaded([]);
     void (async () => {
-      const words = [...LOVE_WORDS].sort(() => Math.random() - 0.5);
+      const words = [...LOVE_WORDS].filter((w) => !heard.words || heard.words.has(w)).sort(() => Math.random() - 0.5);
       const got: GameElement[] = [];
       for (const w of words) {
         if (got.length >= count) break;
@@ -196,7 +201,7 @@ export default function LoveGame() {
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFD54F]">How long do you want to play?</p>
             <div className="mt-2 grid gap-2 sm:grid-cols-3">
-              {LENGTHS.map((l) => (
+              {lengths.map((l) => (
                 <button key={l.id} type="button" onClick={() => setLength(l)} aria-pressed={length.id === l.id}
                   className={`rounded-2xl border p-3 text-left ${length.id === l.id ? 'border-[#FFD54F] bg-[#FFD54F] text-black' : 'border-white/30 text-white'}`}>
                   <p className="text-xl font-black">{l.name}</p>
