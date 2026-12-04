@@ -3,6 +3,7 @@ import RiffRunsBanner from '@/components/RiffRunsBanner';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FreeSendStrip from '@/components/FreeSendStrip';
+import ChristmasStrip from '@/components/ChristmasStrip';
 import ListeningSession from '@/components/ListeningSession';
 import { sessionPieces } from '@/lib/listeningSession';
 import { HUMAN_VOICE_PROMISE } from '@/lib/humanVoicePromise';
@@ -33,6 +34,8 @@ export default async function HomePage() {
   const pieces = await sessionPieces('gpm');
   return (
     <main className="min-h-screen bg-[#F5E6D3] text-[#2C2418]">
+      {/* GD, 2026-12-04: "Put at the very top of every front page." First thing under the seasonal band. */}
+      <ChristmasStrip />
       <Header />
       <section className="mx-auto max-w-3xl px-6 py-24 text-center">
         {/* GD, 2026-11-28: "go back to the tan ... Get back to the regular background, light tan. And
