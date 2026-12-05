@@ -6,8 +6,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 process.env.TRUDAZE_LINE_DEV_MEMORY = '1';
-process.env.TRUDAZE_LINE_FRIEND_TOKEN ||= 'devFriendLinkAAAAAAAAAAAA';
-process.env.TRUDAZE_LINE_OWNER_TOKEN ||= 'devOwnerLinkBBBBBBBBBBBBB';
+process.env.TRUDAZE_LINE_DEV_FRIEND_TOKEN ||= 'devFriendLinkAAAAAAAAAAAA';
+process.env.TRUDAZE_LINE_DEV_OWNER_TOKEN ||= 'devOwnerLinkBBBBBBBBBBBBB';
 process.env.TRUDAZE_LINE_SECRET ||= 'local-test-secret-not-for-production-0123456789';
 process.env.TRUDAZE_LINE_FRIEND_NAME ||= 'Friend';
 
@@ -28,6 +28,6 @@ createServer(async (req, res) => {
     res.end(body);
   } catch { res.statusCode = 404; res.end('not found'); }
 }).listen(4317, () => {
-  console.log(`friend: http://localhost:4317/l/${process.env.TRUDAZE_LINE_FRIEND_TOKEN}`);
-  console.log(`owner:  http://localhost:4317/l/${process.env.TRUDAZE_LINE_OWNER_TOKEN}`);
+  console.log(`friend: http://localhost:4317/l/${process.env.TRUDAZE_LINE_DEV_FRIEND_TOKEN}`);
+  console.log(`owner:  http://localhost:4317/l/${process.env.TRUDAZE_LINE_DEV_OWNER_TOKEN}`);
 });

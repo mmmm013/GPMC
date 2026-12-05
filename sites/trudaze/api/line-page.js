@@ -1,7 +1,7 @@
 /* GET /l/<token>  (rewritten to /api/line-page?t=<token> in vercel.json)
    The friend's link opens his side; Greg's own link opens Greg's side. Any other link is a plain 404.
    Not indexed, not linked from anywhere, no account, no password, no app. */
-import { roleFor, friendName, send, escapeHtml } from './_lib/line.js';
+import { sideFor, friendName, send, escapeHtml } from './_lib/line.js';
 
 const NOT_FOUND = '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Not found</title><p style="font:18px system-ui;padding:24px">This page isn\'t here.</p>';
 
@@ -83,7 +83,8 @@ export default async function handler(req, res) {
   const u = new URL(req.url, 'http://local');
   const fromPath = u.pathname.match(/^\/l\/([^/]+)$/);
   const t = (req.query && req.query.t) || u.searchParams.get('t') || (fromPath ? fromPath[1] : '');
-  const side = roleFor(String(t));
+  let side = null;
+  try { side = await sideFor(String(t)); } catch (e) { console.error('trudaze line page', String((e && e.message) || e).slice(0, 80)); }
   const headers = {
     'Content-Type': 'text/html; charset=utf-8',
     'X-Frame-Options': 'DENY',

@@ -3,48 +3,31 @@
    we need to be able to share information back and forth, just him and me. And I promised him the security
    and the ease."
 
-   This repository is public, so nothing personal is written here. The friend's first name and both links live
-   only in the Vercel project's environment variables:
-     TRUDAZE_LINE_FRIEND_TOKEN   the friend's link:  trudaze.com/l/<token>
-     TRUDAZE_LINE_OWNER_TOKEN    Greg's own side:    trudaze.com/l/<token>
+   This repository is public, so nothing personal is written here. The server holds only:
      TRUDAZE_LINE_FRIEND_NAME    the friend's first name, shown on Greg's side only
-     TRUDAZE_LINE_SECRET         locks every note at rest (AES-256-GCM); 32+ characters
-     SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY   our own database (table trudaze_line_notes)
-   Missing any of them, nothing opens: every link is a 404 (fails closed, LLBP-014). */
-import { createCipheriv, createDecipheriv, hkdfSync, randomBytes, timingSafeEqual, createHash } from 'node:crypto';
+     TRUDAZE_LINE_SECRET         locks every note before it is stored (AES-256-GCM); 32+ characters
+     SUPABASE_URL, SUPABASE_ANON_KEY   our own database, through its publishable key only
+   The link codes are not settings: the database keeps only their sha256 (table trudaze_line_links), and the
+   four functions in migrations/20261205000001_trudaze_line.sql check every call. Both tables are locked to
+   everyone; the anon key can only call those functions. Missing any setting, nothing opens (LLBP-014). */
+import { createCipheriv, createDecipheriv, createHash, hkdfSync, randomBytes } from 'node:crypto';
 
-export const LINE_ID = 'line-1';
 export const MAX_NOTE = 4000;
 const TOKEN_SHAPE = /^[A-Za-z0-9_-]{22,64}$/;
 
 function env(name) { return (process.env[name] || '').trim(); }
 
-/* Which side a link opens: 'friend', 'owner', or null. Compared in constant time. */
-export function roleFor(token) {
-  if (typeof token !== 'string' || !TOKEN_SHAPE.test(token)) return null;
-  if (!ready()) return null;
-  const same = (a, b) => {
-    const x = createHash('sha256').update(a).digest();
-    const y = createHash('sha256').update(b).digest();
-    return timingSafeEqual(x, y);
-  };
-  if (same(token, env('TRUDAZE_LINE_FRIEND_TOKEN'))) return 'friend';
-  if (same(token, env('TRUDAZE_LINE_OWNER_TOKEN'))) return 'owner';
-  return null;
-}
-
 export function ready() {
-  const f = env('TRUDAZE_LINE_FRIEND_TOKEN');
-  const o = env('TRUDAZE_LINE_OWNER_TOKEN');
-  if (!TOKEN_SHAPE.test(f) || !TOKEN_SHAPE.test(o) || f === o) return false;
   if (env('TRUDAZE_LINE_SECRET').length < 32) return false;
   if (memoryMode()) return true;
-  return Boolean(env('SUPABASE_URL') && env('SUPABASE_SERVICE_ROLE_KEY'));
+  return Boolean(env('SUPABASE_URL') && env('SUPABASE_ANON_KEY'));
 }
 
 export function friendName() {
   return env('TRUDAZE_LINE_FRIEND_NAME').slice(0, 40) || 'your friend';
 }
+
+function okToken(token) { return typeof token === 'string' && TOKEN_SHAPE.test(token) && ready(); }
 
 /* ---- notes are sealed before they reach the database ---- */
 function key() {
@@ -64,50 +47,75 @@ export function unseal(blob) {
   return Buffer.concat([d.update(Buffer.from(enc, 'base64url')), d.final()]).toString('utf8');
 }
 
-/* ---- the store: table trudaze_line_notes (migrations/20261205000001_trudaze_line.sql) ---- */
-const memory = []; /* local tests only: TRUDAZE_LINE_DEV_MEMORY=1, never set on Vercel */
-function memoryMode() { return process.env.TRUDAZE_LINE_DEV_MEMORY === '1' && !process.env.VERCEL; }
-
-function sb() {
+/* ---- the store: four database functions, called with the publishable key ---- */
+async function rpc(fn, args) {
   const url = env('SUPABASE_URL').replace(/\/$/, '');
-  const k = env('SUPABASE_SERVICE_ROLE_KEY');
-  return { url: `${url}/rest/v1/trudaze_line_notes`, headers: { apikey: k, Authorization: `Bearer ${k}`, 'Content-Type': 'application/json' } };
+  const k = env('SUPABASE_ANON_KEY');
+  const r = await fetch(`${url}/rest/v1/rpc/${fn}`, {
+    method: 'POST',
+    headers: { apikey: k, Authorization: `Bearer ${k}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(args),
+  });
+  if (!r.ok) throw new Error(`line ${fn} ${r.status}`);
+  return r.json();
 }
 
-function shape(r) {
+function shape(n) {
   let body;
-  try { body = unseal(r.body_enc); } catch { body = ''; }
-  return { id: r.id, kind: r.kind, author: r.author, body, at: r.created_at };
+  try { body = unseal(n.body_enc); } catch { body = ''; }
+  return { id: n.id, kind: n.kind, author: n.author, body, at: n.at };
 }
 
-export async function readAll() {
-  if (memoryMode()) return memory.filter((r) => r.line === LINE_ID).map(shape);
-  const { url, headers } = sb();
-  const r = await fetch(`${url}?line=eq.${LINE_ID}&select=id,kind,author,body_enc,created_at&order=created_at.asc&limit=2000`, { headers });
-  if (!r.ok) throw new Error(`line read ${r.status}`);
-  return (await r.json()).map(shape);
+/* 'friend', 'owner', or null. */
+export async function sideFor(token) {
+  if (!okToken(token)) return null;
+  if (memoryMode()) return mem.side(token);
+  const side = await rpc('trudaze_line_side', { p_token: token });
+  return side === 'friend' || side === 'owner' ? side : null;
 }
 
-export async function addNote(kind, author, body) {
-  const row = { line: LINE_ID, kind, author, body_enc: seal(body) };
-  if (memoryMode()) {
-    memory.push({ ...row, id: randomBytes(8).toString('hex'), created_at: new Date().toISOString() });
-    return;
-  }
-  const { url, headers } = sb();
-  const r = await fetch(url, { method: 'POST', headers: { ...headers, Prefer: 'return=minimal' }, body: JSON.stringify(row) });
-  if (!r.ok) throw new Error(`line add ${r.status}`);
+/* { side, notes } or null for a wrong link. */
+export async function readAll(token) {
+  if (!okToken(token)) return null;
+  const r = memoryMode() ? mem.read(token) : await rpc('trudaze_line_read', { p_token: token });
+  if (!r || !r.side) return null;
+  return { side: r.side, notes: (r.notes || []).map(shape) };
 }
 
-export async function eraseAll() {
-  if (memoryMode()) {
-    for (let i = memory.length - 1; i >= 0; i--) if (memory[i].line === LINE_ID) memory.splice(i, 1);
-    return;
-  }
-  const { url, headers } = sb();
-  const r = await fetch(`${url}?line=eq.${LINE_ID}`, { method: 'DELETE', headers: { ...headers, Prefer: 'return=minimal' } });
-  if (!r.ok) throw new Error(`line erase ${r.status}`);
+/* true when stored. The database decides who may add what. */
+export async function addNote(token, kind, body) {
+  if (!okToken(token)) return false;
+  const enc = seal(body);
+  return (memoryMode() ? mem.add(token, kind, enc) : await rpc('trudaze_line_add', { p_token: token, p_kind: kind, p_body_enc: enc })) === true;
 }
+
+/* true when erased. The friend only. */
+export async function eraseAll(token) {
+  if (!okToken(token)) return false;
+  return (memoryMode() ? mem.erase(token) : await rpc('trudaze_line_erase', { p_token: token })) === true;
+}
+
+/* Local tests and preview only (TRUDAZE_LINE_DEV_MEMORY=1, never on Vercel): the same rules as the SQL
+   functions, with links given as TRUDAZE_LINE_DEV_FRIEND_TOKEN / TRUDAZE_LINE_DEV_OWNER_TOKEN. */
+function memoryMode() { return process.env.TRUDAZE_LINE_DEV_MEMORY === '1' && !process.env.VERCEL; }
+const sha = (t) => createHash('sha256').update(t, 'utf8').digest('hex');
+const rows = [];
+const mem = {
+  side(t) {
+    const h = sha(t);
+    if (h === sha(env('TRUDAZE_LINE_DEV_FRIEND_TOKEN'))) return 'friend';
+    if (h === sha(env('TRUDAZE_LINE_DEV_OWNER_TOKEN'))) return 'owner';
+    return null;
+  },
+  read(t) { const side = mem.side(t); return side ? { side, notes: rows.slice() } : null; },
+  add(t, kind, enc) {
+    const side = mem.side(t);
+    if (!side || !['vision', 'note'].includes(kind) || (kind === 'vision' && side !== 'friend')) return false;
+    rows.push({ id: randomBytes(8).toString('hex'), kind, author: side, body_enc: enc, at: new Date().toISOString() });
+    return true;
+  },
+  erase(t) { if (mem.side(t) !== 'friend') return false; rows.length = 0; return true; },
+};
 
 /* ---- request helpers (same shape as the TruDaze panel's api/_lib/http.js) ---- */
 export function send(res, status, body, headers = {}) {
