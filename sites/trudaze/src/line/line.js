@@ -1,5 +1,7 @@
-/* The private line page (served by api/line-page.js). The link token is read from this page's own address and
-   sent only to our own /api/line. An unsent draft is kept in this browser so nothing typed is lost. */
+/* The private page (served by api/line-page.js). The link token is read from this page's own address and
+   sent only to our own /api/line. An unsent draft is kept in this browser so nothing typed is lost.
+   This file only shows what was written and does what the person taps. It holds no promise wording: every
+   promise is in the server-rendered page, listed in PROMISES.md. */
 (function () {
   var side = document.body.getAttribute('data-side');
   var other = document.body.getAttribute('data-other');
@@ -30,18 +32,33 @@
     return d;
   }
 
-  function draw(notes) {
+  function empty(text) { var p = document.createElement('p'); p.className = 'empty'; p.textContent = text; return p; }
+
+  /* The friend's page: show the right sharing state. */
+  function showShared(on) {
+    var s = $('share'); if (!s) return;
+    s.setAttribute('data-shared', on ? '1' : '0');
+    Array.prototype.forEach.call(document.querySelectorAll('.when-on'), function (e) { e.hidden = !on; });
+    Array.prototype.forEach.call(document.querySelectorAll('.when-off'), function (e) { e.hidden = on; });
+    if ($('l-send')) $('l-send').textContent = on ? 'Send to Greg' : 'Save for Greg';
+  }
+
+  function draw(r) {
+    /* Greg's link, after the friend stopped sharing: reload, and the page shows nothing again. */
+    if (side === 'owner' && !r.shared) { location.reload(); return; }
+    if (side === 'friend') showShared(r.shared === true);
+    var notes = r.notes || [];
     var v = $('v-list'), l = $('l-list');
-    v.textContent = ''; l.textContent = '';
+    if (!v) return;
+    v.textContent = ''; if (l) l.textContent = '';
     var vision = notes.filter(function (n) { return n.kind === 'vision'; }).reverse();
     var line = notes.filter(function (n) { return n.kind === 'note'; });
     if (!vision.length) v.appendChild(empty(side === 'friend' ? "Nothing here yet. There's no rush." : 'Nothing here yet.'));
     vision.forEach(function (n) { v.appendChild(item(n, '')); });
+    if (!l) return;
     if (!line.length) l.appendChild(empty('No notes yet.'));
     line.forEach(function (n) { l.appendChild(item(n, n.author === side ? 'You' : other)); });
   }
-
-  function empty(text) { var p = document.createElement('p'); p.className = 'empty'; p.textContent = text; return p; }
 
   function keepDraft(boxId) {
     var box = $(boxId); if (!box) return;
@@ -55,19 +72,34 @@
     var box = $(boxId), btn = $(btnId), msg = $(msgId); if (!box) return;
     var k = keepDraft(boxId);
     btn.addEventListener('click', function () {
-      var text = box.value.trim(); if (!text) { box.focus(); return; }
+      var text = box.value; if (!text.trim()) { box.focus(); return; }
       btn.disabled = true; msg.textContent = '';
       call({ action: 'add', kind: kind, body: text }).then(function (r) {
-        box.value = ''; store(k, ''); draw(r.notes); msg.textContent = done;
+        box.value = ''; store(k, ''); draw(r); msg.textContent = done;
       }).catch(function () { msg.textContent = FAIL; }).then(function () { btn.disabled = false; });
     });
   }
 
-  $('v-list').appendChild(empty('Opening…'));
-  call({ action: 'read' }).then(function (r) { draw(r.notes); }).catch(function () { $('v-list').textContent = ''; $('v-list').appendChild(empty(FAIL)); });
+  /* Greg's link while not invited has nothing to read: the page already says so. */
+  if (!$('v-list')) return;
 
-  if (side === 'friend') wire('v-box', 'v-save', 'v-msg', 'vision', 'Saved. Only you and Greg can see it.');
-  wire('l-box', 'l-send', 'l-msg', 'note', side === 'friend' ? 'Sent. Greg will see it on his side.' : 'Sent. ' + other + ' will see it on his link.');
+  $('v-list').appendChild(empty('Opening…'));
+  call({ action: 'read' }).then(draw).catch(function () { $('v-list').textContent = ''; $('v-list').appendChild(empty(FAIL)); });
+
+  if (side === 'friend') wire('v-box', 'v-save', 'v-msg', 'vision', 'Saved.');
+  if ($('l-box')) wire('l-box', 'l-send', 'l-msg', 'note', side === 'friend' ? 'Saved.' : 'Sent.');
+
+  function share(on, btnId, done) {
+    var btn = $(btnId); if (!btn) return;
+    btn.addEventListener('click', function () {
+      btn.disabled = true; $('g-msg').textContent = '';
+      call({ action: 'share', on: on }).then(function (r) { draw(r); $('g-msg').textContent = done; })
+        .catch(function () { $('g-msg').textContent = FAIL; }).then(function () { btn.disabled = false; });
+    });
+  }
+  share(true, 'g-invite', 'Done. Greg is invited.');
+  share(false, 'g-stop', 'Done. Greg is no longer invited.');
+  if (side === 'friend' && $('share')) showShared($('share').getAttribute('data-shared') === '1');
 
   if ($('e-ask')) {
     $('e-ask').addEventListener('click', function () { $('e-confirm').hidden = false; $('e-ask').hidden = true; });
@@ -75,7 +107,7 @@
     $('e-yes').addEventListener('click', function () {
       $('e-yes').disabled = true;
       call({ action: 'erase' }).then(function (r) {
-        draw(r.notes); ['v-box', 'l-box'].forEach(function (id) { $(id).value = ''; store('trudaze-line-draft-' + side + '-' + id, ''); });
+        draw(r); ['v-box', 'l-box'].forEach(function (id) { if ($(id)) $(id).value = ''; store('trudaze-line-draft-' + side + '-' + id, ''); });
         $('e-confirm').hidden = true; $('e-ask').hidden = false;
         $('e-msg').textContent = 'Everything is erased. The page is empty and still yours.';
       }).catch(function () { $('e-msg').textContent = FAIL; }).then(function () { $('e-yes').disabled = false; });

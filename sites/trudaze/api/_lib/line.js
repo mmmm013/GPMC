@@ -1,15 +1,17 @@
-/* A private line: one friend and Greg, on one unguessable link each.
-   GD, 2026-12-05: "I want him to have the Mini 4PE, where he can start describing his vision, his ideas ...
-   we need to be able to share information back and forth, just him and me. And I promised him the security
-   and the ease."
+/* A private page for one friend, on one unguessable link. Greg (the owner) has a link of his own, and it
+   shows the page's contents only while the friend has invited him.
+   GD, 2026-12-05: "I just want it to be for them. They can invite me like I did with [the first friend]." ·
+   "The only decider is the owner, is the brain."
 
    This repository is public, so nothing personal is written here. The server holds only:
-     TRUDAZE_LINE_FRIEND_NAME    the friend's first name, shown on Greg's side only
-     TRUDAZE_LINE_SECRET         locks every note before it is stored (AES-256-GCM); 32+ characters
+     TRUDAZE_LINE_SECRET         seals every note before it is stored (AES-256-GCM); 32+ characters
      SUPABASE_URL, SUPABASE_ANON_KEY   our own database, through its publishable key only
+   The friend's name lives on the line in the database (trudaze_lines.friend_name), never in a setting.
    The link codes are not settings: the database keeps only their sha256 (table trudaze_line_links), and the
-   four functions in migrations/20261205000001_trudaze_line.sql check every call. Both tables are locked to
-   everyone; the anon key can only call those functions. Missing any setting, nothing opens (LLBP-014). */
+   functions in migrations/20261205000001_trudaze_line.sql and 20261205000002_trudaze_line_theirs_alone.sql
+   check every call and decide who may see and do what. All tables are locked to everyone; the anon key can
+   only call those functions. Missing any setting, nothing opens (LLBP-014).
+   Nothing here suggests, ranks, rewrites or summarizes. It stores and shows exactly what was written. */
 import { createCipheriv, createDecipheriv, createHash, hkdfSync, randomBytes } from 'node:crypto';
 
 export const MAX_NOTE = 4000;
@@ -21,10 +23,6 @@ export function ready() {
   if (env('TRUDAZE_LINE_SECRET').length < 32) return false;
   if (memoryMode()) return true;
   return Boolean(env('SUPABASE_URL') && env('SUPABASE_ANON_KEY'));
-}
-
-export function friendName() {
-  return env('TRUDAZE_LINE_FRIEND_NAME').slice(0, 40) || 'your friend';
 }
 
 function okToken(token) { return typeof token === 'string' && TOKEN_SHAPE.test(token) && ready(); }
@@ -47,7 +45,7 @@ export function unseal(blob) {
   return Buffer.concat([d.update(Buffer.from(enc, 'base64url')), d.final()]).toString('utf8');
 }
 
-/* ---- the store: four database functions, called with the publishable key ---- */
+/* ---- the store: the database functions, called with the publishable key ---- */
 async function rpc(fn, args) {
   const url = env('SUPABASE_URL').replace(/\/$/, '');
   const k = env('SUPABASE_ANON_KEY');
@@ -66,40 +64,63 @@ function shape(n) {
   return { id: n.id, kind: n.kind, author: n.author, body, at: n.at };
 }
 
-/* 'friend', 'owner', or null. */
-export async function sideFor(token) {
+function cleanName(n) { return typeof n === 'string' && n.trim() ? n.trim().slice(0, 40) : null; }
+
+/* What a link opens: { side: 'friend', shared, solo } or { side: 'owner', shared, name }, or null for a wrong link. */
+export async function openFor(token) {
   if (!okToken(token)) return null;
-  if (memoryMode()) return mem.side(token);
-  const side = await rpc('trudaze_line_side', { p_token: token });
-  return side === 'friend' || side === 'owner' ? side : null;
+  const r = memoryMode() ? mem.open(token) : await rpc('trudaze_line_open', { p_token: token });
+  if (!r || (r.side !== 'friend' && r.side !== 'owner')) return null;
+  const solo = r.solo === true;
+  return r.side === 'friend' ? { side: 'friend', shared: r.shared === true && !solo, solo } : { side: 'owner', shared: r.shared === true, name: cleanName(r.name) };
 }
 
-/* { side, notes } or null for a wrong link. */
+/* 'friend', 'owner', or null. */
+export async function sideFor(token) {
+  const o = await openFor(token);
+  return o ? o.side : null;
+}
+
+/* { side, shared, name?, notes } or null for a wrong link. Greg's link gets notes only while invited:
+   the database sends none otherwise, and this drops any it might send. */
 export async function readAll(token) {
   if (!okToken(token)) return null;
   const r = memoryMode() ? mem.read(token) : await rpc('trudaze_line_read', { p_token: token });
-  if (!r || !r.side) return null;
-  return { side: r.side, notes: (r.notes || []).map(shape) };
+  if (!r || (r.side !== 'friend' && r.side !== 'owner')) return null;
+  const solo = r.solo === true;
+  const shared = r.shared === true && !solo;
+  const notes = r.side === 'owner' && !shared ? [] : (r.notes || []).map(shape);
+  return r.side === 'friend' ? { side: 'friend', shared, solo, notes } : { side: 'owner', shared, name: cleanName(r.name), notes };
 }
 
-/* true when stored. The database decides who may add what. */
+/* true when stored, exactly as written. The database decides who may add what. */
 export async function addNote(token, kind, body) {
   if (!okToken(token)) return false;
   const enc = seal(body);
   return (memoryMode() ? mem.add(token, kind, enc) : await rpc('trudaze_line_add', { p_token: token, p_kind: kind, p_body_enc: enc })) === true;
 }
 
-/* true when erased. The friend only. */
+/* Invite Greg (on = true) or stop sharing (on = false). The friend only. true when done. */
+export async function setShared(token, on) {
+  if (!okToken(token) || typeof on !== 'boolean') return false;
+  return (memoryMode() ? mem.share(token, on) : await rpc('trudaze_line_share', { p_token: token, p_on: on })) === true;
+}
+
+/* true when erased (every note gone, sharing stopped). The friend only. */
 export async function eraseAll(token) {
   if (!okToken(token)) return false;
   return (memoryMode() ? mem.erase(token) : await rpc('trudaze_line_erase', { p_token: token })) === true;
 }
 
 /* Local tests and preview only (TRUDAZE_LINE_DEV_MEMORY=1, never on Vercel): the same rules as the SQL
-   functions, with links given as TRUDAZE_LINE_DEV_FRIEND_TOKEN / TRUDAZE_LINE_DEV_OWNER_TOKEN. */
+   functions, for one line, with links given as TRUDAZE_LINE_DEV_FRIEND_TOKEN / TRUDAZE_LINE_DEV_OWNER_TOKEN
+   and the line's name as TRUDAZE_LINE_DEV_FRIEND_NAME. _memory.solo(true) makes it a solo line. */
 function memoryMode() { return process.env.TRUDAZE_LINE_DEV_MEMORY === '1' && !process.env.VERCEL; }
 const sha = (t) => createHash('sha256').update(t, 'utf8').digest('hex');
 const rows = [];
+let shared = false;
+let solo = false;
+export const _memory = { rows, reset() { rows.length = 0; shared = false; solo = false; }, solo(on) { solo = on; } };
 const mem = {
   side(t) {
     const h = sha(t);
@@ -107,14 +128,25 @@ const mem = {
     if (h === sha(env('TRUDAZE_LINE_DEV_OWNER_TOKEN'))) return 'owner';
     return null;
   },
-  read(t) { const side = mem.side(t); return side ? { side, notes: rows.slice() } : null; },
+  open(t) {
+    const side = mem.side(t);
+    if (!side || (side === 'owner' && solo)) return null;
+    return side === 'friend' ? { side, shared: shared && !solo, solo } : { side, shared, name: env('TRUDAZE_LINE_DEV_FRIEND_NAME') || null };
+  },
+  read(t) {
+    const o = mem.open(t);
+    if (!o) return null;
+    return { ...o, notes: o.side === 'owner' && !shared ? [] : rows.slice() };
+  },
   add(t, kind, enc) {
     const side = mem.side(t);
     if (!side || !['vision', 'note'].includes(kind) || (kind === 'vision' && side !== 'friend')) return false;
+    if (side === 'owner' && (!shared || solo)) return false;
     rows.push({ id: randomBytes(8).toString('hex'), kind, author: side, body_enc: enc, at: new Date().toISOString() });
     return true;
   },
-  erase(t) { if (mem.side(t) !== 'friend') return false; rows.length = 0; return true; },
+  share(t, on) { if (mem.side(t) !== 'friend' || solo) return false; shared = on; return true; },
+  erase(t) { if (mem.side(t) !== 'friend') return false; rows.length = 0; shared = false; return true; },
 };
 
 /* ---- request helpers (same shape as the TruDaze panel's api/_lib/http.js) ---- */

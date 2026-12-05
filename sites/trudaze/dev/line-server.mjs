@@ -9,7 +9,7 @@ process.env.TRUDAZE_LINE_DEV_MEMORY = '1';
 process.env.TRUDAZE_LINE_DEV_FRIEND_TOKEN ||= 'devFriendLinkAAAAAAAAAAAA';
 process.env.TRUDAZE_LINE_DEV_OWNER_TOKEN ||= 'devOwnerLinkBBBBBBBBBBBBB';
 process.env.TRUDAZE_LINE_SECRET ||= 'local-test-secret-not-for-production-0123456789';
-process.env.TRUDAZE_LINE_FRIEND_NAME ||= 'Friend';
+process.env.TRUDAZE_LINE_DEV_FRIEND_NAME ||= 'Friend';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const page = (await import('../api/line-page.js')).default;

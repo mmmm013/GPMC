@@ -1,0 +1,51 @@
+# What the private page promises, and the test that proves each
+
+GD, 2026-12-05: "Is there any way to test these claims ... someone has to stand for the truth. There has to be integrity."
+
+Every sentence on trudaze.com/l/&lt;token&gt; that promises something is listed here, word for word, with the tests that prove it. `{name}` is the friend's first name as it appears on Greg's side. `npm test` fails if:
+
+- a promise sentence on the page is not listed here (tests/promises.test.mjs › every promise on the page is listed in PROMISES.md),
+- a sentence listed here is no longer on the page (› every promise in PROMISES.md is on the page),
+- a listed test does not exist (› every promise in PROMISES.md names tests that exist), or
+- any listed test fails.
+
+The tests run against the page's in-memory store, and against the real SQL functions on a throwaway local Postgres (tests/line-sql.test.mjs; never production). CI requires the SQL tests to run (`TRUDAZE_REQUIRE_SQL_TESTS=1`).
+
+## The friend's page
+
+P1. "Private to you. Greg can't see it unless you invite him." — proof: tests/promises.test.mjs › P1 only the friend link reads the page without an invite; tests/line-sql.test.mjs › SQL: an uninvited owner link is refused the contents
+P2. "Right now Greg can't see anything here." — proof: tests/promises.test.mjs › P2 an uninvited owner link is refused the contents; tests/line-sql.test.mjs › SQL: an uninvited owner link is refused the contents
+P3. "Greg can see this page now and can write to you in You and Greg. You can stop sharing with Greg any time." — proof: tests/promises.test.mjs › P3 inviting shows the page to Greg and stopping hides it again; tests/line-sql.test.mjs › SQL: only the friend can invite, inviting shows the notes, stopping hides them again
+P4. "Rather talk than type? Tap the box, then tap the microphone on your phone's keyboard. Your phone does the listening, the same way it does for a text message. This page never gets a recording, only the words." — proof: tests/promises.test.mjs › P4 the page never asks for the microphone and the server takes only text
+P5. "No AI is used here. What you write is kept exactly as you wrote it." — proof: tests/promises.test.mjs › P5 nothing on the page calls an outside service or AI; tests/promises.test.mjs › P5 what is written is shown back exactly as written
+P6. "Greg can't see this until you invite him. What you write waits here." — proof: tests/promises.test.mjs › P2 an uninvited owner link is refused the contents; tests/promises.test.mjs › P6 notes written before an invite wait and show once invited
+P7. "Just the two of you. Greg's notes to you show up here too." — proof: tests/promises.test.mjs › P7 only the two links open the page and the friend sees notes from Greg; tests/line-sql.test.mjs › SQL: another line never reaches this line
+P8. "It never pings you. No reminders, no emails, no texts." — proof: tests/promises.test.mjs › P8 nothing here can send a message, a notification or an email
+P9. "Sealed before it's stored. Everything you write is encrypted before it reaches the database, so the stored copy can't be read as it sits there." — proof: tests/promises.test.mjs › P9 notes are sealed before they leave the server; tests/line-sql.test.mjs › SQL: stored notes are sealed and the stored copy does not contain the words; tests/line-sql.test.mjs › SQL: the anon key cannot touch the tables directly
+P10. "No login, no app. This link is the only key, so please keep it to yourself: anyone who has it can open this page." — proof: tests/promises.test.mjs › P10 no login and no app, the link alone opens the page
+P11. "Erase everything any time." — proof: tests/promises.test.mjs › P11 erase leaves nothing; tests/line-sql.test.mjs › SQL: erase leaves nothing and only the friend can erase
+P12. "This erases your vision and every note between you and Greg, for good, and stops sharing with Greg. It can't be undone." — proof: tests/promises.test.mjs › P11 erase leaves nothing; tests/line-sql.test.mjs › SQL: erase leaves nothing and only the friend can erase
+
+## A solo page (Greg's own: no second person)
+
+P16. "Private to you. No other link opens this page." — proof: tests/promises.test.mjs › P16 a solo page opens only for its own link and cannot be shared; tests/line-sql.test.mjs › SQL: a solo line opens only for its own link and cannot be shared
+P17. "This erases everything on this page, for good. It can't be undone." — proof: tests/promises.test.mjs › P17 erase on a solo page leaves nothing; tests/line-sql.test.mjs › SQL: erase leaves nothing and only the friend can erase
+
+## Greg's side
+
+P13. "This page is private to {name}. You can't see what's on it unless {name} invites you." — proof: tests/promises.test.mjs › P2 an uninvited owner link is refused the contents; tests/line-sql.test.mjs › SQL: an uninvited owner link is refused the contents; tests/line-sql.test.mjs › SQL: the name on the owner side comes from the line
+P14. "{name} invited you. You can read this page and write in You and {name}. {name} can stop sharing any time." — proof: tests/promises.test.mjs › P3 inviting shows the page to Greg and stopping hides it again; tests/line-sql.test.mjs › SQL: only the friend can invite, inviting shows the notes, stopping hides them again
+P15. "What {name} has written. Only {name} can add here." — proof: tests/promises.test.mjs › P15 only the friend can add to the vision; tests/line-sql.test.mjs › SQL: only the friend can invite, inviting shows the notes, stopping hides them again
+
+## Words the page must never use
+
+"off the network", "no back door", "can't be hacked" (or "cannot be hacked", "unhackable", "100% secure"). — proof: tests/promises.test.mjs › the page never uses words it cannot stand behind
+
+## What these tests cannot prove
+
+Said plainly, so nobody is told more than is true:
+
+- **The operator can still reach the data outside this page.** "Greg can't see it" is enforced for Greg's *link*, in the database functions. The person who runs the site holds the server secret that seals the notes (`TRUDAZE_LINE_SECRET`, in Vercel) and full admin rights on the database. With both, notes could be unsealed outside the page. No test can rule that out; it is a matter of trust in whoever holds those keys. Moving the seal into the friend's own browser (a key only their link carries) would close it, and is a separate decision.
+- **The live database runs the functions in the migrations.** The SQL tests run the committed SQL on a local throwaway Postgres. They prove the SQL, not that production has had it applied. Check after applying: `select proname, md5(prosrc) from pg_proc where proname like 'trudaze_line%';` against the same query on the test database.
+- **The phone's keyboard microphone is the phone's.** The page never gets a recording, and it never asks for the microphone (tested). What the phone maker's dictation does with the sound is outside this page.
+- **Anyone holding the link can open it.** That is the promise in P10, stated on the page, not a protection.
