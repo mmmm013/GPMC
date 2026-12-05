@@ -1,6 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "outputDirectory": "src",
+  "rewrites": [
+    { "source": "/l/:token", "destination": "/api/line-page?t=:token" }
+  ],
+  "headers": [
+    { "source": "/l/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }, { "key": "Referrer-Policy", "value": "no-referrer" }, { "key": "Cache-Control", "value": "no-store" }] },
+    { "source": "/api/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }, { "key": "Cache-Control", "value": "no-store" }] },
+    { "source": "/line/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+  ],
   "redirects": [
     { "source": "/christmas", "destination": "https://www.k-kut.com/christmas", "permanent": true },
     { "source": "/christmas/:path*", "destination": "https://www.k-kut.com/christmas", "permanent": true }

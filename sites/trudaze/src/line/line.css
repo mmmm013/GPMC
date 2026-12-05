@@ -1,0 +1,33 @@
+/* The private line page: calm, large-tap, phone first. Same colours as the TruDaze home page. */
+:root{--bg:#f4f6f9;--card:#fff;--fg:#16181d;--dim:#4b515c;--line:#e1e5eb;--accent:#1d4f91;--accent-fg:#fff;--soft:#e7eef8;--warn:#8a3b00;--warn-bg:#fff1e5;--mine:#e7eef8}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#1a1f27;--fg:#eef0f3;--dim:#a9afba;--line:#2b313b;--accent:#7fb0ee;--accent-fg:#0f1218;--soft:#22324a;--warn:#f0a35c;--warn-bg:#3a2717;--mine:#1d2a3d}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:19px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:28px 16px 64px}
+.brand{font-weight:900;font-size:18px;letter-spacing:.04em;color:var(--accent);margin:0}
+h1{font-size:32px;line-height:1.15;margin:10px 0 8px;font-weight:900}
+.lede{font-size:20px;color:var(--dim);margin:0}
+section{padding:28px 0 8px;border-top:1px solid var(--line);margin-top:28px}
+h2{font-size:26px;margin:0 0 6px;font-weight:900}
+.sub{color:var(--dim);margin:0 0 16px}
+textarea{display:block;width:100%;min-height:150px;border-radius:16px;border:2px solid var(--line);padding:14px 16px;font:inherit;font-size:20px;background:var(--card);color:var(--fg);resize:vertical}
+#l-box{min-height:120px;margin-top:16px}
+.hint{font-size:17px;color:var(--dim);margin:10px 0 14px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:60px;margin-top:12px;padding:0 24px;border-radius:16px;border:none;font:700 20px system-ui,-apple-system,sans-serif;cursor:pointer}
+.btn.p{background:var(--accent);color:var(--accent-fg)}
+.btn.s{background:var(--soft);color:var(--accent)}
+.btn.danger{background:var(--warn);color:#fff}
+.btn:disabled{opacity:.6}
+.btn:focus-visible,textarea:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.row{display:grid;gap:4px}
+.msg{font-weight:700;min-height:1.5em;margin:10px 0 0}
+.warn{background:var(--warn-bg);color:var(--warn);border-radius:14px;padding:14px 16px;font-weight:600;margin:12px 0 0}
+.list{display:grid;gap:12px;margin-top:16px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.note.mine{background:var(--mine)}
+.note .meta{font-size:15px;color:var(--dim);margin:0 0 4px;font-weight:600}
+.note .body{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{color:var(--dim);margin:0}
+.quiet p{margin:0 0 12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
