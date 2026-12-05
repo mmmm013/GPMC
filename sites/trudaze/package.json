@@ -1,0 +1,11 @@
+{
+  "name": "trudaze",
+  "private": true,
+  "type": "module",
+  "description": "trudaze.com: the static site (src/) and its few server functions (api/). No dependencies.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev:line": "node dev/line-server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
