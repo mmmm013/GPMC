@@ -23,3 +23,11 @@
   Claude's can send as it.
 - **Receiving:** 2gdp.com mail goes to Resend (MX receive.forge.rmta.net), then to app/api/k-mail/inbound. That
   saves each message and forwards mail from people to the secret STEER_AI_INBOX. There is no mailbox to log into.
+
+## The two lanes (GD, 2026-12-09)
+
+- **The music lane:** k-kut.com and G Putnam Music, which focus totally on music, the FMs and the MEANTs.
+- **The business lane:** 2gdp.com, the Vektor, which is 4PE and everything for running a business.
+- The music side was the prototype for the business side.
+- **A business can use music:** offering a client the TUGs for its greetings is business work, done in the business
+  lane. Never confuse the two lanes, and never mix their senders, inboxes or records.
