@@ -1,7 +1,16 @@
+# Rules that load first in every session
 
-## Email: business never from the personal Gmail (GD, 2026-12-05, again 2026-12-09)
+## Email senders (GD, 2026-12-09, final)
 
-putnamsparadigm@gmail.com and putnamsparadigmgreg@gmail.com are PERSONAL. Never send business, sales, press, 4PE,
-tester or contact email from them, and never use the Gmail connector to send business mail.
-Business mail goes from gputnam@gputnammusic.com (the Microsoft 365 / Outlook connector) or gputnam@2gdp.com.
-Strangers: reachus@gputnammusic.com. The "PRINT:" emails to GD himself are the only Gmail sends allowed.
+- **putnamsparadigmgreg@gmail.com and putnamsparadigm@gmail.com are PERSONAL and BANNED from all work.**
+  - Never send from them.
+  - Never send TO them, not even "PRINT:" emails.
+  - Never use the Gmail connector to send, draft or reply.
+  - A hook in .claude/settings.json blocks it.
+- **4PE business goes ONLY from gputnam@2gdp.com.**
+  - Not from gputnammusic.com, and not from Gmail.
+  - No connector can send from 2gdp.com yet, so NOTHING 4PE goes out until one can.
+  - Never substitute another address.
+- **G Putnam Music business goes from gputnam@gputnammusic.com**, using the Microsoft 365 / Outlook connector.
+  - Strangers see only reachus@gputnammusic.com.
+- **Every draft shown to GD starts with "Sending as: <address>".**
