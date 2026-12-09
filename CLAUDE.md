@@ -37,3 +37,13 @@
 - Never ask GD to paste a key, token or secret.
 - The 2gdp.com send door stays locked until a way exists that needs nothing from him.
 - Until then, give him drafts to send himself.
+
+## One home for 4PE documents (GD, 2026-12-09)
+
+- Every 4PE document goes into the **4PE** folder in GD's OneDrive
+  (netorg6140919-my.sharepoint.com/personal/gputnam_gputnammusic_com/Documents/4PE).
+- Folder ids:
+  - drive `b!lDUM4hti7Uuz2UYhPKTzfHRBYSJaNwxApD7GEXq0FDYoH9Ori5HhQJRCW0Gi4siF`
+  - folder `01AMGNAWZIPAHIMFUB6NCK7GN3XS7JOPDE`
+- Covers the implementation steps, patents and review docs, and every walk-in sheet.
+- Each new sheet or document is uploaded there the moment it is made, as "Sheet - <Company>.pdf" and so on.
