@@ -86,6 +86,23 @@ export default async function HomePage() {
         {/* GD, 2026-11-26: a free HUG or TUG to send, use and lose. Shows only while k-kut.com says it is open. */}
         <FreeSendStrip />
         <RiffRunsBanner />
+        {/* GD, 2026-12-09: "The only cards I leave around are gputnammusic.com ... They can go to gputnammusic.com and
+            see a thing right off the bat for 4PE." / "Put all three live." The music lane leads to the business lane,
+            2gdp.com, where 4PE lives. */}
+        <a
+          href="https://2gdp.com"
+          className="mt-12 block rounded-3xl bg-[#14253d] px-7 py-8 text-left text-white shadow-2xl ring-1 ring-[#f2b84b]/40 hover:bg-[#1d3456]"
+        >
+          <span className="block text-sm font-black uppercase tracking-[0.25em] text-[#f2b84b]">For your business · 4PE</span>
+          <span className="mt-2 block text-3xl font-black leading-tight md:text-4xl">Own a small business?</span>
+          <span className="mt-4 block text-lg leading-relaxed text-white/90">
+            4PE takes the paperwork you dread off your plate and runs it your way, every time. The first job is free.
+            Nothing to install. Stop any day.
+          </span>
+          <span className="mt-6 inline-block rounded-full bg-[#f2b84b] px-8 py-3 text-xl font-black text-[#14253d] shadow-lg">
+            See 4PE at 2gdp.com →
+          </span>
+        </a>
         {/* GD, 2026-10-23: "Games must be SUB-level." The games are reached from the footer, not from home. */}
         {showHalloween && (
           <a
