@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walk-ins this afternoon</title>
+<meta name="claude:search" content="A phone-sized route card for two afternoon office visits in Bloomington-Normal, Illinois. Shows a drawn route between the two stops, one-tap directions in Google Maps and Apple Maps, and a short checklist for each stop that can be ticked off. Like a delivery driver's run sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, quick to read standing at a car door.
+   IDEA: a driver's run sheet: the route drawn, then one card per stop.
+   PICTURE: a drawn road from Normal to Bloomington with two numbered pins.
+   COLOUR and TYPE: 4PE brown, cream and amber; Hanken Grotesk.
+   LAYOUT: one column, route on top, two stop cards, a short "after" note. */
+:root{color-scheme:light dark;--bg:light-dark(#F7F0E3,#1c140e);--card:light-dark(#FFFDF8,#2a1f17);--ink:light-dark(#3B2A1E,#f3e7d3);--soft:light-dark(#6B4E36,#cdb896);--amber:#C8811A;--tan:light-dark(#EADBC2,#3a2c20);--line:light-dark(#DCC7A6,#4a3a2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+h1{font-size:30px;line-height:1.1;margin:4px 0 2px;font-weight:800;text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 14px}
+.map{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px}
+.map svg{display:block;width:100%;height:auto}
+.go{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+a.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:999px;font-weight:800;text-decoration:none;text-align:center;padding:0 12px}
+.primary{background:var(--amber);color:#fff}
+.ghost{border:2px solid var(--amber);color:var(--ink)}
+.stop{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin-top:14px}
+.head{display:flex;gap:12px;align-items:flex-start}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--amber);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+h2{font-size:20px;line-height:1.2;margin:2px 0}
+.addr{color:var(--soft);margin:0}
+.meta{margin:10px 0 0;font-size:15px}
+.meta b{display:inline-block;min-width:4.5em}
+ul.check{list-style:none;padding:0;margin:12px 0 0}
+ul.check li{margin-top:6px}
+ul.check label{display:flex;gap:10px;align-items:flex-start;min-height:44px;padding:8px 10px;border-radius:14px;background:var(--tan);cursor:pointer}
+ul.check input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--amber);flex:none}
+ul.check input:checked+span{text-decoration:line-through;opacity:.6}
+.say{margin-top:12px;border-left:4px solid var(--amber);padding:6px 12px;font-weight:600}
+.small{font-size:13px;color:var(--soft);margin-top:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.row a.btn{flex:1 1 140px;min-height:44px;font-size:15px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){.dash{animation:run 2.4s linear infinite}@keyframes run{to{stroke-dashoffset:-24}}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Walk-ins this afternoon</h1>
+  <p class="sub">Two stops, Normal to Bloomington. About 10 minutes apart by car.</p>
+
+  <div class="map" role="img" aria-label="Route: stop 1, Kelley Construction in Uptown Normal; stop 2, Felmley-Dickerson in Bloomington, a few miles south.">
+    <svg viewBox="0 0 360 230" aria-hidden="true">
+      <defs><filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-opacity=".25"/></filter></defs>
+      <rect x="0" y="0" width="360" height="230" rx="14" fill="var(--tan)"/>
+      <path d="M20 40 H340 M20 120 H340 M20 190 H340 M80 10 V220 M190 10 V220 M290 10 V220" stroke="var(--line)" stroke-width="6" stroke-linecap="round" opacity=".7"/>
+      <text x="28" y="30" font-size="12" font-weight="800" fill="var(--soft)">NORMAL</text>
+      <text x="28" y="214" font-size="12" font-weight="800" fill="var(--soft)">BLOOMINGTON</text>
+      <path d="M95 62 C150 70 170 100 190 120 S250 150 262 168" fill="none" stroke="var(--amber)" stroke-width="7" stroke-linecap="round" opacity=".35"/>
+      <path class="dash" d="M95 62 C150 70 170 100 190 120 S250 150 262 168" fill="none" stroke="var(--amber)" stroke-width="3" stroke-dasharray="8 4" stroke-linecap="round"/>
+      <g filter="url(#sh)"><circle cx="95" cy="62" r="15" fill="var(--amber)"/><text x="95" y="67" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">1</text></g>
+      <g filter="url(#sh)"><circle cx="262" cy="168" r="15" fill="var(--amber)"/><text x="262" y="173" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">2</text></g>
+      <text x="116" y="58" font-size="12" font-weight="800" fill="var(--ink)">Kelley</text>
+      <text x="200" y="198" font-size="12" font-weight="800" fill="var(--ink)">Felmley-Dickerson</text>
+    </svg>
+  </div>
+  <div class="go">
+    <a class="btn primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=803+E+Lafayette+St,+Bloomington,+IL+61701&amp;waypoints=201+1%2F2+W+North+St,+Normal,+IL+61761&amp;travelmode=driving">Whole route · Google</a>
+    <a class="btn ghost" href="https://maps.apple.com/?daddr=201+1%2F2+W+North+St,+Normal,+IL+61761&amp;dirflg=d">Stop 1 · Apple Maps</a>
+  </div>
+
+  <section class="stop" id="s1">
+    <div class="head"><div class="num">1</div><div>
+      <h2>Kelley Construction Contractors</h2>
+      <p class="addr">201½ W North St, Normal (Uptown, walk-in office)</p>
+    </div></div>
+    <p class="meta"><b>Phone</b> (309) 452-0900<br><b>Ask for</b> Mike Kelley, CEO, or Taylor Carr, VP</p>
+    <div class="row">
+      <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=201+1%2F2+W+North+St,+Normal,+IL+61761&amp;travelmode=driving">Directions</a>
+      <a class="btn ghost" href="https://2gdp.com/4pe?co=kelley">Their 4PE screen</a>
+    </div>
+    <ul class="check" data-stop="kelley">
+      <li><label><input type="checkbox" id="k1"><span>Leave-behind printed (QR goes to 2gdp.com/kelley)</span></label></li>
+      <li><label><input type="checkbox" id="k2"><span>Their 4PE screen open on your phone</span></label></li>
+      <li><label><input type="checkbox" id="k3"><span>Asked for Mike or Taylor; got a name and a number</span></label></li>
+      <li><label><input type="checkbox" id="k4"><span>Left the sheet with whoever is at the desk</span></label></li>
+    </ul>
+    <p class="say">"It's free, it's one job, nothing goes out without your signature, and you can stop it any day. Every lead answered within the hour."</p>
+  </section>
+
+  <section class="stop" id="s2">
+    <div class="head"><div class="num">2</div><div>
+      <h2>Felmley-Dickerson Co.</h2>
+      <p class="addr">803 E Lafayette St, Bloomington</p>
+    </div></div>
+    <p class="meta"><b>Phone</b> (309) 828-4317<br><b>Ask for</b> Jim Meek</p>
+    <div class="row">
+      <a class="btn ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=803+E+Lafayette+St,+Bloomington,+IL+61701&amp;travelmode=driving">Directions</a>
+      <a class="btn ghost" href="https://2gdp.com/4pe?co=fdco">Their 4PE screen</a>
+    </div>
+    <ul class="check" data-stop="fdco">
+      <li><label><input type="checkbox" id="f1"><span>Leave-behind printed (QR goes to 2gdp.com/fdco)</span></label></li>
+      <li><label><input type="checkbox" id="f2"><span>Their 4PE screen open on your phone</span></label></li>
+      <li><label><input type="checkbox" id="f3"><span>Asked for Jim Meek; got a name and a number</span></label></li>
+      <li><label><input type="checkbox" id="f4"><span>Left the sheet with whoever is at the desk</span></label></li>
+    </ul>
+    <p class="say">"It's free, it's one job, nothing goes out without your signature, and you can stop it any day. Every pay application checked before it reaches you."</p>
+  </section>
+
+  <section class="stop">
+    <h2>After</h2>
+    <ul class="check" data-stop="after">
+      <li><label><input type="checkbox" id="a1"><span>Tell Claude who you met and what they said</span></label></li>
+      <li><label><input type="checkbox" id="a2"><span>Friday: the newspaper emails go out ("I met with two local contractors this week")</span></label></li>
+    </ul>
+  </section>
+
+  <p class="small">The drawn map is a sketch, not to scale; the buttons open real directions. Office hours weren't listed, so calling ahead is the safe bet. Your ticks stay on this phone only.</p>
+</div>
+<script>
+{
+  const KEY = "walkins-2026-12-09";
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { saved = {}; }
+  for (const box of document.querySelectorAll("ul.check input")) {
+    box.checked = !!saved[box.id];
+    box.addEventListener("change", () => {
+      saved[box.id] = box.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+    });
+  }
+}
+</script>
+</body>
+</html>
