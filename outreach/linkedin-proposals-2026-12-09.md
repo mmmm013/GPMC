@@ -1,69 +1,64 @@
-# LinkedIn proposals, Dec 9, 2026
+# LinkedIn proposals, Dec 9, 2026: organizational change & process improvement
 
-Price used: $350 an hour, remote by Microsoft Teams (GD's Steer AI rate; in person is $300).
+Rate: $111 an hour (GD, Dec 9). Nothing about AI or 4PE.
 
 ---
 
-## 1. Kim Healy, Evanston, IL: business plan to scale e-commerce (retail sites first, Amazon in scope)
+## 1. Kim Healy, Evanston, IL: business plan to scale (e-commerce, retail sites first, Amazon in scope)
 
 Hi Kim,
 
-You want a plan to scale your e-commerce business, retail sites first, with Amazon in scope, within the next two months. Here is how I would build it with you.
+A plan to scale only works if the organization behind it can carry the growth: the processes, the roles and the people who will run it. That is my work.
 
-I have spent 30 years on how work actually gets done, inside Caterpillar, State Farm, COUNTRY Financial and Wells Fargo, and since then as an independent consultant. I measure every part of a business on four things: Process, Profit, People and Performance.
+For 30 years I have led process improvement and organizational change at Caterpillar, State Farm, Wells Fargo, Allstate, Case IH and the University of Illinois. I'm a certified Six Sigma Black Belt with Prosci and CCMP change training. At State Farm I helped design a new $12M IT Quality Department, with yearly savings estimated at $20M.
 
-For your plan:
-1. **Where the money comes from today:** each channel's sales, margin and fulfillment cost, side by side.
-2. **What has to be true to scale:** inventory, fulfillment, customer service and returns, channel by channel, with the bottlenecks named.
-3. **A sequenced plan:** retail sites first, then Amazon, with the numbers each step must hit before the next one starts.
-4. **One page you can run from:** owners, dates and the four measures for every step.
+For your plan, I would:
+1. Map how orders, inventory, fulfillment, service and returns run today, channel by channel.
+2. Name what has to change for each channel to scale: processes, roles, handoffs and measures.
+3. Lay out a sequenced plan, retail sites first and Amazon next, with clear owners, dates and the numbers each step must hit.
+4. Build the change plan, so your team adopts the new way of working instead of working around it.
 
-My rate is $350 an hour, remote by Teams. I would start with a 2-hour working session to scope it, then give you a fixed estimate for the full plan before any further work.
+My rate is $111 an hour, by Teams or on-site. I can start with a scoping session this week and give you an estimate for the full plan.
 
 Gregory D. Putnam
-Normal, Illinois
 
 ---
 
-## 2. Priscilla Teo, Singapore: new business, operations and organizational development
+## 2. Priscilla Teo, Singapore: new business, operations, performance improvement, organizational development
 
 Hi Priscilla,
 
-Starting a new business is the best time to get operations right: before habits form, and before the work depends on one person remembering.
+Starting a new business is the best time to build operations and the organization right, before habits form.
 
-I have spent 30 years on operations at Caterpillar, State Farm, COUNTRY Financial and Wells Fargo, and since then as an independent consultant, in the same areas you list: order management and fulfillment, sales operations, pricing, production planning and customer service. I measure each process on four things: Process, Profit, People and Performance.
+For 30 years I have led process improvement and organizational change in exactly the areas you list: order management and fulfillment, sales operations, production planning, pricing, customer service and team development. That work spans Caterpillar, State Farm, Wells Fargo, Case IH and the University of Illinois. I'm a certified Six Sigma Black Belt with Prosci and CCMP change training. At Case IH I led a process change across every manufacturing department, in a savings area of about $16M.
 
-What I would do with you this week:
-1. **A 90-minute session by Teams** to map how orders, fulfillment and customer service will run, from the first sale to the paid invoice.
-2. **A one-page operating plan:** who does what, in what order, and the number that shows each step is working.
-3. **Three first moves,** ranked by what they save or earn.
+This week I would:
+1. Hold a working session to map how an order should flow, from first contact to delivered and paid.
+2. Turn it into a simple operating plan: roles, handoffs and the measure for each step.
+3. Set up the people side: who owns what, how decisions are made, and how the team grows into it.
 
-My rate is $350 an hour, remote by Microsoft Teams. Singapore evenings work well with my Central-time mornings.
+My rate is $111 an hour, by Teams. My Central-time mornings line up well with Singapore evenings.
 
 Gregory D. Putnam
-Normal, Illinois, USA
 
 ---
 
-## 3. Muhammad Bilal Naveed: automating property-management teams
+## 3. Muhammad Bilal Naveed: helping automate real-estate property-management teams
 
 Hi Muhammad,
 
-Property management is full of loops that run on someone remembering: maintenance requests, tenant follow-ups, lease renewals, owner statements, rent reminders. Those are exactly the processes that automate well, as long as each one is written down first.
+Automation pays off only when the process underneath is clear, and when the team actually adopts the new way of working. I bring both.
 
-My method, 4PE, does that. The owner writes how each process should run, in their own words. Then it runs the same way every time and is measured on Process, Profit, People and Performance. Nothing goes out without a person's approval, and any step can be stopped in minutes.
+For 30 years I have led process improvement and organizational change at State Farm, Wells Fargo, Caterpillar, Allstate and the University of Illinois. I'm a certified Six Sigma Black Belt with ITIL, Agile and change-management (Prosci, CCMP) credentials. At the University of Illinois I led the change for a campus-wide technology move that saved $3.2M in its first year, and I designed an ITIL service desk on ServiceNow.
 
-What I would do with you this week:
-1. **Pick the one loop costing your teams the most time,** for example maintenance requests from intake to closed.
-2. **Script it** step by step, with what is automated, what needs a person's signature, and what stays human.
-3. **Define the four numbers** that prove it works, so you can show clients the result.
+For your property-management teams, I would:
+1. Map the core loops as they run today: maintenance requests, tenant communication, leasing and renewals, owner reporting.
+2. Redesign each loop for automation: what the system does, what a person approves, and what stays human.
+3. Lead the change, with training, roles and measures, so the teams adopt it and the gains last.
 
-Background: 30 years in operations, at Caterpillar, State Farm, COUNTRY Financial and Wells Fargo, then as an independent consultant.
-
-My rate is $350 an hour, remote by Teams, ongoing as you need it. I can start this week.
+My rate is $111 an hour, by Teams, ongoing as you need it. I can start this week.
 
 Gregory D. Putnam
-Normal, Illinois
 
 ---
 
@@ -71,16 +66,15 @@ Normal, Illinois
 
 Hi Ira,
 
-A small team, a one-time project, and a deadline this week: what it needs is a clear plan on day one and someone who keeps every step moving to done.
+A small team, a one-time project and a deadline this week call for a clear plan on day one and someone who keeps every step moving to done.
 
-I have spent 30 years running and fixing processes at Caterpillar, State Farm, COUNTRY Financial and Wells Fargo, and since then as an independent consultant. I measure every project on four things: Process (on time, in order), Profit (what it earns or saves), People (who it helps) and Performance (did it deliver what you asked for).
+For 30 years I have managed projects and led process and organizational change at Caterpillar, State Farm, Wells Fargo, Amdocs and the University of Illinois. That includes the pre-production release of a $600M 4G platform. I'm a certified Six Sigma Black Belt and Agile Scrum Master.
 
 How I would run it:
-1. **A 60-minute kickoff by Teams:** the goal, the deliverable, the deadline and who owns what.
-2. **A one-page plan the same day:** every task, owner and date, plus the risks to watch.
-3. **Daily check-ins until it is delivered,** with a short written status you can forward to your team.
+1. A kickoff call to agree on the goal, the deliverable, the deadline and who owns what.
+2. A one-page plan the same day: every task, owner and date, plus the risks to watch.
+3. Daily check-ins until it ships, with a short written status you can forward to your team.
 
-My rate is $350 an hour, remote by Microsoft Teams. Tell me the deliverable and the date, and I will give you a not-to-exceed estimate before we start.
+My rate is $111 an hour, by Teams. Tell me the deliverable and the date, and I'll give you a not-to-exceed estimate before we start.
 
 Gregory D. Putnam
-Normal, Illinois
