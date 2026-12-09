@@ -11,7 +11,9 @@
 - **4PE business goes ONLY from gputnam@2gdp.com.**
   - Not from gputnammusic.com, and not from Gmail.
   - No connector can send from 2gdp.com yet, so NOTHING 4PE goes out until one can.
-  - Never substitute another address.
+  - Never substitute another address, EXCEPT (GD, 2026-12-09, "write that exception into the rules"):
+    "Don't hold them. Send them all. They do know G Putnam Music." Until 2gdp.com can send, 4PE mail to people
+    who already know G Putnam Music may go from gputnam@gputnammusic.com (his cards say gputnammusic.com).
 - **G Putnam Music business goes from gputnam@gputnammusic.com**, using the Microsoft 365 / Outlook connector.
   - Strangers see only reachus@gputnammusic.com.
 - **Every draft shown to GD starts with "Sending as: <address>".**
