@@ -31,3 +31,9 @@
 - The music side was the prototype for the business side.
 - **A business can use music:** offering a client the TUGs for its greetings is business work, done in the business
   lane. Never confuse the two lanes, and never mix their senders, inboxes or records.
+
+## Never ask GD for secrets (GD, 2026-12-09)
+
+- Never ask GD to paste a key, token or secret.
+- The 2gdp.com send door stays locked until a way exists that needs nothing from him.
+- Until then, give him drafts to send himself.
