@@ -7,6 +7,7 @@
   - Never send TO them, not even "PRINT:" emails.
   - Never use the Gmail connector to send, draft or reply.
   - A hook in .claude/settings.json blocks it.
+- **gputnam@2gdp.com is GD's ONLY business email** (GD, 2026-12-09, said four times).
 - **4PE business goes ONLY from gputnam@2gdp.com.**
   - Not from gputnammusic.com, and not from Gmail.
   - No connector can send from 2gdp.com yet, so NOTHING 4PE goes out until one can.
@@ -14,3 +15,11 @@
 - **G Putnam Music business goes from gputnam@gputnammusic.com**, using the Microsoft 365 / Outlook connector.
   - Strangers see only reachus@gputnammusic.com.
 - **Every draft shown to GD starts with "Sending as: <address>".**
+
+## How gputnam@2gdp.com works (checked 2026-12-09)
+
+- **Sending:** mc-vektor (2gdp.com) sends as "Gregory D. Putnam <gputnam@2gdp.com>" through Resend, in
+  lib/k-mail/send.ts (sendFrom2gdp, OWNER_FROM). It only sends from inside the deployed site. No connector of
+  Claude's can send as it.
+- **Receiving:** 2gdp.com mail goes to Resend (MX receive.forge.rmta.net), then to app/api/k-mail/inbound. That
+  saves each message and forwards mail from people to the secret STEER_AI_INBOX. There is no mailbox to log into.
