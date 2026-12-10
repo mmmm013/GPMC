@@ -45,6 +45,15 @@
   may offer it, in the same area.
   Sheet: walk-in/bank-offer.html, and "Sheet - Bank Offer (4PE Local).pdf" in the 4PE folder.
 
+## 4PE: local, local, human; a playground in every space (GD, 2026-12-10)
+
+- The two main points: "we keep it local and we are local." And "We maintain 'human'."
+- Every 4PE and mini 4PE space must have a playground: try A, B, C and compare (mc-vektor PR 79).
+  Bots on 4PE: undecided ("I hope bots are on there too, but we'll see").
+- Clinicians: 4PE space data is locked on the device, then stored as ciphertext in 2gdp.com's private Vercel Blob
+  store. It is NOT offline. Never call it offline or "the safest in the world". Never call it HIPAA-compliant until a
+  business associate agreement and a review are done.
+
 ## Never ask GD for secrets (GD, 2026-12-09)
 
 - Never ask GD to paste a key, token or secret.
