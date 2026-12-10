@@ -48,6 +48,7 @@
 ## 4PE: local, local, human; a playground in every space (GD, 2026-12-10)
 
 - The two main points: "we keep it local and we are local." And "We maintain 'human'."
+- The aim (GD, 2026-12-10): "It's end results we want to attain. We want to focus. We want to protect."
 - Every 4PE and mini 4PE space must have a playground: try A, B, C and compare (mc-vektor PR 79).
   Bots on 4PE: undecided ("I hope bots are on there too, but we'll see").
 - Clinicians: 4PE space data is locked on the device, then stored as ciphertext in 2gdp.com's private Vercel Blob
