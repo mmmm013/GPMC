@@ -41,6 +41,8 @@
   reporting in one place, off the national networks.
 - 4PE Local is offered THROUGH community banks and credit unions. A bank adopts its own counties. Tiers are 1–2,
   3–5, 6–14, 15–19, 20–49, and 50 case by case. No loan is ever required. The bank sees totals only.
+  NOT exclusive (GD, 2026-12-10): "We're not going to do one bank or the other" — every local bank and credit union
+  may offer it, in the same area.
   Sheet: walk-in/bank-offer.html, and "Sheet - Bank Offer (4PE Local).pdf" in the 4PE folder.
 
 ## Never ask GD for secrets (GD, 2026-12-09)
