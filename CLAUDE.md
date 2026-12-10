@@ -49,3 +49,11 @@
   - folder `01AMGNAWZIPAHIMFUB6NCK7GN3XS7JOPDE`
 - Covers the implementation steps, patents and review docs, and every walk-in sheet.
 - Each new sheet or document is uploaded there the moment it is made, as "Sheet - <Company>.pdf" and so on.
+
+## allhmn.org: the All Human mark (GD's own, 2026-12-09: "it's mine, and I've done all the work")
+
+- allhmn.org is GD's live site for the All Human mark, meaning made by people, never AI. Its page lives in the
+  k-kut repo at app/allhmn, guarded by scripts/audit-allhmn-promise-page.mjs, and the mark is on his tracks.
+- When the mark comes up, link https://allhmn.org; never describe it as new or unbuilt.
+- Permission to add the mark to collaborators' work was asked on 2026-12-09 of Michael Scherer and Clay Gunn
+  (reply "I agree"). Watch for their replies.
