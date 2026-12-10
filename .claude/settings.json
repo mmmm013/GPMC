@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__Gmail__send_message|mcp__Gmail__create_draft|mcp__Gmail__reply|mcp__Gmail__forward|mcp__Gmail__update_draft",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'BLOCKED: the Gmail connector is GD personal mail and is banned for all work (GD, 2026-12-09). 4PE sends only from gputnam@2gdp.com; GPM from gputnam@gputnammusic.com.' >&2; exit 2"
+          }
+        ]
+      }
+    ]
+  }
+}
