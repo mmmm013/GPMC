@@ -34,6 +34,15 @@
 - **A business can use music:** offering a client the TUGs for its greetings is business work, done in the business
   lane. Never confuse the two lanes, and never mix their senders, inboxes or records.
 
+## 4PE never replaces apps (GD, 2026-12-10)
+
+- "I keep saying replace apps. We don't replace. We use the information, the process of it."
+- Businesses keep Toast, Square, QuickBooks and the other national apps. 4PE takes their information and puts the
+  reporting in one place, off the national networks.
+- 4PE Local is offered THROUGH community banks and credit unions. A bank adopts its own counties. Tiers are 1–2,
+  3–5, 6–14, 15–19, 20–49, and 50 case by case. No loan is ever required. The bank sees totals only.
+  Sheet: walk-in/bank-offer.html, and "Sheet - Bank Offer (4PE Local).pdf" in the 4PE folder.
+
 ## Never ask GD for secrets (GD, 2026-12-09)
 
 - Never ask GD to paste a key, token or secret.
