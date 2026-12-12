@@ -44,11 +44,16 @@ export default async function ListenPage({ searchParams }: { searchParams: Promi
     <main className="min-h-screen bg-[#F5E6D3] text-[#2C2418]">
       <Header />
       <section className="mx-auto max-w-3xl px-4 py-10">
-        <h1 className="text-4xl font-black uppercase tracking-tight text-[#8B4513] md:text-6xl">Listen</h1>
-        <p className="mt-2 text-sm font-bold uppercase tracking-[0.2em] text-[#5D4037]">
-          {list.length} songs · tap to play
-        </p>
-        <div className="mt-6">
+        {/* A link to one song opens on that song: on a phone it is the first thing on the screen (GD, 2026-12-12). */}
+        {focus ? null : (
+          <>
+            <h1 className="text-4xl font-black uppercase tracking-tight text-[#8B4513] md:text-6xl">Listen</h1>
+            <p className="mt-2 text-sm font-bold uppercase tracking-[0.2em] text-[#5D4037]">
+              {list.length} songs · tap to play
+            </p>
+          </>
+        )}
+        <div className={focus ? '' : 'mt-6'}>
           {list.length ? (
             <SongPlayer tracks={list} onRequest={onRequest} playlists={playlists} focus={focus} />
           ) : (

@@ -205,6 +205,28 @@ export default function SongPlayer({
   return (
     <div>
       <DownloadReturn />
+      {focused ? (
+        <section className="mb-4 rounded-3xl border-2 border-[#8B4513] bg-white p-5 shadow-lg" aria-label="The song you came for">
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-[#8B4513]">The full song</p>
+          <p className="mt-1 text-2xl font-black leading-tight text-[#2C2418]">{focused.title}</p>
+          <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#8B4513]">{focused.artist}</p>
+          <button
+            type="button"
+            onClick={() => play(focused)}
+            className="mt-4 flex min-h-14 w-full items-center justify-center rounded-full bg-[#FFD54F] text-lg font-black text-[#2A1506]"
+            aria-label={`${current?.id === focused.id && playing ? 'Pause' : 'Play'} the whole song: ${focused.title}`}
+          >
+            {current?.id === focused.id && playing ? '❚❚ Pause' : '▶ Play the whole song'}
+          </button>
+          {focusBuy ? (
+            <form method="post" action={focusBuy.action} className="mt-3">
+              <input type="hidden" name="song" value={focusBuy.song} />
+              <input type="hidden" name="return" value={focusBuy.returnTo} />
+              <button type="submit" className="min-h-12 w-full rounded-full border-2 border-[#8B4513] text-base font-black text-[#8B4513]">
+                Download it · $1.99
+              </button>
+            </form>
+          ) : null}
       <div className="sticky top-0 z-20 rounded-2xl border border-[#C8A882]/50 bg-[#2A1506] p-4 text-[#F5E6D3] shadow-lg">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFD54F]">
           {active ? `Now playing · ${active.label} · ${LENGTHS[lengthIx].label}` : 'Now playing'}
@@ -282,28 +304,6 @@ export default function SongPlayer({
         </section>
       ) : null}
 
-      {focused ? (
-        <section className="mt-2 rounded-3xl border-2 border-[#8B4513] bg-white p-5 shadow-lg" aria-label="The song you came for">
-          <p className="text-xs font-black uppercase tracking-[0.2em] text-[#8B4513]">The full song</p>
-          <p className="mt-1 text-2xl font-black leading-tight text-[#2C2418]">{focused.title}</p>
-          <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#8B4513]">{focused.artist}</p>
-          <button
-            type="button"
-            onClick={() => play(focused)}
-            className="mt-4 flex min-h-14 w-full items-center justify-center rounded-full bg-[#FFD54F] text-lg font-black text-[#2A1506]"
-            aria-label={`${current?.id === focused.id && playing ? 'Pause' : 'Play'} the whole song: ${focused.title}`}
-          >
-            {current?.id === focused.id && playing ? '❚❚ Pause' : '▶ Play the whole song'}
-          </button>
-          {focusBuy ? (
-            <form method="post" action={focusBuy.action} className="mt-3">
-              <input type="hidden" name="song" value={focusBuy.song} />
-              <input type="hidden" name="return" value={focusBuy.returnTo} />
-              <button type="submit" className="min-h-12 w-full rounded-full border-2 border-[#8B4513] text-base font-black text-[#8B4513]">
-                Download it · $1.99
-              </button>
-            </form>
-          ) : null}
         </section>
       ) : null}
 
