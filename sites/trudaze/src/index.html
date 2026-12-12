@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TruDaze · Your personal control panel</title>
+<meta name="description" content="TruDaze: one calm screen that shows who needs you today. Say it, and it's done.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap">
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--fg:#16181d;--dim:#4b515c;--line:#e1e5eb;--accent:#1d4f91;--accent-fg:#fff;--soft:#e7eef8;--warn:#8a3b00;--warn-bg:#fff1e5;--ok:#2f6b3a;--ok-bg:#e9f5ec;--xmas:#0f2e20;--xmas-card:#173f2c;--gold:#ffd98a;--cream:#f3e3c8;--red:#c0392b}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#1a1f27;--fg:#eef0f3;--dim:#a9afba;--line:#2b313b;--accent:#7fb0ee;--accent-fg:#0f1218;--soft:#22324a;--warn:#f0a35c;--warn-bg:#3a2717;--ok:#86c79a;--ok-bg:#17301f}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+ol.how{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:14px;max-width:640px}
+ol.how li{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;font-size:20px;line-height:1.45}
+ol.how .n{width:44px;height:44px;border-radius:50%;background:var(--accent);color:var(--accent-fg);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px}
+.grid>*{min-width:0}
+.ctrl{flex-wrap:wrap}
+@media (max-width:480px){.ctrl .btn{padding:0 16px;min-height:52px;font-size:18px}.dots{order:3;width:100%;justify-content:center}}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.55 Inter,system-ui,-apple-system,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+header{padding:56px 0 24px}
+.brand{font-weight:900;font-size:20px;letter-spacing:.04em;color:var(--accent)}
+h1{font-size:clamp(36px,6vw,60px);line-height:1.05;margin:14px 0 12px;font-weight:900;text-wrap:balance}
+.lede{font-size:21px;color:var(--dim);max-width:640px;margin:0}
+.tag{font-style:italic;font-weight:700;margin-top:18px;font-size:20px}
+section{padding:40px 0;border-top:1px solid var(--line)}
+h2{font-size:30px;margin:0 0 8px;font-weight:900}
+.sub{color:var(--dim);margin:0 0 20px;max-width:640px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:32px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+ul.points{padding-left:20px;margin:0}ul.points li{margin:0 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 24px;border-radius:16px;border:none;font:700 19px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none}
+.btn.p{background:var(--accent);color:var(--accent-fg)}.btn.s{background:var(--soft);color:var(--accent)}
+.btn:focus-visible,input:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.ctrl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:99px;background:var(--line)}.dots i.on{background:var(--accent)}
+.phone{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:18px 14px;min-height:560px;display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.45}
+.time{display:flex;justify-content:space-between;color:var(--dim);font-size:13px}.time b{color:var(--fg);font-size:22px}
+.ptitle{font-size:22px;font-weight:700;margin:0}.psub{font-size:14px;color:var(--dim);margin:0}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}.who{font-size:16px;font-weight:700}
+.chip{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--warn-bg);color:var(--warn);white-space:nowrap}
+.src{font-weight:600;color:var(--accent)}.flag{font-size:13px;font-weight:600;color:var(--warn)}
+.done{font-size:14px;color:var(--ok);background:var(--ok-bg);border-radius:10px;padding:9px 12px}
+.pb{display:flex;gap:8px;flex-wrap:wrap}.pbtn{font:600 14px Inter,sans-serif;border:none;border-radius:10px;padding:10px 12px;background:var(--soft);color:var(--accent)}.pbtn.p{background:var(--accent);color:var(--accent-fg)}
+.mic{width:84px;height:84px;border-radius:99px;border:none;background:var(--accent);color:var(--accent-fg);display:flex;align-items:center;justify-content:center;margin:6px auto 0}
+.said{font-size:18px;font-weight:600;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:80px}
+.q{font-size:18px;font-weight:600;text-align:center;margin:8px 0 0}.line{font-size:14px;color:var(--dim);text-align:center;margin:0}
+.xmas{background:var(--xmas);color:var(--cream);border-radius:28px;padding:32px;border:2px solid var(--red)}
+.xmas h2{color:#fff8e1}.xmas .sub{color:#e8cfa8}
+.xmas .price{font-size:24px;font-weight:900;color:var(--gold)}
+.xmas .btn.p{background:var(--gold);color:#2a160f}
+form.wl{display:flex;gap:10px;flex-wrap:wrap;max-width:560px}
+form.wl input{flex:1 1 260px;min-height:56px;border-radius:16px;border:2px solid var(--line);padding:0 16px;font:600 18px Inter,sans-serif;background:var(--card);color:var(--fg)}
+.msg{font-weight:700;margin-top:12px}
+footer{padding:32px 0 56px;border-top:1px solid var(--line);color:var(--dim);font-size:16px}
+footer p{margin:0 0 8px}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1d4f91">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TruDaze">
+<meta name="application-name" content="TruDaze">
+<link rel="canonical" href="https://trudaze.com/">
+<meta property="og:site_name" content="TruDaze">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://trudaze.com/">
+<meta property="og:title" content="TruDaze · Try it free for a week">
+<meta property="og:description" content="One calm screen that shows who needs you today. TruDaze isn't open yet. When it opens, your first week is free.">
+<meta property="og:image" content="https://trudaze.com/icon-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://trudaze.com/#site", "name": "TruDaze", "url": "https://trudaze.com/", "description": "TruDaze: one calm screen that shows who needs you today -- family, doctor, bills and friends, all in one place. Say it, and it's done.", "publisher": {"@id": "https://trudaze.com/#org"}}, {"@type": "Organization", "@id": "https://trudaze.com/#org", "name": "G Putnam Music, LLC", "url": "https://www.gputnammusic.com/", "email": "reachus@gputnammusic.com", "brand": {"@type": "Brand", "name": "TruDaze"}}]}</script>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div style="display:flex;justify-content:space-between;align-items:center"><div class="brand">TruDaze</div><a href="/help" style="font-weight:700;font-size:18px;padding:10px 0">Help</a></div>
+  <h1>Your personal control panel.</h1>
+  <p class="lede">One calm screen that shows who needs you today: family, doctor, bills, and friends, all in one place. Say what you want done. Nothing goes out until you say yes.</p>
+  <p class="tag">Life's a true daze until you have trudaze.com.</p>
+  <div id="signup-top" style="margin-top:22px;max-width:560px">
+    <h2 style="font-size:clamp(28px,7vw,40px);line-height:1.15;margin:0 0 10px">Try it free for a week.</h2>
+    <p style="margin:0 0 14px;font-size:21px;line-height:1.5"><b>TruDaze isn&rsquo;t open yet.</b> When it opens, your first week is free. Leave your email, and we&rsquo;ll tell you the day it opens.</p>
+    <form class="wl" id="wl-top">
+      <label for="em-top" style="position:absolute;left:-9999px">Email address</label>
+      <input id="em-top" type="email" required placeholder="you@example.com" autocomplete="email">
+      <button class="btn p" type="submit">Tell me when it opens</button>
+    </form>
+    <p class="msg" id="wlmsg-top" role="status"></p>
+    <p style="margin:6px 0 0;font-size:16px;color:var(--dim)">One email when it&rsquo;s ready. Never sold or shared.</p>
+    <p id="promise" style="margin:22px 0 0;padding:18px 20px;border-radius:16px;background:var(--soft);font-size:21px;line-height:1.5">Made by one person, at his desk in Illinois, not by a big company. It doesn&rsquo;t keep your mail, doesn&rsquo;t sell it, and never uses it to train anybody&rsquo;s AI. Two taps disconnect it and delete everything.</p>
+  </div>
+  <p style="margin:22px 0 0"><button class="btn p" id="install" type="button" hidden>Add TruDaze to your phone</button></p>
+  <div id="install-safe" hidden style="margin-top:14px;max-width:560px;color:var(--dim);font-size:17px;line-height:1.55">
+    <p style="margin:0 0 6px;font-weight:700;color:var(--fg)">Safe and simple.</p>
+    <ul style="margin:0;padding-left:20px">
+      <li>It adds an icon that opens trudaze.com. Nothing comes from an app store.</li>
+      <li>It asks for no permissions: no contacts, photos, location or microphone.</li>
+      <li>Adding it saves nothing on your phone and sends nothing anywhere.</li>
+      <li>Always a secure connection (the padlock).</li>
+      <li>Easy to remove: press and hold the icon, then tap <b>Remove App</b> (iPhone) or <b>Uninstall</b> (Android).</li>
+    </ul>
+  </div>
+  <div id="install-help" hidden role="region" aria-label="How to add TruDaze to your phone" style="margin-top:16px;padding:18px 20px;border-radius:16px;background:var(--soft);max-width:520px">
+    <ol id="install-steps" style="margin:0;padding-left:22px;font-size:19px;line-height:1.6"></ol>
+    <button class="btn s" id="install-close" type="button" style="margin-top:12px;min-height:44px">Got it</button>
+  </div>
+</header>
+
+<section id="day">
+  <h2>How it works</h2>
+  <ol class="how">
+    <li><span class="n">1</span><div><b>See who needs you today.</b><br>Family, doctor, bills, friends, all on one calm screen.</div></li>
+    <li><span class="n">2</span><div><b>Say what you want done.</b><br>&ldquo;Tell Caden yes, Wednesday at 9.&rdquo;</div></li>
+    <li><span class="n">3</span><div><b>Say yes, and it&rsquo;s done.</b><br>Nothing goes out until you do.</div></li>
+  </ol>
+</section>
+
+<footer>
+  <p style="font-weight:700;color:var(--fg)">Changed your mind? Removing TruDaze takes two taps: press and hold its icon, then tap <b>Remove App</b> (iPhone) or <b>Uninstall</b> (Android). No questions asked, and you&rsquo;re always welcome back. <a href="/help#remove">Step by step</a></p>
+  <p><a href="/help" style="font-weight:700">Help</a>: adding, removing, privacy, and a real person.</p>
+  <p>We are all independent artists. We are not owned by any company or any agency. We are independent.</p>
+  <p>We are ad-free.</p>
+  <p>Questions? A real person replies within 24 hours: <a href="mailto:reachus@gputnammusic.com">reachus@gputnammusic.com</a></p>
+  <p>TruDaze is made by G Putnam Music, LLC, Normal, Illinois.</p>
+</footer>
+</div>
+
+<script>
+var SB="https://tlbqzzhhypixfbejoucr.supabase.co",KEY="sb_publishable_XVpi6eiwLrFwhvJrtfrM6w_wNeaa8UV";
+function joinList(email,interest,out){
+  out.textContent="Saving…";
+  return fetch(SB+"/rest/v1/trudaze_waitlist",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({email:email,interest:interest})})
+  .then(function(r){out.textContent=r.ok?"You're on the list. Thank you.":"That didn't save. Please try again in a minute.";return r.ok})
+  .catch(function(){out.textContent="That didn't save. Please try again in a minute.";return false});
+}
+document.getElementById("wl-top").addEventListener("submit",function(e){e.preventDefault();var i=document.getElementById("em-top");joinList(i.value.trim(),"panel",document.getElementById("wlmsg-top")).then(function(ok){if(ok)i.value=""})});
+
+</script>
+<script src="/install.js" defer></script>
+</body>
+</html>

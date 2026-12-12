@@ -1,0 +1,36 @@
+name: TruDaze tests
+
+on:
+  pull_request:
+    paths:
+      - "sites/trudaze/**"
+      - ".github/workflows/trudaze-tests.yml"
+  push:
+    branches: [main, trudaze-site]
+    paths:
+      - "sites/trudaze/**"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: sites/trudaze
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # The SQL tests start their own throwaway Postgres from the server binaries (no service, no network).
+      - name: Postgres server binaries
+        run: |
+          if ! ls /usr/lib/postgresql/*/bin/initdb >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y postgresql
+          fi
+      - name: npm test (every promise in PROMISES.md, SQL tests required)
+        env:
+          TRUDAZE_REQUIRE_SQL_TESTS: "1"
+        run: npm test
