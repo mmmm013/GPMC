@@ -80,10 +80,15 @@ export default function SongPlayer({
   tracks: initialTracks,
   onRequest = [],
   playlists = [],
+  focus,
 }: {
   tracks: Track[];
   onRequest?: Track[];
   playlists?: Playlist[];
+  /* GD, 2026-12-12: "Why can't we have a full song, and a link to the full song from gputnammusic.com?" A link from a
+     video or a gift (gputnammusic.com/listen?song=<id>) opens on that one song: hear the whole song first, and buy it
+     right there if you want it. */
+  focus?: string;
 }) {
   const audio = useRef<HTMLAudioElement>(null);
   const [tracks, setTracks] = useState(initialTracks);
@@ -99,6 +104,9 @@ export default function SongPlayer({
   const listened = useRef(0);
   const lastTime = useRef(0);
   const retried = useRef<string | null>(null);
+
+  const focused = focus ? [...initialTracks, ...onRequest].find((t) => t.id === focus) ?? null : null;
+  const focusBuy = focused ? buyForm(focused.buyDownloadUrl) : null;
 
   /* Only playlists that are switched on and have a song that fits right now. */
   const buttons = useMemo(
@@ -270,6 +278,31 @@ export default function SongPlayer({
                 </button>
               ))}
             </div>
+          ) : null}
+        </section>
+      ) : null}
+
+      {focused ? (
+        <section className="mt-2 rounded-3xl border-2 border-[#8B4513] bg-white p-5 shadow-lg" aria-label="The song you came for">
+          <p className="text-xs font-black uppercase tracking-[0.2em] text-[#8B4513]">The full song</p>
+          <p className="mt-1 text-2xl font-black leading-tight text-[#2C2418]">{focused.title}</p>
+          <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#8B4513]">{focused.artist}</p>
+          <button
+            type="button"
+            onClick={() => play(focused)}
+            className="mt-4 flex min-h-14 w-full items-center justify-center rounded-full bg-[#FFD54F] text-lg font-black text-[#2A1506]"
+            aria-label={`${current?.id === focused.id && playing ? 'Pause' : 'Play'} the whole song: ${focused.title}`}
+          >
+            {current?.id === focused.id && playing ? '❚❚ Pause' : '▶ Play the whole song'}
+          </button>
+          {focusBuy ? (
+            <form method="post" action={focusBuy.action} className="mt-3">
+              <input type="hidden" name="song" value={focusBuy.song} />
+              <input type="hidden" name="return" value={focusBuy.returnTo} />
+              <button type="submit" className="min-h-12 w-full rounded-full border-2 border-[#8B4513] text-base font-black text-[#8B4513]">
+                Download it · $1.99
+              </button>
+            </form>
           ) : null}
         </section>
       ) : null}

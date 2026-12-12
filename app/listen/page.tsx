@@ -36,7 +36,9 @@ async function tracks(): Promise<Feed> {
   }
 }
 
-export default async function ListenPage() {
+export default async function ListenPage({ searchParams }: { searchParams: Promise<{ song?: string | string[] }> }) {
+  const asked = (await searchParams).song;
+  const focus = typeof asked === 'string' && /^[0-9a-z]{6,40}$/i.test(asked) ? asked : undefined;
   const { tracks: list, onRequest, playlists } = await tracks();
   return (
     <main className="min-h-screen bg-[#F5E6D3] text-[#2C2418]">
@@ -48,7 +50,7 @@ export default async function ListenPage() {
         </p>
         <div className="mt-6">
           {list.length ? (
-            <SongPlayer tracks={list} onRequest={onRequest} playlists={playlists} />
+            <SongPlayer tracks={list} onRequest={onRequest} playlists={playlists} focus={focus} />
           ) : (
             <p className="rounded-2xl border border-[#8B4513]/20 bg-white p-6">
               The songs are loading slowly. Please refresh in a moment.
