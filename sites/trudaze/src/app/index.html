@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TruDaze</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1218" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TruDaze">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="/app/app.css">
+</head>
+<body>
+<header class="top">
+  <span class="brand">TruDaze</span>
+  <span id="clock" class="clock" aria-hidden="true"></span>
+</header>
+
+<main id="main">
+  <p id="note" class="note" role="status" hidden></p>
+
+  <!-- ============ SETUP ============ -->
+  <section id="s-welcome" class="screen" hidden>
+    <h1 tabindex="-1">Welcome to TruDaze.</h1>
+    <p class="lede">Let&rsquo;s set it up. Five short steps, one at a time.</p>
+    <button type="button" class="btn p big" data-go="step1">Start</button>
+  </section>
+
+  <section id="s-step1" class="screen" hidden>
+    <p class="step">Step 1 of 5</p>
+    <div class="progress" aria-hidden="true"><span style="width:20%"></span></div>
+    <h1 tabindex="-1"><label for="name">What is your first name?</label></h1>
+    <input id="name" type="text" autocomplete="given-name" autocapitalize="words" spellcheck="false" maxlength="40" enterkeyhint="next">
+    <p class="fact" data-promise>Your name stays on this phone. It is never sent anywhere.</p>
+    <button type="button" class="btn p big" id="name-next">Next</button>
+    <button type="button" class="btn s" data-go="welcome">Back</button>
+  </section>
+
+  <section id="s-step2" class="screen" hidden>
+    <p class="step">Step 2 of 5</p>
+    <div class="progress" aria-hidden="true"><span style="width:40%"></span></div>
+    <h1 tabindex="-1">Your town, for the weather.</h1>
+    <div class="card chosen"><span class="k">Weather for</span><b id="town-now">Normal, Illinois</b></div>
+    <button type="button" class="btn p big" id="town-here">Use where I am</button>
+    <label for="town-words" class="label">Or type a town</label>
+    <div class="row">
+      <input id="town-words" type="text" autocomplete="address-level2" enterkeyhint="search" maxlength="80">
+      <button type="button" class="btn s find" id="town-find">Find it</button>
+    </div>
+    <div id="town-choices" class="choices"></div>
+    <p class="fact" data-promise>For the weather, TruDaze asks Open-Meteo, a free weather service, about the town you choose. Nothing else goes with it.</p>
+    <button type="button" class="btn p big" data-go="step3">Next</button>
+    <button type="button" class="btn s" data-go="step1">Back</button>
+  </section>
+
+  <section id="s-step3" class="screen" hidden>
+    <p class="step">Step 3 of 5</p>
+    <div class="progress" aria-hidden="true"><span style="width:60%"></span></div>
+    <h1 tabindex="-1">Connect your calendar.</h1>
+    <p class="lede">See today&rsquo;s events from your Outlook calendar.</p>
+    <div class="connect" data-what="calendar"></div>
+    <p class="fact" data-promise>TruDaze only reads. It cannot send, change or delete your email or calendar.</p>
+    <button type="button" class="btn s" data-go="step2">Back</button>
+  </section>
+
+  <section id="s-step4" class="screen" hidden>
+    <p class="step">Step 4 of 5</p>
+    <div class="progress" aria-hidden="true"><span style="width:80%"></span></div>
+    <h1 tabindex="-1">Connect your email.</h1>
+    <p class="lede">See who is waiting to hear from you.</p>
+    <div class="connect" data-what="email"></div>
+    <p class="fact" data-promise>Your email and calendar are read only while this screen is open. They are never saved.</p>
+    <button type="button" class="btn s" data-go="step3">Back</button>
+  </section>
+
+  <section id="s-step5" class="screen" hidden>
+    <p class="step">Step 5 of 5</p>
+    <div class="progress" aria-hidden="true"><span style="width:100%"></span></div>
+    <h1 tabindex="-1" id="set-title">You&rsquo;re set.</h1>
+    <p class="lede">Every time you open TruDaze, your day is right here: the weather, your calendar, and who needs you.</p>
+    <button type="button" class="btn p big" id="finish">Show my day</button>
+    <button type="button" class="btn s" data-go="step4">Back</button>
+  </section>
+
+  <!-- ============ TODAY ============ -->
+  <section id="s-today" class="screen" hidden>
+    <h1 tabindex="-1" id="hello">Good day.</h1>
+    <p class="date" id="date"></p>
+
+    <div class="card weather" id="weather" aria-live="polite">
+      <p class="k" id="w-town">Weather</p>
+      <p class="dim" id="w-wait">Getting the weather&hellip;</p>
+      <div id="w-body" hidden>
+        <p class="now"><span id="w-temp" class="temp"></span><span id="w-word" class="word"></span></p>
+        <p class="hilo" id="w-hilo"></p>
+        <p class="rain" id="w-rain" hidden></p>
+        <ol class="strip" id="w-strip"></ol>
+        <p class="small dim" id="w-when"></p>
+      </div>
+    </div>
+
+    <h2>Today&rsquo;s calendar</h2>
+    <div id="cal"></div>
+
+    <h2>Who needs you today</h2>
+    <div id="needs"></div>
+
+    <div id="local-box" hidden>
+      <h2>Around Bloomington-Normal this week</h2>
+      <ol class="list" id="local"></ol>
+      <p class="small dim" id="local-src"></p>
+    </div>
+
+    <div class="foot">
+      <button type="button" class="btn s" id="again">Set up again</button>
+      <button type="button" class="btn s" data-go="settings">Settings</button>
+    </div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section id="s-settings" class="screen" hidden>
+    <h1 tabindex="-1">Settings</h1>
+    <h2>Your accounts</h2>
+    <ul id="accounts" class="accounts"></ul>
+    <button type="button" class="btn danger" id="ask-delete" hidden>Disconnect and delete everything</button>
+    <button type="button" class="btn s" id="signout" hidden>Sign out on this phone</button>
+    <button type="button" class="btn p big" data-go="today">Back to today</button>
+    <p class="small dim">Questions? A real person replies within 24 hours: <a href="mailto:reachus@gputnammusic.com">reachus@gputnammusic.com</a></p>
+  </section>
+
+  <section id="s-confirm" class="screen" hidden>
+    <h1 tabindex="-1">Delete everything?</h1>
+    <p class="lede">This disconnects your Outlook and deletes the key TruDaze kept for it. Your email and calendar themselves are not touched.</p>
+    <button type="button" id="deleteall" class="btn danger big">Yes, delete everything</button>
+    <button type="button" class="btn s" data-go="settings">No, keep it</button>
+  </section>
+</main>
+<script src="/app/lib.js"></script>
+<script src="/app/app.js" defer></script>
+</body>
+</html>

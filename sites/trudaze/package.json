@@ -6,6 +6,7 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "dev:line": "node dev/line-server.mjs",
+    "dev:app": "TRUDAZE_DEMO=1 TRUDAZE_INSECURE_COOKIES=1 TRUDAZE_SECRET=local-test-secret-not-for-production-0123456789 node dev/app-server.mjs",
     "test": "node --test tests/*.test.mjs"
   }
 }
