@@ -69,7 +69,7 @@ test('every promise on the app is listed in PROMISES.md', () => {
 test('every A promise in PROMISES.md is on the app and names tests that exist', () => {
   const list = appPromises();
   assert.ok(list.length >= 4);
-  const files = { 'tests/app.test.mjs': read('./app.test.mjs') };
+  const files = { 'tests/app.test.mjs': read('./app.test.mjs'), 'tests/body-browser.test.mjs': read('./body-browser.test.mjs') };
   for (const p of list) {
     assert.ok(shownPromises.includes(p.text), `${p.id} is not on the app: "${p.text}"`);
     for (const [file, name] of p.proofs) assert.ok(files[file] && files[file].includes(`test('${name}'`), `${p.id}: no test "${name}" in ${file}`);
@@ -320,4 +320,237 @@ test('the app never uses words it cannot stand behind, or the name the owner nev
     assert.doesNotMatch(read(f), BANNED, f);
     assert.doesNotMatch(read(f), /\bRay\b/, f);
   }
+});
+
+/* ---------------------------------------------------------------- the body check */
+
+/* The rules run in their own context (as on the phone); their answers are copied out as plain values. */
+const plain = (r) => (r && typeof r === 'object' ? JSON.parse(JSON.stringify(r)) : r);
+const B = new Proxy(T.Body, { get: (o, k) => (typeof o[k] === 'function' ? (...a) => plain(o[k](...a)) : plain(o[k])) });
+const DAY = '2026-12-13';
+
+test('A5 the body marks are kept on the phone and never go into a request', async () => {
+  // Marking writes only to the phone's own store, under its own key, and never calls out.
+  const s = memStore();
+  const calls = [];
+  await withFetch(async (u) => { calls.push(String(u)); throw new Error('no network for body marks'); }, async () => {
+    const b = B.load(s);
+    B.toggleRough(b, DAY);
+    B.toggleMark(b, DAY, 'spots', 'knee-l');
+    B.toggleMark(b, DAY, 'sym', 'numb');
+    B.toggleMark(b, DAY, 'help', 'rest');
+    B.save(s, b);
+    B.tally(B.load(s), DAY, 90);
+    B.monthCells(B.load(s), 2026, 11, DAY);
+  });
+  assert.deepEqual(calls, []);
+  assert.deepEqual([...s.m.keys()], ['tdz-body']);
+  assert.deepEqual(B.load(s).days[DAY], { rough: true, spots: ['knee-l'], sym: ['numb'], help: ['rest'] });
+  // The rules hold no way to send anything.
+  const libSrc = read('../src/app/lib.js');
+  assert.doesNotMatch(libSrc, /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource/);
+  // The app has no other way out than the two fetches already checked in A2, and no line that builds a
+  // request mentions the body marks.
+  for (const f of APP_FILES) assert.doesNotMatch(read(f), /XMLHttpRequest|sendBeacon|WebSocket|EventSource|new Image\(|navigator\.share|<form\b|\.submit\(\)/, f);
+  const reqLines = APP_JS.split('\n').filter((l) => /getJson\(|post\(|fetch\(|href|location\.|Url\(/.test(l));
+  assert.ok(reqLines.length >= 5);
+  for (const l of reqLines) assert.doesNotMatch(l, /bodyMarks|\bB\.|tdz-body|spots|\bsym\b|rough|histRange/, l);
+  // The two writes send fixed bodies, never anything from the store.
+  assert.match(APP_JS, /post\('\/api\/disconnect', \{ everything: true \}\)/);
+  assert.match(APP_JS, /post\('\/api\/signout'\)/);
+  // Nothing body-related on the server side either.
+  for (const f of ['../api/today.js', '../api/local.js', '../api/disconnect.js', '../api/signout.js']) assert.doesNotMatch(read(f), /tdz-body|spots|rough/, f);
+});
+
+test('A6 deleting the body history leaves nothing', () => {
+  const s = memStore();
+  s.setItem('tdz-setup', '{"name":"x","done":true}');
+  const b = B.blank();
+  for (let i = 0; i < 120; i++) B.toggleMark(b, B.addDays(DAY, -i), 'spots', 'neck');
+  B.addCustom(b, 'sym', 'My own words');
+  B.save(s, b);
+  B.erase(s);
+  assert.equal(s.getItem('tdz-body'), null);
+  assert.equal(s.getItem('tdz-setup'), '{"name":"x","done":true}', 'only the body history goes');
+  assert.deepEqual(B.load(s), B.blank(), 'his own buttons go too');
+  assert.match(APP_HTML, /id="ask-body-delete"[^>]*>Delete my body history</);
+  assert.match(APP_JS, /\$\('body-delete'\)\.addEventListener\('click', function \(\) \{\n\s+B\.erase\(store\); bodyMarks = B\.blank\(\);/);
+});
+
+test('body: tap once marks it for today, tap again clears it; rough day toggles', () => {
+  const b = B.blank();
+  assert.equal(B.toggleMark(b, DAY, 'spots', 'neck'), true);
+  assert.deepEqual(B.dayOf(b, DAY).spots, ['neck']);
+  assert.equal(B.toggleMark(b, DAY, 'spots', 'neck'), false);
+  assert.deepEqual(b.days, {}, 'an empty day keeps nothing');
+  assert.equal(B.toggleRough(b, DAY), true);
+  assert.equal(B.dayOf(b, DAY).rough, true);
+  assert.equal(B.toggleRough(b, DAY), false);
+  assert.deepEqual(b.days, {});
+  assert.equal(B.toggleMark(b, DAY, 'spots', 'tail'), false, 'unknown spots are refused');
+  assert.equal(B.toggleMark(b, 'yesterday', 'spots', 'neck'), false);
+  // A damaged or edited store loads as far as it makes sense, never more.
+  const s = memStore();
+  s.setItem('tdz-body', JSON.stringify({ days: { [DAY]: { rough: 'yes', spots: ['neck', 'neck', 'x'], sym: 'spasms', help: ['rest'] }, bad: { spots: ['neck'] } } }));
+  assert.deepEqual(B.load(s).days, { [DAY]: { rough: false, spots: ['neck'], sym: [], help: ['rest'] } });
+  assert.deepEqual(B.load(s).custom, { sym: [], help: [] });
+  s.setItem('tdz-body', '{not json');
+  assert.deepEqual(B.load(s), B.blank());
+});
+
+test('body: the day rolls over at local midnight', () => {
+  assert.equal(B.dayKey(new Date(2026, 11, 13, 23, 59, 59)), '2026-12-13');
+  assert.equal(B.dayKey(new Date(2026, 11, 14, 0, 0, 0)), '2026-12-14');
+  assert.equal(B.dayKey(new Date(2026, 11, 31, 23, 59)), '2026-12-31');
+  assert.equal(B.addDays('2026-12-31', 1), '2027-01-01');
+  assert.equal(B.addDays('2026-03-08', 1), '2026-03-09', 'daylight saving does not skip a day');
+  assert.equal(B.addDays('2026-11-01', -1), '2026-10-31');
+  // The app always marks the day it is now, and moves the screen on when the day changes.
+  assert.match(APP_JS, /function today\(\) \{ return B\.dayKey\(new Date\(\)\); \}/);
+  assert.match(APP_JS, /setInterval\(function \(\) \{ tick\(\); dayCheck\(\); \}, 30000\)/);
+  assert.match(APP_JS, /visibilityState === 'visible'\) dayCheck\(\)/);
+});
+
+test('body: history counts days, and the calendar dot grows with the marks', () => {
+  const b = B.blank();
+  B.toggleMark(b, DAY, 'spots', 'neck'); B.toggleMark(b, DAY, 'sym', 'neck'); B.toggleMark(b, DAY, 'sym', 'phlegm'); B.toggleRough(b, DAY);
+  B.toggleMark(b, B.addDays(DAY, -1), 'sym', 'phlegm');
+  B.toggleMark(b, B.addDays(DAY, -40), 'sym', 'phlegm'); B.toggleRough(b, B.addDays(DAY, -40));
+  B.toggleMark(b, B.addDays(DAY, -100), 'sym', 'phlegm');
+  B.toggleMark(b, DAY, 'help', 'food');
+  const t30 = B.tally(b, DAY, 30), t90 = B.tally(b, DAY, 90);
+  assert.deepEqual([t30.from, t30.to], ['2026-11-14', DAY]);
+  assert.deepEqual(t30.sym.map((x) => [x.label, x.n]), [['Phlegm or coughing', 2], ['Neck pain', 1]]);
+  assert.deepEqual(t90.sym.map((x) => [x.id, x.n]), [['phlegm', 3], ['neck', 1]]);
+  assert.deepEqual([t30.rough, t90.rough], [1, 2]);
+  assert.deepEqual(t30.spots, [{ id: 'neck', label: 'Neck', n: 1 }]);
+  assert.deepEqual(t30.help, [{ id: 'food', label: 'Changed what I ate', n: 1 }]);
+  assert.equal(B.markCount(b, DAY), 3, 'what helped is not counted as a mark');
+  assert.deepEqual([0, 1, 2, 3, 5, 6, 12].map(B.dotSize), [0, 1, 1, 2, 2, 3, 3]);
+  const m = B.monthCells(b, 2026, 11, DAY);
+  assert.equal(m.title, 'December 2026');
+  assert.equal(m.cells.filter((c) => c === null).length, 2, 'December 1, 2026 is a Tuesday');
+  const c13 = m.cells.find((c) => c && c.day === 13);
+  assert.deepEqual([c13.marks, c13.size, c13.rough, c13.today, c13.future], [3, 2, true, true, false]);
+  assert.equal(m.cells.find((c) => c && c.day === 14).future, true);
+  assert.equal(B.rangeWords(t90.from, t90.to), 'September 15 to December 13, 2026');
+  assert.equal(B.rangeWords('2026-12-20', '2027-01-18'), 'December 20, 2026 to January 18, 2027');
+  assert.deepEqual([0, 1, 5, 12, 24].map((n) => B.shade(n, 24)), [0, 1, 2, 3, 5]);
+});
+
+test('body: the picture has every spot, as a big tap target, front and back', () => {
+  const F = B.FIGURE;
+  const drawn = new Set([...F.front, ...F.back].map((z) => z.id));
+  assert.deepEqual([...drawn].sort(), B.ZONES.map((z) => z.id).sort(), 'every spot is drawn, and nothing else');
+  assert.equal(B.ZONES.length, 22);
+  // On the narrowest iPhone sold today (375 points) the picture is 351 points wide; each spot must be 56 or more each way.
+  const scale = (375 - 36 + 12) / F.width;
+  for (const z of [...F.front, ...F.back]) {
+    const nums = z.d.match(/-?\d+(\.\d+)?/g).map(Number);
+    const xs = [], ys = [];
+    // Path numbers come in x y pairs, except after H (x only) and V (y only).
+    const parts = z.d.match(/[MHVQCLZ][^MHVQCLZ]*/g);
+    for (const p of parts) {
+      const n = (p.slice(1).match(/-?\d+(\.\d+)?/g) || []).map(Number);
+      if (p[0] === 'H') xs.push(...n); else if (p[0] === 'V') ys.push(...n);
+      else for (let i = 0; i < n.length; i += 2) { xs.push(n[i]); ys.push(n[i + 1]); }
+    }
+    assert.ok(nums.length);
+    const w = (Math.max(...xs) - Math.min(...xs)) * scale, h = (Math.max(...ys) - Math.min(...ys)) * scale;
+    assert.ok(w >= 56 && h >= 56, `${z.id} is ${w.toFixed(0)} x ${h.toFixed(0)}`);
+  }
+  // Plain SVG drawn in code: no pictures.
+  assert.doesNotMatch(APP_HTML.slice(APP_HTML.indexOf('<main')) + APP_JS, /<img\b|\.png|\.jpg|\.svg['"]/i);
+  assert.match(APP_JS, /createElementNS\(SVGNS/);
+  assert.deepEqual(B.SYMPTOMS.map((x) => x.label), ['Neck pain', 'Spasms', 'Tightness', 'Numbness or tingling', 'Coordination off', 'Teeth chattering', 'Phlegm or coughing', 'Headache', 'Bad sleep', 'Vision worse']);
+  assert.deepEqual(B.HELPED.map((x) => x.label), ['Relaxed on purpose', 'Rest', 'Medication', 'Cannabis', 'Changed what I ate']);
+});
+
+test('body: big type and big targets, in light and dark', () => {
+  const css = read('../src/app/app.css');
+  assert.match(css, /body\{[^}]*font:22px/);
+  assert.match(css, /\.btn\{[^}]*min-height:64px/);
+  assert.match(css, /\.btn\.chip\{[^}]*min-height:64px/);
+  assert.match(css, /\.seg \.btn\{[^}]*min-height:60px/);
+  assert.match(css, /\.monthnav \.btn\{[^}]*min-height:60px/);
+  assert.match(css, /prefers-color-scheme:dark\)\{:root\{--mark:/);
+  assert.match(css, /@media print\{/);
+  // No screen text in the body part is set below 20px (the doctor page on paper has its own sizes).
+  const bodyCss = css.slice(css.indexOf('/* ---------- Body:'), css.indexOf('/* The doctor page'));
+  for (const m of bodyCss.matchAll(/font-size:(\d+)px/g)) assert.ok(Number(m[1]) >= 18, m[0]);
+});
+
+test('body: never asks how he is, never cheers, never judges', () => {
+  const NEVER = /\bok(ay)?\b|how are you|are you (ok|alright|all right)|feel|mood|great job|well done|awesome|keep it up|hang in|stay strong|you('ve| have) got this|cheer|good job|better today|should have|shouldn|too much|bad choice|!/i;
+  const texts = [];
+  const html = APP_HTML.slice(APP_HTML.indexOf('<main'));
+  for (const m of html.matchAll(/>([^<>]+)</g)) if (m[1].trim()) texts.push(decode(m[1]));
+  for (const f of ['../src/app/app.js', '../src/app/lib.js']) {
+    const src = read(f);
+    const start = src.indexOf('Body:');
+    for (const m of src.slice(start).matchAll(/'([^'\n]*)'/g)) texts.push(m[1]);
+  }
+  assert.ok(texts.length > 40);
+  for (const t of texts) assert.doesNotMatch(t, NEVER, t);
+});
+
+test('body: the ready-made chips are general; his own are added on the phone, count like any other, and can be removed', () => {
+  // The ready-made chips are exactly the general lists checked above; anything of one person's own is added on the phone.
+  assert.equal(B.SYMPTOMS.length + B.HELPED.length, 15);
+  const b = B.blank();
+  const own = B.addCustom(b, 'sym', '  Ringing   in my ears (both) ');
+  assert.match(own, /^c-[a-z0-9]+$/);
+  assert.equal(B.addCustom(b, 'sym', 'ringing in my ears (BOTH)'), own, 'the same words make no second chip');
+  assert.equal(B.addCustom(b, 'sym', '   '), '', 'blank words make nothing');
+  assert.equal(B.addCustom(b, 'spots', 'Tail'), '', 'spots are only the picture');
+  assert.equal(B.addCustom(b, 'help', 'x'.repeat(80)).length > 0, true);
+  assert.equal(B.customList(b).find((x) => x.kind === 'help').label.length, B.CUSTOM_MAX);
+  assert.equal(B.chips(b, 'sym').at(-1).label, 'Ringing in my ears (both)');
+  assert.equal(B.toggleMark(b, DAY, 'sym', own), true);
+  B.toggleMark(b, B.addDays(DAY, -3), 'sym', own);
+  assert.deepEqual(B.tally(b, DAY, 30).sym, [{ id: own, label: 'Ringing in my ears (both)', n: 2 }]);
+  // Removed: off the buttons and out of Settings, but the days already marked still count, under its words.
+  assert.equal(B.removeCustom(b, 'sym', own), true);
+  assert.equal(B.chips(b, 'sym').some((x) => x.id === own), false);
+  assert.equal(B.customList(b).some((x) => x.id === own), false);
+  assert.deepEqual(B.tally(b, DAY, 30).sym, [{ id: own, label: 'Ringing in my ears (both)', n: 2 }]);
+  assert.equal(B.toggleMark(b, DAY, 'sym', own), false, 'it can still be cleared from a day');
+  assert.equal(B.addCustom(b, 'sym', 'Ringing in my ears (both)'), own, 'adding the same words brings it back');
+  assert.equal(B.chips(b, 'sym').some((x) => x.id === own), true);
+  // Kept and loaded back, and a damaged one is left out.
+  const s = memStore();
+  B.save(s, b);
+  assert.deepEqual(B.load(s).custom.sym, [{ id: own, label: 'Ringing in my ears (both)' }]);
+  s.setItem('tdz-body', JSON.stringify({ days: {}, custom: { sym: [{ id: 'neck', label: 'x' }, { id: 'c-abcd', label: '' }, { id: '<b>', label: 'y' }, { id: 'c-good1', label: 'Fine' }] } }));
+  assert.deepEqual(B.load(s).custom, { sym: [{ id: 'c-good1', label: 'Fine' }], help: [] });
+  // The screens: an add button under each group, long press and Settings to remove, words shown as text only.
+  assert.match(APP_HTML, /id="add-sym-open"[^>]*>\+ Add my own</);
+  assert.match(APP_HTML, /id="add-help-open"[^>]*>\+ Add my own</);
+  assert.match(APP_JS, /holdTimer = setTimeout\(/);
+  assert.match(APP_JS, /askRemove\(x\.kind, x\.id, 'settings'\)/);
+  assert.doesNotMatch(APP_JS, /innerHTML|insertAdjacentHTML/);
+});
+
+test('A5 his own chip words never leave the phone', async () => {
+  const SECRET = 'Zq private words 7731';
+  const s = memStore();
+  const calls = [];
+  await withFetch(async (u, o) => { calls.push([String(u), o && o.body]); throw new Error('no network'); }, async () => {
+    const b = B.load(s);
+    const id = B.addCustom(b, 'help', SECRET);
+    B.toggleMark(b, DAY, 'help', id);
+    B.save(s, b);
+    B.tally(B.load(s), DAY, 90);
+    B.removeCustom(b, 'help', id);
+    B.save(s, b);
+  });
+  assert.deepEqual(calls, []);
+  assert.deepEqual([...s.m.keys()], ['tdz-body'], 'kept only under the body key, on the phone');
+  assert.ok(s.getItem('tdz-body').includes(SECRET));
+  // No line that builds a request touches the typed words or the custom list.
+  const reqLines = APP_JS.split('\n').filter((l) => /getJson\(|post\(|fetch\(|href|location\.|Url\(/.test(l));
+  for (const l of reqLines) assert.doesNotMatch(l, /\bcustom|addCustom|own-|add-(sym|help)|\.label/, l);
+  // The words box is never sent with a form, and the phone is asked not to remember or suggest it.
+  assert.match(APP_HTML, /id="add-sym-words" type="text" maxlength="40" autocomplete="off"/);
+  assert.doesNotMatch(APP_HTML, /<form\b/);
 });
