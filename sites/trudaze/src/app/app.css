@@ -1,0 +1,74 @@
+/* TruDaze home-screen app. Large type, strong contrast, one thing per screen; nothing moves or flashes. */
+:root{--bg:#f4f6f9;--card:#fff;--fg:#14171c;--dim:#454c57;--line:#cfd6df;--accent:#1d4f91;--accent-fg:#fff;--soft:#e3ebf6;--warn:#8a3b00;--warn-bg:#fff1e5;--ok:#245c30;--ok-bg:#e6f3e9}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#1a1f27;--fg:#f1f3f6;--dim:#c0c6cf;--line:#323a46;--accent:#8dbbf2;--accent-fg:#0f1218;--soft:#22324a;--warn:#f3ad6b;--warn-bg:#3a2717;--ok:#93d3a6;--ok-bg:#17301f}}
+*{box-sizing:border-box;animation:none!important;transition:none!important;scroll-behavior:auto!important}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:22px/1.45 -apple-system,system-ui,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:var(--accent)}
+.top{max-width:640px;margin:0 auto;padding:12px 18px 6px;display:flex;justify-content:space-between;align-items:baseline}
+.brand{font-weight:900;letter-spacing:.04em;color:var(--accent);font-size:20px}
+.clock{font-size:22px;font-weight:800}
+main{max-width:640px;margin:0 auto;padding:4px 18px 56px}
+h1{font-size:36px;line-height:1.15;margin:10px 0 4px;font-weight:900}
+h1:focus{outline:none}
+h1 label{display:block}
+h2{font-size:27px;line-height:1.2;margin:30px 0 10px;font-weight:900}
+p{margin:0}
+.screen{display:flex;flex-direction:column;gap:14px}
+.lede{font-size:23px}
+.date{font-size:25px;font-weight:700;color:var(--dim);margin-top:-6px}
+.dim{color:var(--dim)}
+.small{font-size:18px}
+.step{font-size:20px;font-weight:800;color:var(--dim);margin-top:8px}
+.progress{height:10px;border-radius:10px;background:var(--soft);overflow:hidden;margin-top:-6px}
+.progress span{display:block;height:100%;background:var(--accent)}
+.label{font-weight:800;font-size:21px;margin-top:6px}
+input[type=text]{width:100%;min-height:64px;font:700 28px/1.2 -apple-system,system-ui,"Segoe UI",sans-serif;padding:12px 16px;border-radius:16px;border:3px solid var(--line);background:var(--card);color:var(--fg)}
+input[type=text]:focus{outline:none;border-color:var(--accent)}
+.row{display:flex;gap:10px}
+.row input{flex:1;min-width:0}
+.btn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:64px;padding:12px 20px;border-radius:18px;border:none;font:800 23px/1.2 -apple-system,system-ui,"Segoe UI",sans-serif;text-decoration:none;text-align:center;cursor:pointer}
+.btn.big{min-height:76px;font-size:25px}
+.btn.p{background:var(--accent);color:var(--accent-fg)}
+.btn.s{background:var(--soft);color:var(--accent)}
+.btn.danger{background:#a3261b;color:#fff}
+.btn.find{width:auto;flex:none;padding:0 18px}
+.btn:focus-visible,input:focus-visible{outline:4px solid var(--warn);outline-offset:3px}
+.btn[disabled]{opacity:.65}
+.choices{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px}
+.card.calm{display:flex;flex-direction:column;gap:12px}
+.card.empty{font-size:23px}
+.cardtitle{font-size:25px;font-weight:900}
+.chosen{display:flex;flex-direction:column;gap:2px}
+.chosen b{font-size:28px}
+.k{font-size:17px;font-weight:900;text-transform:uppercase;letter-spacing:.07em;color:var(--dim)}
+.fact{font-weight:700;background:var(--ok-bg);color:var(--ok);border-radius:16px;padding:14px 16px;font-size:20px}
+.good{font-weight:800;background:var(--ok-bg);color:var(--ok);border-radius:16px;padding:16px;font-size:23px}
+.connect{display:flex;flex-direction:column;gap:14px}
+.note{background:var(--soft);border-radius:16px;padding:14px 16px;font-weight:800;margin:8px 0 6px}
+.note.bad{background:var(--warn-bg);color:var(--warn)}
+.weather{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.weather #w-body{display:flex;flex-direction:column;gap:8px}
+.now{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.temp{font-size:76px;font-weight:900;line-height:1}
+.word{font-size:30px;font-weight:800}
+.hilo{font-size:27px;font-weight:800;white-space:pre}
+.rain{font-size:22px;font-weight:700}
+.strip{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.strip li{background:var(--bg);border-radius:14px;padding:10px 8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.strip .d{font-size:19px;font-weight:900}
+.strip .w{font-size:17px;font-weight:700;color:var(--dim);min-height:2.4em;display:flex;align-items:center}
+.strip .h{font-size:24px;font-weight:900}
+.strip .l{font-size:18px;font-weight:700;color:var(--dim)}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.item{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.item .when{font-size:21px;font-weight:900;color:var(--accent)}
+.item .what{font-size:24px;font-weight:800}
+.item .need{font-size:22px}
+.item .where{font-size:19px;font-weight:700;color:var(--dim)}
+.foot{display:flex;flex-direction:column;gap:12px;margin-top:30px}
+.accounts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.accounts li{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.accounts .who{font-weight:800;word-break:break-all}

@@ -1,9 +1,9 @@
 {
   "name": "TruDaze",
   "short_name": "TruDaze",
-  "description": "One calm screen that shows who needs you today. Say it, and it's done.",
+  "description": "Your day on one calm screen: the weather, your calendar, and who needs you.",
   "id": "/",
-  "start_url": "/",
+  "start_url": "/app/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#f4f6f9",

@@ -49,3 +49,17 @@ Said plainly, so nobody is told more than is true:
 - **The live database runs the functions in the migrations.** The SQL tests run the committed SQL on a local throwaway Postgres. They prove the SQL, not that production has had it applied. Check after applying: `select proname, md5(prosrc) from pg_proc where proname like 'trudaze_line%';` against the same query on the test database.
 - **The phone's keyboard microphone is the phone's.** The page never gets a recording, and it never asks for the microphone (tested). What the phone maker's dictation does with the sound is outside this page.
 - **Anyone holding the link can open it.** That is the promise in P10, stated on the page, not a protection.
+
+## The home-screen app (`/app`: setup and the Today screen)
+
+The icon on the phone's home screen opens `/app/` (the manifest's `start_url`). The first time, it walks through setup, one question per screen; after that it opens on the Today screen. Its promise sentences are marked `data-promise` in `src/app/index.html`, listed here with an `A` number, and checked the same way by tests/app.test.mjs (› every promise on the app is listed in PROMISES.md, › every A promise in PROMISES.md is on the app and names tests that exist).
+
+A1. "Your name stays on this phone. It is never sent anywhere." — proof: tests/app.test.mjs › A1 the name is kept on the phone and never goes into a request
+A2. "For the weather, TruDaze asks Open-Meteo, a free weather service, about the town you choose. Nothing else goes with it." — proof: tests/app.test.mjs › A2 the weather request carries only the town map position; tests/app.test.mjs › A2 the app talks only to its own server and Open-Meteo
+A3. "Your email and calendar are read only while this screen is open. They are never saved." — proof: tests/app.test.mjs › A3 only a sealed key per account is stored, never mail or calendar
+A4. "TruDaze only reads. It cannot send, change or delete your email or calendar." — proof: tests/app.test.mjs › A4 Microsoft is asked for read-only permission and nothing can send
+
+What these tests cannot prove, for the app:
+
+- **Only the owner's own Microsoft sign-in opens email and calendar.** The server allows a session only for an address in `TRUDAZE_OWNER_EMAILS` (tests/app.test.mjs › only the owner's sign-in opens a session, anyone else gets nothing). The setup screens and the weather hold nothing private, so they open for anyone who has the app; they show only what was typed on that phone.
+- **Open-Meteo and Microsoft are outside services.** What they do with a request is theirs. The weather request carries a town's position (a phone position is rounded to about a kilometer first); Microsoft is reached only after he signs in.
