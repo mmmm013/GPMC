@@ -3,7 +3,8 @@
    Talks to exactly four places (tests/app.test.mjs checks this list):
      /api/today   his own calendar and mail, only when he is signed in as the owner
      /api/local   the Town of Normal's public events
-     Open-Meteo   the weather, and finding a typed town */
+     Open-Meteo   the weather, and finding a typed town
+   The body marks (Body today, Mark where, History, the doctor page) never leave the phone. */
 (function () {
   'use strict';
   var T = window.TDZ;
@@ -46,6 +47,9 @@
     if (name === 'step5') $('set-title').textContent = setup.name ? 'You’re set, ' + setup.name + '.' : 'You’re set.';
     if (name === 'today') renderToday();
     if (name === 'settings') renderSettings();
+    if (name === 'body') renderBody();
+    if (name === 'history') renderHistory();
+    if (name === 'doctor') renderDoctor();
     window.scrollTo(0, 0);
     var h = document.querySelector('#s-' + name + ' h1'); if (h) h.focus({ preventScroll: true });
   }
@@ -294,7 +298,7 @@
   }
 
   function renderToday() {
-    tick(); renderWeather(); renderCalendar(); renderNeeds(); renderLocal();
+    tick(); renderBodyCard(); renderWeather(); renderCalendar(); renderNeeds(); renderLocal();
   }
 
   function refresh() {
@@ -304,6 +308,259 @@
       if (current === 'settings') renderSettings();
     });
   }
+
+  /* ---------- Body: today's card, the picture, history and the doctor page ----------
+     Every mark is kept on this phone only (T.Body, localStorage "tdz-body"). No line below builds a request. */
+  var B = T.Body;
+  var bodyMarks = B.load(store);
+  var bodyView = 'front';
+  var histRange = 30;
+  var histMonth = null;   /* [year, month] shown in the calendar strip */
+  var shownDay = B.dayKey();
+  var SVGNS = 'http://www.w3.org/2000/svg';
+
+  function today() { return B.dayKey(new Date()); }
+  function keep() { B.save(store, bodyMarks); }
+  function svgEl(tag, attrs, text) {
+    var e = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function names(kind, ids) { return ids.map(function (id) { return B.labelOf(kind, id, bodyMarks); }); }
+  function shortList(list, most) {
+    if (list.length <= most) return list.join(', ');
+    return list.slice(0, most).join(', ') + ' and ' + (list.length - most) + ' more';
+  }
+
+  function renderBodyCard() {
+    var d = B.dayOf(bodyMarks, today());
+    var r = $('rough');
+    r.setAttribute('aria-pressed', String(d.rough));
+    r.textContent = d.rough ? '✓ Rough day' : 'Rough day';
+    $('rough-hint').hidden = !d.rough;
+    var all = names('spots', d.spots).concat(names('sym', d.sym));
+    $('body-today').hidden = !all.length;
+    $('body-today').textContent = all.length ? 'Marked today: ' + shortList(all, 4) + '.' : '';
+  }
+  $('rough').addEventListener('click', function () {
+    B.toggleRough(bodyMarks, today()); keep(); renderBodyCard();
+  });
+
+  /* The picture: one outline per spot, each a button. */
+  function drawFigure(side, opts) {
+    var F = B.FIGURE;
+    var svg = svgEl('svg', { viewBox: F.x0 + ' 0 ' + F.width + ' ' + F.height, class: 'body-svg', role: opts.tap ? 'group' : 'img',
+      'aria-label': (side === 'front' ? 'Front' : 'Back') + ' of the body' });
+    var near = F.nearSide[side], far = near === 'Right' ? 'Left' : 'Right';
+    svg.appendChild(svgEl('text', { x: F.x0 + 2, y: 20, class: 'side', 'aria-hidden': 'true' }, near));
+    svg.appendChild(svgEl('text', { x: F.x0 + F.width - 2, y: 20, class: 'side', 'text-anchor': 'end', 'aria-hidden': 'true' }, far));
+    F[side].forEach(function (z) {
+      var label = B.labelOf('spots', z.id);
+      var g = svgEl('g', { class: 'zone', 'data-zone': z.id });
+      g.appendChild(svgEl('path', { d: z.d }));
+      if (opts.tap) {
+        var on = opts.marked.indexOf(z.id) >= 0;
+        g.setAttribute('role', 'button'); g.setAttribute('tabindex', '0');
+        g.setAttribute('aria-label', label); g.setAttribute('aria-pressed', String(on));
+        if (on) g.classList.add('on');
+      } else {
+        var n = opts.counts[z.id] || 0, s = B.shade(n, opts.max);
+        g.classList.add('s' + s);
+        if (n) g.appendChild(svgEl('text', { x: z.cx, y: z.cy + 6, class: 'n', 'text-anchor': 'middle' }, String(n)));
+      }
+      svg.appendChild(g);
+    });
+    return svg;
+  }
+
+  function chip(kind, item, on) {
+    var own = item.id.indexOf('c-') === 0;
+    var b = el('button', { type: 'button', class: 'btn chip' + (own ? ' own' : ''), 'aria-pressed': String(on), 'data-kind': kind, 'data-id': item.id });
+    b.appendChild(el('span', { class: 'box', 'aria-hidden': 'true', text: on ? '✓' : '' }));
+    b.appendChild(el('span', { class: 't', text: item.label }));
+    return b;
+  }
+
+  function renderBody() {
+    var k = today(), d = B.dayOf(bodyMarks, k);
+    $('body-date').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    $('view-front').setAttribute('aria-pressed', String(bodyView === 'front'));
+    $('view-back').setAttribute('aria-pressed', String(bodyView === 'back'));
+    var fig = $('figure'); fig.textContent = '';
+    fig.appendChild(drawFigure(bodyView, { tap: true, marked: d.spots }));
+    $('spots-list').textContent = d.spots.length ? 'Marked: ' + names('spots', d.spots).join(', ') + '.' : 'No spots marked yet today.';
+    var sc = $('sym-chips'); sc.textContent = '';
+    B.chips(bodyMarks, 'sym').forEach(function (s) { sc.appendChild(chip('sym', s, d.sym.indexOf(s.id) >= 0)); });
+    var hc = $('help-chips'); hc.textContent = '';
+    B.chips(bodyMarks, 'help').forEach(function (s) { hc.appendChild(chip('help', s, d.help.indexOf(s.id) >= 0)); });
+    $('own-hint').hidden = !B.customList(bodyMarks).length;
+  }
+  function tapZone(z) {
+    B.toggleMark(bodyMarks, today(), 'spots', z.getAttribute('data-zone')); keep(); renderBody();
+    var again = document.querySelector('#figure [data-zone="' + z.getAttribute('data-zone') + '"]');
+    if (again) again.focus({ preventScroll: true });
+  }
+  $('figure').addEventListener('click', function (e) {
+    var z = e.target.closest ? e.target.closest('[data-zone]') : null;
+    if (z) tapZone(z);
+  });
+  $('figure').addEventListener('keydown', function (e) {
+    var z = e.target.closest ? e.target.closest('[data-zone]') : null;
+    if (z && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); tapZone(z); }
+  });
+  function chipTap(e) {
+    var c = e.target.closest ? e.target.closest('[data-kind]') : null;
+    if (!c) return;
+    if (held) { held = false; return; }  /* that was a long press, not a tap */
+    B.toggleMark(bodyMarks, today(), c.getAttribute('data-kind'), c.getAttribute('data-id')); keep(); renderBody();
+    var again = document.querySelector('[data-kind="' + c.getAttribute('data-kind') + '"][data-id="' + c.getAttribute('data-id') + '"]');
+    if (again) again.focus({ preventScroll: true });
+  }
+  $('sym-chips').addEventListener('click', chipTap);
+  $('help-chips').addEventListener('click', chipTap);
+
+  /* "+ Add my own": his own words, typed once, kept on this phone only. */
+  ['sym', 'help'].forEach(function (kind) {
+    var form = $('add-' + kind), words = $('add-' + kind + '-words'), open = $('add-' + kind + '-open');
+    function close() { form.hidden = true; open.hidden = false; words.value = ''; }
+    open.addEventListener('click', function () { form.hidden = false; open.hidden = true; words.focus(); });
+    $('add-' + kind + '-cancel').addEventListener('click', close);
+    function saveOwn() {
+      var id = B.addCustom(bodyMarks, kind, words.value);
+      if (!id) { words.focus(); return; }
+      keep(); close(); renderBody();
+      var made = document.querySelector('[data-kind="' + kind + '"][data-id="' + id + '"]');
+      if (made) made.focus();
+    }
+    $('add-' + kind + '-save').addEventListener('click', saveOwn);
+    words.addEventListener('keydown', function (e) { if (e.key === 'Enter') saveOwn(); });
+  });
+
+  /* Hold one of his own chips down (about 0.7 seconds) to remove it. */
+  var held = false, holdTimer = 0, removing = null, removeBack = 'body';
+  function askRemove(kind, id, back) {
+    removing = { kind: kind, id: id }; removeBack = back;
+    $('own-remove-what').textContent = B.labelOf(kind, id, bodyMarks);
+    note(''); show('own-remove');
+  }
+  function holdStart(e) {
+    var c = e.target.closest ? e.target.closest('.chip.own') : null;
+    if (!c) return;
+    held = false;
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(function () { held = true; askRemove(c.getAttribute('data-kind'), c.getAttribute('data-id'), 'body'); }, 700);
+  }
+  function holdEnd() { clearTimeout(holdTimer); }
+  ['sym-chips', 'help-chips'].forEach(function (id) {
+    var box = $(id);
+    box.addEventListener('pointerdown', holdStart);
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { box.addEventListener(ev, holdEnd); });
+    box.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('.chip.own')) e.preventDefault(); });
+  });
+  $('own-remove-yes').addEventListener('click', function () {
+    if (removing) { B.removeCustom(bodyMarks, removing.kind, removing.id); keep(); }
+    removing = null; show(removeBack); note('Removed. Days already marked with it stay in History.');
+  });
+  $('own-remove-no').addEventListener('click', function () { removing = null; held = false; show(removeBack); });
+  $('view-front').addEventListener('click', function () { bodyView = 'front'; renderBody(); });
+  $('view-back').addEventListener('click', function () { bodyView = 'back'; renderBody(); });
+
+  /* History: the month strip and plain counts. */
+  function countList(title, list, unit) {
+    var wrap = el('div', { class: 'counts' }, [el('h2', { text: title })]);
+    if (!list.length) { wrap.appendChild(el('p', { class: 'dim', text: 'None marked.' })); return wrap; }
+    var ol = el('ol', { class: 'countlist' });
+    list.forEach(function (x) {
+      ol.appendChild(el('li', {}, [el('span', { class: 'what', text: x.label }), el('span', { class: 'n', text: x.n + (x.n === 1 ? ' day' : ' days') })]));
+    });
+    wrap.appendChild(ol);
+    return wrap;
+  }
+  function renderHistory() {
+    var k = today();
+    if (!histMonth) { var t = new Date(); histMonth = [t.getFullYear(), t.getMonth()]; }
+    var m = B.monthCells(bodyMarks, histMonth[0], histMonth[1], k);
+    $('month-name').textContent = m.title;
+    var isNow = histMonth[0] === new Date().getFullYear() && histMonth[1] === new Date().getMonth();
+    $('month-next').disabled = isNow;
+    var ol = $('month'); ol.textContent = '';
+    ['S', 'M', 'T', 'W', 'T', 'F', 'S'].forEach(function (w) { ol.appendChild(el('li', { class: 'wd', 'aria-hidden': 'true', text: w })); });
+    m.cells.forEach(function (c) {
+      if (!c) { ol.appendChild(el('li', { class: 'blank', 'aria-hidden': 'true' })); return; }
+      var words = B.dateWords(c.key) + ': ' + (c.marks ? c.marks + (c.marks === 1 ? ' mark' : ' marks') : 'no marks') + (c.rough ? ', rough day' : '');
+      ol.appendChild(el('li', { class: 'day' + (c.rough ? ' rough' : '') + (c.today ? ' now' : '') + (c.future ? ' later' : ''), 'aria-label': words }, [
+        el('span', { class: 'num', text: String(c.day) }),
+        el('span', { class: 'dot d' + c.size, 'aria-hidden': 'true' })
+      ]));
+    });
+    $('range-30').setAttribute('aria-pressed', String(histRange === 30));
+    $('range-90').setAttribute('aria-pressed', String(histRange === 90));
+    var tl = B.tally(bodyMarks, k, histRange);
+    var box = $('counts'); box.textContent = '';
+    box.appendChild(el('p', { class: 'card big-count', text: 'Rough days: ' + tl.rough + ' of ' + histRange }));
+    box.appendChild(countList('Where, most', tl.spots));
+    box.appendChild(countList('What was there, most', tl.sym));
+    box.appendChild(countList('What helped', tl.help));
+  }
+  $('month-back').addEventListener('click', function () {
+    histMonth = histMonth[1] === 0 ? [histMonth[0] - 1, 11] : [histMonth[0], histMonth[1] - 1]; renderHistory();
+  });
+  $('month-next').addEventListener('click', function () {
+    histMonth = histMonth[1] === 11 ? [histMonth[0] + 1, 0] : [histMonth[0], histMonth[1] + 1]; renderHistory();
+  });
+  $('range-30').addEventListener('click', function () { histRange = 30; renderHistory(); });
+  $('range-90').addEventListener('click', function () { histRange = 90; renderHistory(); });
+
+  /* The doctor page: plain, printable, nothing interactive on paper. */
+  function docTable(title, list) {
+    var wrap = el('div', { class: 'doc-sec' }, [el('h2', { text: title })]);
+    if (!list.length) { wrap.appendChild(el('p', { text: 'None marked.' })); return wrap; }
+    var t = el('table', { class: 'doc-table' });
+    list.forEach(function (x) {
+      t.appendChild(el('tr', {}, [el('td', { text: x.label }), el('td', { class: 'n', text: x.n + (x.n === 1 ? ' day' : ' days') })]));
+    });
+    wrap.appendChild(t);
+    return wrap;
+  }
+  function renderDoctor() {
+    var k = today(), tl = B.tally(bodyMarks, k, histRange);
+    $('doc-30').setAttribute('aria-pressed', String(histRange === 30));
+    $('doc-90').setAttribute('aria-pressed', String(histRange === 90));
+    $('doc-who').hidden = !setup.name;
+    $('doc-who').textContent = setup.name ? 'Name: ' + setup.name : '';
+    $('doc-range').textContent = 'Dates: ' + B.rangeWords(tl.from, tl.to) + ' (' + histRange + ' days). Days with marks: ' + tl.marked + '.';
+    var figs = $('doc-figs'); figs.textContent = '';
+    ['front', 'back'].forEach(function (side) {
+      figs.appendChild(el('figure', { class: 'doc-fig' }, [drawFigure(side, { tap: false, counts: tl.spotCounts, max: tl.max }), el('figcaption', { text: side === 'front' ? 'Front' : 'Back' })]));
+    });
+    var lists = $('doc-lists'); lists.textContent = '';
+    lists.appendChild(el('div', { class: 'doc-sec' }, [el('h2', { text: 'Rough days' }), el('p', { class: 'doc-big', text: tl.rough + ' of ' + histRange + ' days' })]));
+    lists.appendChild(docTable('Symptoms', tl.sym));
+    lists.appendChild(docTable('Where', tl.spots));
+    lists.appendChild(docTable('What helped', tl.help));
+    $('doc-made').textContent = 'Made with TruDaze on ' + B.dateWords(k, true) + '. Kept on the phone only.';
+  }
+  $('doc-30').addEventListener('click', function () { histRange = 30; renderDoctor(); });
+  $('doc-90').addEventListener('click', function () { histRange = 90; renderDoctor(); });
+  $('print').addEventListener('click', function () { window.print(); });
+
+  /* A new day starts at local midnight: whatever is on screen moves to it. */
+  function dayCheck() {
+    var k = today();
+    if (k === shownDay) return;
+    shownDay = k;
+    if (current === 'today') renderBodyCard();
+    if (current === 'body') renderBody();
+    if (current === 'history') renderHistory();
+    if (current === 'doctor') renderDoctor();
+  }
+
+  /* Settings: delete the body history. */
+  $('ask-body-delete').addEventListener('click', function () { note(''); show('body-confirm'); });
+  $('body-delete').addEventListener('click', function () {
+    B.erase(store); bodyMarks = B.blank(); show('settings'); note('Your body history is deleted from this phone.');
+  });
 
   /* ---------- Settings ---------- */
   function renderSettings() {
@@ -316,6 +573,13 @@
       ul.appendChild(el('li', {}, [el('span', { class: 'who', text: 'Outlook: ' + acct.email })]));
     }
     $('ask-delete').hidden = !acct;
+    var own = B.customList(bodyMarks), ol = $('own-list'); ol.textContent = '';
+    $('own-box').hidden = !own.length;
+    own.forEach(function (x) {
+      var rm = el('button', { type: 'button', class: 'btn s', text: 'Remove' });
+      rm.addEventListener('click', function () { askRemove(x.kind, x.id, 'settings'); });
+      ol.appendChild(el('li', {}, [el('span', { class: 'who', text: x.label + (x.kind === 'help' ? ' (what helped)' : '') }), rm]));
+    });
     $('signout').hidden = !(server && server.signedIn);
   }
   $('ask-delete').addEventListener('click', function () { note(''); show('confirm'); });
@@ -344,9 +608,10 @@
 
   /* Opening the app again later: fresh data, quietly. */
   document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') dayCheck();
     if (document.visibilityState === 'visible' && Date.now() - loadedAt > 10 * 60e3) refresh();
   });
-  setInterval(tick, 30000);
+  setInterval(function () { tick(); dayCheck(); }, 30000);
 
   /* ---------- start ---------- */
   var resume = T.takeResume(store);

@@ -95,6 +95,15 @@
     <h1 tabindex="-1" id="hello">Good day.</h1>
     <p class="date" id="date"></p>
 
+    <div class="card bodycard" id="bodycard">
+      <p class="cardtitle">Body today</p>
+      <button type="button" class="btn rough big" id="rough" aria-pressed="false">Rough day</button>
+      <p class="small dim" id="rough-hint" hidden>Marked for today. Tap again to clear.</p>
+      <button type="button" class="btn p big" data-go="body">Mark where</button>
+      <p class="marked" id="body-today" hidden></p>
+      <button type="button" class="btn s" data-go="history">History</button>
+    </div>
+
     <div class="card weather" id="weather" aria-live="polite">
       <p class="k" id="w-town">Weather</p>
       <p class="dim" id="w-wait">Getting the weather&hellip;</p>
@@ -125,6 +134,86 @@
     </div>
   </section>
 
+  <!-- ============ BODY ============ -->
+  <section id="s-body" class="screen" hidden>
+    <h1 tabindex="-1">Mark where</h1>
+    <p class="date" id="body-date"></p>
+    <div class="seg" role="group" aria-label="Which side of the body">
+      <button type="button" class="btn s" id="view-front" aria-pressed="true">Front</button>
+      <button type="button" class="btn s" id="view-back" aria-pressed="false">Back</button>
+    </div>
+    <p class="small dim">Tap a spot. Tap again to clear.</p>
+    <div class="figure" id="figure"></div>
+    <p class="marked" id="spots-list"></p>
+
+    <h2>Tap what&rsquo;s there today</h2>
+    <div class="chips" id="sym-chips"></div>
+    <button type="button" class="btn s big" id="add-sym-open">+ Add my own</button>
+    <div class="addform card" id="add-sym" hidden>
+      <label for="add-sym-words" class="label">Your own words</label>
+      <input id="add-sym-words" type="text" maxlength="40" autocomplete="off" enterkeyhint="done">
+      <button type="button" class="btn p big" id="add-sym-save">Save</button>
+      <button type="button" class="btn s" id="add-sym-cancel">Cancel</button>
+    </div>
+
+    <h2>What helped <span class="dim">(if anything)</span></h2>
+    <div class="chips" id="help-chips"></div>
+    <button type="button" class="btn s big" id="add-help-open">+ Add my own</button>
+    <div class="addform card" id="add-help" hidden>
+      <label for="add-help-words" class="label">Your own words</label>
+      <input id="add-help-words" type="text" maxlength="40" autocomplete="off" enterkeyhint="done">
+      <button type="button" class="btn p big" id="add-help-save">Save</button>
+      <button type="button" class="btn s" id="add-help-cancel">Cancel</button>
+    </div>
+    <p class="small dim" id="own-hint" hidden>To remove one of your own, hold it down.</p>
+
+    <p class="fact" data-promise>Your body marks stay on this phone. They are never sent anywhere.</p>
+    <button type="button" class="btn p big" data-go="today">Done</button>
+    <button type="button" class="btn s" data-go="history">History</button>
+  </section>
+
+  <section id="s-history" class="screen" hidden>
+    <h1 tabindex="-1">History</h1>
+    <div class="monthnav">
+      <button type="button" class="btn s" id="month-back" aria-label="Month before">&#9664;</button>
+      <p class="monthname" id="month-name"></p>
+      <button type="button" class="btn s" id="month-next" aria-label="Month after">&#9654;</button>
+    </div>
+    <ol class="month" id="month" aria-label="Days with marks"></ol>
+    <p class="legend"><span><i class="dot d2" aria-hidden="true"></i>Marks that day. Bigger: more.</span><span><i class="roughkey" aria-hidden="true"></i>Rough day</span></p>
+
+    <button type="button" class="btn p big" data-go="doctor">Show my doctor</button>
+
+    <div class="seg" role="group" aria-label="How far back">
+      <button type="button" class="btn s" id="range-30" aria-pressed="true">30 days</button>
+      <button type="button" class="btn s" id="range-90" aria-pressed="false">90 days</button>
+    </div>
+    <div id="counts"></div>
+
+    <button type="button" class="btn p big" data-go="doctor">Show my doctor</button>
+    <button type="button" class="btn s" data-go="body">Mark where</button>
+    <button type="button" class="btn s" data-go="today">Back to today</button>
+  </section>
+
+  <section id="s-doctor" class="screen paper" hidden>
+    <div class="noprint doctor-tools">
+      <div class="seg" role="group" aria-label="How far back">
+        <button type="button" class="btn s" id="doc-30" aria-pressed="true">30 days</button>
+        <button type="button" class="btn s" id="doc-90" aria-pressed="false">90 days</button>
+      </div>
+      <button type="button" class="btn p big" id="print">Print</button>
+      <button type="button" class="btn s" data-go="history">Back</button>
+    </div>
+    <h1 tabindex="-1">Body history</h1>
+    <p class="doc-line" id="doc-who" hidden></p>
+    <p class="doc-line" id="doc-range"></p>
+    <p class="doc-line small">Each number is how many days it was marked. Marked by tapping, on the phone.</p>
+    <div class="doc-figs" id="doc-figs"></div>
+    <p class="small doc-scale"><span class="sw s1"></span><span class="sw s3"></span><span class="sw s5"></span> lighter: fewer days, darker: more days</p>
+    <div id="doc-lists"></div>
+    <p class="small doc-made" id="doc-made"></p>
+  </section>
+
   <!-- ============ SETTINGS ============ -->
   <section id="s-settings" class="screen" hidden>
     <h1 tabindex="-1">Settings</h1>
@@ -132,6 +221,12 @@
     <ul id="accounts" class="accounts"></ul>
     <button type="button" class="btn danger" id="ask-delete" hidden>Disconnect and delete everything</button>
     <button type="button" class="btn s" id="signout" hidden>Sign out on this phone</button>
+    <div id="own-box" hidden>
+      <h2>Your own buttons</h2>
+      <ul id="own-list" class="accounts"></ul>
+    </div>
+    <h2>Body history</h2>
+    <button type="button" class="btn danger" id="ask-body-delete">Delete my body history</button>
     <button type="button" class="btn p big" data-go="today">Back to today</button>
     <p class="small dim">Questions? A real person replies within 24 hours: <a href="mailto:reachus@gputnammusic.com">reachus@gputnammusic.com</a></p>
   </section>
@@ -140,6 +235,20 @@
     <h1 tabindex="-1">Delete everything?</h1>
     <p class="lede">This disconnects your Outlook and deletes the key TruDaze kept for it. Your email and calendar themselves are not touched.</p>
     <button type="button" id="deleteall" class="btn danger big">Yes, delete everything</button>
+    <button type="button" class="btn s" data-go="settings">No, keep it</button>
+  </section>
+  <section id="s-own-remove" class="screen" hidden>
+    <h1 tabindex="-1">Remove this button?</h1>
+    <p class="cardtitle" id="own-remove-what"></p>
+    <p class="lede">Days already marked with it stay in History.</p>
+    <button type="button" id="own-remove-yes" class="btn danger big">Yes, remove it</button>
+    <button type="button" class="btn s" id="own-remove-no">No, keep it</button>
+  </section>
+
+  <section id="s-body-confirm" class="screen" hidden>
+    <h1 tabindex="-1">Delete your body history?</h1>
+    <p class="fact" data-promise>This deletes every body mark and your own buttons kept on this phone, for good. It can&rsquo;t be undone.</p>
+    <button type="button" id="body-delete" class="btn danger big">Yes, delete it</button>
     <button type="button" class="btn s" data-go="settings">No, keep it</button>
   </section>
 </main>

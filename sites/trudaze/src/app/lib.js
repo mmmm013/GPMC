@@ -1,6 +1,6 @@
 /* TruDaze home-screen app: the plain rules, with no screen code, so the tests can check them.
    Loaded by /app/ before app.js. Everything typed in setup is kept on this phone only
-   (localStorage, key "tdz-setup"). */
+   (localStorage, key "tdz-setup"); so are the body marks (key "tdz-body"). */
 (function (root) {
   'use strict';
 
@@ -133,11 +133,227 @@
     return setup.done ? 'today' : 'welcome';
   }
 
+  /* ---------- Body: one day's marks, kept on this phone only (localStorage "tdz-body") ----------
+     A day is the phone's own local date, so a new day starts at local midnight. Nothing here builds a
+     request: the marks are read and written only through the store handed in. */
+  var BODY_KEY = 'tdz-body';
+  var ZONES = [
+    { id: 'head', label: 'Head' }, { id: 'jaw', label: 'Jaw / teeth' }, { id: 'neck', label: 'Neck' },
+    { id: 'shoulder-l', label: 'Left shoulder' }, { id: 'shoulder-r', label: 'Right shoulder' },
+    { id: 'upper-back', label: 'Upper back' }, { id: 'lower-back', label: 'Lower back' },
+    { id: 'chest', label: 'Chest' }, { id: 'stomach', label: 'Stomach' }, { id: 'hips', label: 'Hips' },
+    { id: 'arm-l', label: 'Left arm' }, { id: 'arm-r', label: 'Right arm' },
+    { id: 'hand-l', label: 'Left hand' }, { id: 'hand-r', label: 'Right hand' },
+    { id: 'thigh-l', label: 'Left upper leg' }, { id: 'thigh-r', label: 'Right upper leg' },
+    { id: 'knee-l', label: 'Left knee' }, { id: 'knee-r', label: 'Right knee' },
+    { id: 'shin-l', label: 'Left lower leg' }, { id: 'shin-r', label: 'Right lower leg' },
+    { id: 'foot-l', label: 'Left foot' }, { id: 'foot-r', label: 'Right foot' }
+  ];
+  /* The ready-made chips are general on purpose: anything that is one person's own is added on the phone
+     with "+ Add my own" and kept there (b.custom), never in this file. */
+  var SYMPTOMS = [
+    { id: 'neck', label: 'Neck pain' }, { id: 'spasms', label: 'Spasms' }, { id: 'tight', label: 'Tightness' },
+    { id: 'numb', label: 'Numbness or tingling' }, { id: 'coord', label: 'Coordination off' },
+    { id: 'teeth', label: 'Teeth chattering' }, { id: 'phlegm', label: 'Phlegm or coughing' },
+    { id: 'headache', label: 'Headache' }, { id: 'sleep', label: 'Bad sleep' }, { id: 'vision', label: 'Vision worse' }
+  ];
+  var HELPED = [
+    { id: 'relaxed', label: 'Relaxed on purpose' }, { id: 'rest', label: 'Rest' }, { id: 'meds', label: 'Medication' },
+    { id: 'cannabis', label: 'Cannabis' }, { id: 'food', label: 'Changed what I ate' }
+  ];
+  var CUSTOM_MAX = 40, CUSTOM_ID = /^c-[a-z0-9]{4,24}$/;
+  var KINDS = { spots: ZONES, sym: SYMPTOMS, help: HELPED };
+  var DAY_RE = /^\d{4}-\d\d-\d\d$/;
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  /* The phone's local date, "2026-12-13". */
+  function dayKey(d) { d = d || new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  /* Noon, so a daylight-saving change never moves a day. */
+  function keyDate(k) { var p = String(k).split('-'); return new Date(+p[0], +p[1] - 1, +p[2], 12); }
+  function addDays(k, n) { var d = keyDate(k); d.setDate(d.getDate() + n); return dayKey(d); }
+  /* Every item of a kind: the ready-made ones, then his own (a removed one of his own still counts in history). */
+  function items(b, kind) {
+    var own = kind !== 'spots' && b && b.custom && b.custom[kind] || [];
+    return (KINDS[kind] || []).concat(own);
+  }
+  /* The chips to show: his own removed ones are left out. */
+  function chips(b, kind) { return items(b, kind).filter(function (x) { return !x.gone; }); }
+  function known(kind, id, b) { return items(b, kind).some(function (x) { return x.id === id; }); }
+  function labelOf(kind, id, b) { var x = items(b, kind).filter(function (z) { return z.id === id; })[0]; return x ? x.label : ''; }
+
+  function blankBody() { return { v: 1, days: {}, custom: { sym: [], help: [] } }; }
+  function cleanList(kind, list, b) {
+    var out = [];
+    (Array.isArray(list) ? list : []).forEach(function (id) { if (known(kind, id, b) && out.indexOf(id) < 0) out.push(id); });
+    return out;
+  }
+  function cleanLabel(words) { return String(words == null ? '' : words).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, CUSTOM_MAX); }
+  function newId() { return 'c-' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36); }
+  /* "+ Add my own": typed once, kept on this phone. The same words again bring back the same chip. Answers its id, or ''. */
+  function addCustom(b, kind, words) {
+    if (kind !== 'sym' && kind !== 'help') return '';
+    var label = cleanLabel(words);
+    if (!label) return '';
+    var low = label.toLowerCase();
+    var same = items(b, kind).filter(function (x) { return x.label.toLowerCase() === low; })[0];
+    if (same) { if (same.gone) delete same.gone; return same.id; }
+    var id = newId();
+    while (known(kind, id, b)) id = newId();
+    b.custom[kind].push({ id: id, label: label });
+    return id;
+  }
+  /* Taken off the buttons. Days already marked with it stay in history, under its words. */
+  function removeCustom(b, kind, id) {
+    var x = (b.custom[kind] || []).filter(function (z) { return z.id === id; })[0];
+    if (!x) return false;
+    x.gone = true;
+    return true;
+  }
+  function customList(b) {
+    var out = [];
+    ['sym', 'help'].forEach(function (kind) { b.custom[kind].forEach(function (x) { if (!x.gone) out.push({ kind: kind, id: x.id, label: x.label }); }); });
+    return out;
+  }
+  function loadBody(store) {
+    var b = blankBody();
+    try {
+      var s = JSON.parse(store.getItem(BODY_KEY) || 'null');
+      if (!s || typeof s !== 'object' || !s.days || typeof s.days !== 'object') return b;
+      ['sym', 'help'].forEach(function (kind) {
+        var list = s.custom && Array.isArray(s.custom[kind]) ? s.custom[kind] : [];
+        list.forEach(function (x) {
+          var label = x && cleanLabel(x.label);
+          if (!x || !CUSTOM_ID.test(String(x.id)) || !label || known(kind, x.id, b)) return;
+          b.custom[kind].push(x.gone === true ? { id: x.id, label: label, gone: true } : { id: x.id, label: label });
+        });
+      });
+      Object.keys(s.days).forEach(function (k) {
+        var d = s.days[k];
+        if (!DAY_RE.test(k) || !d || typeof d !== 'object') return;
+        var day = { rough: d.rough === true, spots: cleanList('spots', d.spots, b), sym: cleanList('sym', d.sym, b), help: cleanList('help', d.help, b) };
+        if (day.rough || day.spots.length || day.sym.length || day.help.length) b.days[k] = day;
+      });
+    } catch (e) { /* unreadable: start empty */ }
+    return b;
+  }
+  function saveBody(store, b) { try { store.setItem(BODY_KEY, JSON.stringify(b)); } catch (e) { /* private mode: kept until the app closes */ } }
+  function deleteBody(store) { try { store.removeItem(BODY_KEY); } catch (e) { /* ignore */ } }
+
+  function dayOf(b, k) {
+    var d = b.days[k];
+    return { rough: !!(d && d.rough), spots: d ? d.spots.slice() : [], sym: d ? d.sym.slice() : [], help: d ? d.help.slice() : [] };
+  }
+  function slot(b, k) { return b.days[k] || (b.days[k] = { rough: false, spots: [], sym: [], help: [] }); }
+  function tidy(b, k) { var d = b.days[k]; if (d && !d.rough && !d.spots.length && !d.sym.length && !d.help.length) delete b.days[k]; }
+  /* Tap once: marked. Tap again: cleared. Answers whether it is now marked. */
+  function toggleMark(b, k, kind, id) {
+    if (!known(kind, id, b) || !DAY_RE.test(k)) return false;
+    var d = slot(b, k), i = d[kind].indexOf(id);
+    if (i < 0) d[kind].push(id); else d[kind].splice(i, 1);
+    tidy(b, k);
+    return i < 0;
+  }
+  function toggleRough(b, k) {
+    if (!DAY_RE.test(k)) return false;
+    var d = slot(b, k); d.rough = !d.rough;
+    var on = d.rough; tidy(b, k);
+    return on;
+  }
+  /* Marks on a day: spots and symptoms (what helped is not a mark). */
+  function markCount(b, k) { var d = b.days[k]; return d ? d.spots.length + d.sym.length : 0; }
+  function dotSize(n) { return n <= 0 ? 0 : n <= 2 ? 1 : n <= 5 ? 2 : 3; }
+
+  function ranked(b, kind, counts) {
+    return items(b, kind).filter(function (x) { return counts[x.id] > 0; })
+      .map(function (x, i) { return { id: x.id, label: x.label, n: counts[x.id], i: i }; })
+      .sort(function (a, c) { return c.n - a.n || a.i - c.i; })
+      .map(function (x) { return { id: x.id, label: x.label, n: x.n }; });
+  }
+  /* The last `days` days up to and including `endKey`: how many days each thing was marked. */
+  function tally(b, endKey, days) {
+    var c = { spots: {}, sym: {}, help: {} }, rough = 0, marked = 0;
+    for (var i = 0; i < days; i++) {
+      var d = b.days[addDays(endKey, -i)];
+      if (!d) continue;
+      if (d.rough) rough++;
+      if (d.spots.length || d.sym.length) marked++;
+      ['spots', 'sym', 'help'].forEach(function (kind) { d[kind].forEach(function (id) { c[kind][id] = (c[kind][id] || 0) + 1; }); });
+    }
+    var spots = ranked(b, 'spots', c.spots);
+    return { from: addDays(endKey, -(days - 1)), to: endKey, days: days, rough: rough, marked: marked,
+      spots: spots, sym: ranked(b, 'sym', c.sym), help: ranked(b, 'help', c.help), spotCounts: c.spots, max: spots.length ? spots[0].n : 0 };
+  }
+
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  /* One month for the calendar strip: blank cells before the 1st, then one cell a day. */
+  function monthCells(b, year, month, todayK) {
+    var first = new Date(year, month, 1, 12), n = new Date(year, month + 1, 0, 12).getDate(), cells = [];
+    for (var i = 0; i < first.getDay(); i++) cells.push(null);
+    for (var day = 1; day <= n; day++) {
+      var k = year + '-' + pad2(month + 1) + '-' + pad2(day), m = markCount(b, k);
+      cells.push({ day: day, key: k, marks: m, size: dotSize(m), rough: dayOf(b, k).rough, today: k === todayK, future: k > todayK });
+    }
+    return { title: MONTHS[month] + ' ' + year, cells: cells };
+  }
+  function dateWords(k, withYear) {
+    var p = String(k).split('-');
+    return MONTHS[+p[1] - 1] + ' ' + (+p[2]) + (withYear ? ', ' + p[0] : '');
+  }
+  function rangeWords(from, to) {
+    var sameYear = from.slice(0, 4) === to.slice(0, 4);
+    return dateWords(from, !sameYear) + ' to ' + dateWords(to, true);
+  }
+
+  /* The body picture: plain outlines, one shape per spot. The front is drawn as if facing him (his right is on
+     the left of the screen); the back as if standing behind him. Same spot, same mark, on both views. */
+  function rr(x, y, w, h, r) {
+    return 'M' + (x + r) + ' ' + y + 'H' + (x + w - r) + 'Q' + (x + w) + ' ' + y + ' ' + (x + w) + ' ' + (y + r) + 'V' + (y + h - r) +
+      'Q' + (x + w) + ' ' + (y + h) + ' ' + (x + w - r) + ' ' + (y + h) + 'H' + (x + r) + 'Q' + x + ' ' + (y + h) + ' ' + x + ' ' + (y + h - r) +
+      'V' + (y + r) + 'Q' + x + ' ' + y + ' ' + (x + r) + ' ' + y + 'Z';
+  }
+  function box(id, x, y, w, h, r) { return { id: id, d: rr(x, y, w, h, r), cx: x + w / 2, cy: y + h / 2 }; }
+  var DOME = 'M110 2C134 2 146 18 146 40V48H74V40C74 18 86 2 110 2Z';
+  var JAW = 'M74 48H146C146 66 132 84 110 84C88 84 74 66 74 48Z';
+  var HEAD = 'M110 2C134 2 146 18 146 40V48C146 66 132 84 110 84C88 84 74 66 74 48V40C74 18 86 2 110 2Z';
+  var TORSO_TOP = 'M86 118H134V160H146V200H74V160H86Z';
+  /* side: 'near' is the left of the screen. */
+  function limbs(near, far) {
+    return [
+      box('shoulder-' + near, 36, 118, 50, 42, 16), box('shoulder-' + far, 134, 118, 50, 42, 16),
+      box('arm-' + near, 36, 160, 36, 104, 12), box('arm-' + far, 148, 160, 36, 104, 12),
+      box('hand-' + near, 24, 266, 42, 42, 16), box('hand-' + far, 154, 266, 42, 42, 16),
+      box('thigh-' + near, 70, 302, 38, 62, 10), box('thigh-' + far, 112, 302, 38, 62, 10),
+      box('knee-' + near, 70, 364, 38, 36, 14), box('knee-' + far, 112, 364, 38, 36, 14),
+      box('shin-' + near, 71, 400, 36, 46, 10), box('shin-' + far, 113, 400, 36, 46, 10),
+      box('foot-' + near, 58, 446, 50, 36, 12), box('foot-' + far, 112, 446, 50, 36, 12)
+    ];
+  }
+  var FIGURE = {
+    /* The drawing spans x 14 to 206; a narrow viewBox makes every spot bigger on the phone. */
+    x0: 14, width: 192, height: 486,
+    front: [{ id: 'head', d: DOME, cx: 110, cy: 28 }, { id: 'jaw', d: JAW, cx: 110, cy: 64 }, box('neck', 92, 84, 36, 34, 6),
+      { id: 'chest', d: TORSO_TOP, cx: 110, cy: 168 }, box('stomach', 74, 200, 72, 62, 8), box('hips', 68, 262, 84, 40, 10)].concat(limbs('r', 'l')),
+    back: [{ id: 'head', d: HEAD, cx: 110, cy: 44 }, box('neck', 92, 84, 36, 34, 6),
+      { id: 'upper-back', d: TORSO_TOP, cx: 110, cy: 168 }, box('lower-back', 74, 200, 72, 62, 8), box('hips', 68, 262, 84, 40, 10)].concat(limbs('l', 'r')),
+    /* Which of his sides is on the left of the screen. */
+    nearSide: { front: 'Right', back: 'Left' }
+  };
+  /* Shading on the doctor page: 0 for never, then five steps up to the most-marked spot. */
+  function shade(n, max) { return n > 0 && max > 0 ? Math.max(1, Math.ceil((n / max) * 5)) : 0; }
+
+  var Body = {
+    KEY: BODY_KEY, ZONES: ZONES, SYMPTOMS: SYMPTOMS, HELPED: HELPED, FIGURE: FIGURE,
+    dayKey: dayKey, addDays: addDays, labelOf: labelOf, chips: chips, addCustom: addCustom, removeCustom: removeCustom, customList: customList, CUSTOM_MAX: CUSTOM_MAX, blank: blankBody, load: loadBody, save: saveBody, erase: deleteBody,
+    dayOf: dayOf, toggleMark: toggleMark, toggleRough: toggleRough, markCount: markCount, dotSize: dotSize, tally: tally,
+    monthCells: monthCells, dateWords: dateWords, rangeWords: rangeWords, shade: shade
+  };
+
   root.TDZ = {
     NORMAL: NORMAL, KEY: KEY, STEPS: STEPS,
     greeting: greeting, hello: hello, weatherWord: weatherWord, forecastUrl: forecastUrl, geocodeUrl: geocodeUrl,
     townFromPlace: townFromPlace, townFromPosition: townFromPosition, distanceKm: distanceKm, nearNormal: nearNormal,
     readWeather: readWeather, dayName: dayName, blankSetup: blankSetup, loadSetup: loadSetup, saveSetup: saveSetup,
-    setResume: setResume, takeResume: takeResume, progress: progress, firstScreen: firstScreen
+    setResume: setResume, takeResume: takeResume, progress: progress, firstScreen: firstScreen,
+    Body: Body
   };
 })(typeof self !== 'undefined' ? self : this);
