@@ -17,7 +17,7 @@
 @media (prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#1a1f27;--fg:#eef0f3;--dim:#a9afba;--line:#2b313b;--accent:#7fb0ee;--accent-fg:#0f1218;--soft:#22324a;--warn:#f0a35c;--warn-bg:#3a2717;--ok:#86c79a;--ok-bg:#17301f}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.55 Inter,system-ui,-apple-system,sans-serif}
+body{margin:0;background:var(--bg);color:var(--fg);font:20px/1.55 Inter,system-ui,-apple-system,sans-serif}
 a{color:var(--accent)}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px 64px}
 header{padding:40px 0 8px}
@@ -32,7 +32,11 @@ h3{font-size:19px;margin:18px 0 6px}
 .short{font-weight:700;margin:0 0 10px}
 ol.steps{margin:0;padding-left:24px}ol.steps li{margin:0 0 8px}
 ul{margin:0;padding-left:22px}ul li{margin:0 0 6px}
-.note{color:var(--dim);font-size:16px}
+.note{color:var(--dim);font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:68px;padding:0 24px;border-radius:18px;background:var(--accent);color:var(--accent-fg);font:900 22px Inter,system-ui,sans-serif;text-decoration:none;width:100%;max-width:560px;border:none;cursor:pointer}
+.btn.p{background:var(--accent);color:var(--accent-fg)}.btn.s{background:var(--soft);color:var(--accent);border:none}
+a,li,p{overflow-wrap:anywhere}
+nav.toc a{display:inline-block;padding:4px 0}
 .top{display:inline-block;margin-top:12px;font-size:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
 </style>
@@ -48,7 +52,7 @@ ul{margin:0;padding-left:22px}ul li{margin:0 0 6px}
 <nav class="toc" aria-label="Help topics" id="topics">
   <ol>
     <li><a href="#what">What TruDaze is, and when it opens</a></li>
-    <li><a href="#add">Optional: put a TruDaze icon on your phone</a></li>
+    <li><a href="#add">Put TruDaze on your phone</a></li>
     <li><a href="#remove">Remove TruDaze from your phone</a></li>
     <li><a href="#list">The &ldquo;Get it first&rdquo; list</a></li>
     <li><a href="#safety">Your privacy and safety</a></li>
@@ -71,20 +75,26 @@ ul{margin:0;padding-left:22px}ul li{margin:0 0 6px}
 </section>
 
 <section id="add">
-  <h2>2. Optional: put a TruDaze icon on your phone</h2>
-  <p class="short">You don&rsquo;t need to install anything. TruDaze opens from a link: tap it and you&rsquo;re in. If you&rsquo;d also like an icon on your home screen, here&rsquo;s how.</p>
-  <h3>iPhone (Safari)</h3>
+  <h2>2. Put TruDaze on your phone</h2>
+  <p class="short">You don&rsquo;t have to. TruDaze opens from a link. If you&rsquo;d like an icon on your home screen, the big button shows you every step, one at a time, with an arrow at the spot to tap.</p>
+  <p><a class="btn" id="install" href="#add-iphone" role="button">Show me, step by step</a></p>
+  <p class="note">Nothing comes from an app store. It asks for no permissions and saves nothing on your phone.</p>
+  <h3 id="add-iphone">iPhone (Safari)</h3>
   <ol class="steps">
-    <li>Open <b>trudaze.com</b> in Safari.</li>
-    <li>Tap <b>&#8801;</b> (three lines, at the bottom next to trudaze.com), then tap only <b>Share</b> (a square with an arrow). Skip everything else in that menu, such as a password app. <span class="note">Older iPhone: tap the <b>Share</b> square with the arrow instead.</span></li>
-    <li>Scroll down and tap <b>Add to Home Screen</b>. <span class="note">Don&rsquo;t see it? Tap <b>More</b> first.</span></li>
-    <li>Tap <b>Add</b> (top right). If you see <b>Open as Web App</b>, leave it on (green). The TruDaze icon is on your home screen.</li>
+    <li>Open <b>trudaze.com</b> in <b>Safari</b>, the blue compass. <span class="note">In Chrome or another app? Copy the link, open Safari, and paste it there. Only Safari can add it on an iPhone.</span></li>
+    <li>Look at the <b>bottom</b> of the screen. Find the bar that says <b>trudaze.com</b>. <span class="note">Small? Tap it once and it gets bigger.</span></li>
+    <li>At the <b>left end</b> of that bar, tap the <b>three lines</b> (&#8801;).</li>
+    <li>A menu opens. Tap <b>Share</b>. Skip everything else.</li>
+    <li>Scroll down. Tap <b>Add to Home Screen</b>. <span class="note">Don&rsquo;t see it? Tap <b>More</b> first.</span></li>
+    <li>Tap <b>Add</b>, at the <b>top right</b>. If you see <b>Open as Web App</b>, leave it on.</li>
     <li><b>Can&rsquo;t find the icon?</b> It goes on the <b>last page</b> of your home screen. Or swipe down from the middle of your home screen and type <b>TruDaze</b>.</li>
   </ol>
+  <p class="note">Older iPhone, with the Share square already at the bottom of Safari: tap <b>Share</b>, then start at step 5.</p>
   <h3>Android (Chrome)</h3>
   <ol class="steps">
     <li>Open <b>trudaze.com</b> in Chrome.</li>
-    <li>Tap <b>Add TruDaze to your phone</b>, then <b>Install</b>. <span class="note">Or: tap the menu <b>&#8942;</b> (top right), then <b>Install app</b> or <b>Add to Home screen</b>.</span></li>
+    <li>Tap <b>Put TruDaze on your phone</b>, then <b>Install</b>.</li>
+    <li>No Install box? Tap the <b>three dots</b> (&#8942;, top right), then <b>Add to Home screen</b> or <b>Install app</b>, then <b>Install</b> or <b>Add</b>.</li>
   </ol>
   <a class="top" href="#topics">Back to topics</a>
 </section>
@@ -157,5 +167,6 @@ ul{margin:0;padding-left:22px}ul li{margin:0 0 6px}
   <a class="top" href="#topics">Back to topics</a>
 </section>
 </div>
+<script src="/install.js" defer></script>
 </body>
 </html>
