@@ -664,3 +664,19 @@ test('Round 4: lock with your face or fingerprint; nothing sent, no password', (
   assert.match(APP_JS, /\.slice\(0, 2\)/, 'never more than two');
   assert.match(APP_JS, /Date\.now\(\) - hiddenAt > 5 \* 60e3/, 'locks again after 5 minutes away');
 });
+
+test('Round 5: Body today is last on Today; medicines, monthly list, phone help, set it up for someone', () => {
+  const today = APP_HTML.slice(APP_HTML.indexOf('<section id="s-today"'), APP_HTML.indexOf('</section>', APP_HTML.indexOf('<section id="s-today"')));
+  assert.ok(today.indexOf('id="weather"') < today.indexOf('id="bodycard"'), 'the weather comes before Body today');
+  assert.ok(today.indexOf('id="local-box"') < today.indexOf('id="bodycard"'), 'Body today is the last card (GD, 2026-12-14)');
+  for (const id of ['s-meds', 's-bills', 's-phonehelp', 's-share']) assert.match(APP_HTML, new RegExp('id="' + id + '"'));
+  assert.match(APP_HTML, /Scam safety: five signs/);
+  assert.match(APP_JS, /'tdz-meds'/); assert.match(APP_JS, /'tdz-bills'/);
+  assert.match(APP_JS, /'Medicines I take'/, 'medicines print on the doctor page');
+  const round5 = APP_JS.slice(APP_JS.indexOf('Round 5 (GD, 2026-12-14)'), APP_JS.indexOf('Settings: delete the body history'));
+  assert.doesNotMatch(round5, /fetch\(|getJson\(|post\(/, 'medicines and the monthly list never leave the phone');
+  const x = B.copyExtras(B.copyText(B.blank(), DAY, { meds: [{ name: 'A', dose: '1', when: 'am' }], bills: [{ name: 'Phone', amount: 40, day: 3 }] }));
+  assert.equal(JSON.stringify(x), JSON.stringify({ meds: [{ name: 'A', dose: '1', when: 'am' }], bills: [{ name: 'Phone', amount: 40, day: 3 }] }), 'medicines and the monthly list go into the copy');
+  assert.equal(JSON.stringify(B.copyExtras('{"meds":[{"name":""},{"x":1}],"bills":[{"name":"B","amount":-4,"day":99}]}')), JSON.stringify({ meds: [], bills: [{ name: 'B', amount: 0, day: 0 }] }));
+  assert.match(APP_JS, /setItem\('tdz-local'/, 'town events are kept for no-signal days, with their time');
+});
