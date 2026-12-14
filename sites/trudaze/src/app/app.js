@@ -313,6 +313,7 @@
      Every mark is kept on this phone only (T.Body, localStorage "tdz-body"). No line below builds a request. */
   var B = T.Body;
   var bodyMarks = B.load(store);
+  if (bodyMarks.moved) B.save(store, bodyMarks);   /* the one-time move of old ready-made chips, kept */
   var bodyView = 'front';
   var histRange = 30;
   var histMonth = null;   /* [year, month] shown in the calendar strip */
@@ -502,6 +503,7 @@
     box.appendChild(countList('Where, most', tl.spots));
     box.appendChild(countList('What was there, most', tl.sym));
     box.appendChild(countList('What helped', tl.help));
+    copyLine();
   }
   $('month-back').addEventListener('click', function () {
     histMonth = histMonth[1] === 0 ? [histMonth[0] - 1, 11] : [histMonth[0], histMonth[1] - 1]; renderHistory();
@@ -555,6 +557,45 @@
     if (current === 'history') renderHistory();
     if (current === 'doctor') renderDoctor();
   }
+
+
+  /* ---------- Keep a copy (GD, 2026-12-14: "a backup of my marks") ----------
+     The copy is a small file he sends where he likes (Files, AirDrop, mail to himself). TruDaze never sees it. */
+  var COPY_AT = 'tdz-body-copy';
+  function copyLine() {
+    var at = null; try { at = store.getItem(COPY_AT); } catch (e) { /* ignore */ }
+    var has = Object.keys(bodyMarks.days).length > 0;
+    $('copy-when').textContent = at ? 'Last copy saved ' + B.dateWords(at, true) + '.'
+      : has ? 'No copy saved yet. Save one now, so your marks are safe.' : 'Nothing to save yet.';
+  }
+  function copySaved(k) { try { store.setItem(COPY_AT, k); } catch (e) { /* ignore */ } copyLine(); note('Copy saved. Keep it in Files, or email it to yourself.'); }
+  $('copy-save').addEventListener('click', function () {
+    var k = B.dayKey(), text = B.copyText(bodyMarks, k), name = B.copyName(k), file = null;
+    function download() {
+      var url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+      var a = el('a', { href: url, download: name }); document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1000);
+      copySaved(k);
+    }
+    try { file = new File([text], name, { type: 'application/json' }); } catch (e) { file = null; }
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: name }).then(function () { copySaved(k); })
+        .catch(function (e) { if (!e || e.name !== 'AbortError') download(); });
+      return;
+    }
+    download();
+  });
+  $('copy-back').addEventListener('click', function () { $('copy-file').click(); });
+  $('copy-file').addEventListener('change', function () {
+    var f = this.files && this.files[0]; this.value = '';
+    if (!f) return;
+    f.text().then(function (text) {
+      var n = B.mergeCopy(bodyMarks, text);
+      if (n < 0) { note('That file is not a TruDaze copy. Nothing was changed.', true); return; }
+      B.save(store, bodyMarks); renderHistory();
+      note('Brought back ' + n + (n === 1 ? ' day' : ' days') + '. Nothing already on this phone was changed.');
+    }).catch(function () { note('That file could not be read. Nothing was changed.', true); });
+  });
 
   /* Settings: delete the body history. */
   $('ask-body-delete').addEventListener('click', function () { note(''); show('body-confirm'); });
@@ -621,4 +662,6 @@
   refresh().then(function () {
     if (justConnected && msAccount()) { setup.calendar = 'connected'; setup.email = 'connected'; save(); }
   });
+  /* Works with no signal: the service worker keeps the app's own files (never anything personal). */
+  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('/sw.js'); } catch (e) { /* ignore */ } }
 })();

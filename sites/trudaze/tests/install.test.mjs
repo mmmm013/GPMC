@@ -53,11 +53,13 @@ test('in Chrome or another browser on iPhone, the guide says to open Safari, wit
   assert.match(js, /clipboard\.writeText/);
 });
 
-test('the guide keeps the promises: no permissions, nothing stored, nothing from an app store', () => {
+test('the guide keeps the promises: no permissions, nothing stored by the guide, nothing from an app store', () => {
   for (const bad of [/localStorage/, /sessionStorage/, /document\.cookie/, /indexedDB/, /getUserMedia/, /Notification/, /geolocation/, /apps\.apple\.com/, /play\.google\.com/, /itms-/]) {
     assert.doesNotMatch(js, bad, String(bad));
   }
-  assert.match(js, /Nothing from an app store\. No permissions\. Nothing saved on your phone\./);
+  assert.match(js, /Nothing from an app store\. No permissions\. Your marks stay on your phone only\./);
+  assert.match(js, /Removing it deletes your body marks, so save a copy first/);
+  assert.match(js, /if \(installed\) \{.*location\.replace\('\/app\/'\)/, 'an old icon that opens the home page goes straight into the app');
   assert.match(js, /Changed your mind\?/);
 });
 

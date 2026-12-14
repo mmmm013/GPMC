@@ -59,7 +59,7 @@ A2. "For the weather, TruDaze asks Open-Meteo, a free weather service, about the
 A3. "Your email and calendar are read only while this screen is open. They are never saved." — proof: tests/app.test.mjs › A3 only a sealed key per account is stored, never mail or calendar
 A4. "TruDaze only reads. It cannot send, change or delete your email or calendar." — proof: tests/app.test.mjs › A4 Microsoft is asked for read-only permission and nothing can send
 A5. "Your body marks stay on this phone. They are never sent anywhere." — proof: tests/app.test.mjs › A5 the body marks are kept on the phone and never go into a request; tests/app.test.mjs › A5 his own chip words never leave the phone; tests/body-browser.test.mjs › A5 in a real browser, marking the body sends nothing that carries a mark
-A6. "This deletes every body mark and your own buttons kept on this phone, for good. It can't be undone." — proof: tests/app.test.mjs › A6 deleting the body history leaves nothing
+A6. "This deletes every body mark and your own buttons kept on this phone, for good. It can't be undone, unless you saved a copy first (History, then Save a copy of my marks)." — proof: tests/app.test.mjs › A6 deleting the body history leaves nothing
 
 What these tests cannot prove, for the app:
 
