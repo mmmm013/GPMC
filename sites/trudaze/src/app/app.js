@@ -776,7 +776,17 @@
      face or fingerprint; TruDaze only learns "yes". Nothing is sent anywhere: the passkey's id stays on this phone, and
      unlocking is checked here. It locks the screen; the marks themselves are in the phone's own storage. */
   var LOCK_KEY = 'tdz-lock';
-  function lockId() { try { return store.getItem(LOCK_KEY) || ''; } catch (e) { return ''; } }
+  /* Up to two passkeys (GD, 2026-12-14: "One is primary, whichever they want, and one is backup, whichever they want").
+     Kept on this phone as [{ id, name, role: 'primary' | 'backup' }]. The phone decides face or fingerprint; a backup can
+     be this device or a security key / another phone. Older single-key locks are read as the primary. */
+  function locks() {
+    var raw = ''; try { raw = store.getItem(LOCK_KEY) || ''; } catch (e) { return []; }
+    if (!raw) return [];
+    if (raw.charAt(0) !== '[') return [{ id: raw, name: 'This phone', role: 'primary', kind: 'platform' }];
+    try { return JSON.parse(raw).filter(function (k) { return k && k.id; }).slice(0, 2); } catch (e) { return []; }
+  }
+  function saveLocks(list) { try { if (list.length) store.setItem(LOCK_KEY, JSON.stringify(list)); else store.removeItem(LOCK_KEY); } catch (e) { /* ignore */ } }
+  function lockId() { return locks().length ? 'on' : ''; }
   function b64(buf) { var s = ''; new Uint8Array(buf).forEach(function (x) { s += String.fromCharCode(x); }); return btoa(s); }
   function unb64(t) { var s = atob(t), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
   function rand(n) { var u = new Uint8Array(n); crypto.getRandomValues(u); return u; }
@@ -784,30 +794,60 @@
     if (!window.PublicKeyCredential || !PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) return Promise.resolve(false);
     return PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(function () { return false; });
   }
+  /* The primary is offered first; the phone uses whichever of the two it can. */
   function askFace() {
-    return navigator.credentials.get({ publicKey: { challenge: rand(32), allowCredentials: [{ type: 'public-key', id: unb64(lockId()) }], userVerification: 'required', timeout: 60000 } });
+    var list = locks().sort(function (x, y) { return (x.role === 'primary' ? 0 : 1) - (y.role === 'primary' ? 0 : 1); });
+    return navigator.credentials.get({ publicKey: { challenge: rand(32), allowCredentials: list.map(function (k) { return { type: 'public-key', id: unb64(k.id) }; }), userVerification: 'required', timeout: 60000 } });
   }
-  function renderLock() {
-    canLock().then(function (ok) {
-      $('lock-box').hidden = !ok && !lockId();
-      var on = !!lockId();
-      $('lock-state').textContent = on ? 'On. TruDaze opens only with your face or fingerprint.' : 'Off. Turn it on, and TruDaze opens only with your face or fingerprint. No password, ever.';
-      $('lock-on').hidden = on; $('lock-off').hidden = !on;
-    });
-  }
-  $('lock-on').addEventListener('click', function () {
-    navigator.credentials.create({ publicKey: {
+  function makeKey(where) {
+    return navigator.credentials.create({ publicKey: {
       challenge: rand(32), rp: { name: 'TruDaze', id: location.hostname },
       user: { id: rand(16), name: 'TruDaze on this phone', displayName: 'TruDaze' },
       pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
-      authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' }, timeout: 60000
-    } }).then(function (c) {
-      try { store.setItem(LOCK_KEY, b64(c.rawId)); } catch (e) { /* ignore */ }
-      renderLock(); note('Locked. From now on, TruDaze opens with your face or fingerprint.');
-    }).catch(function () { note('The lock was not turned on. Nothing changed.', true); });
-  });
+      excludeCredentials: locks().map(function (k) { return { type: 'public-key', id: unb64(k.id) }; }),
+      authenticatorSelection: { authenticatorAttachment: where, userVerification: 'required', residentKey: 'preferred' }, timeout: 60000
+    } });
+  }
+  function renderLock() {
+    canLock().then(function (ok) {
+      var list = locks();
+      $('lock-box').hidden = !ok && !list.length;
+      $('lock-state').textContent = list.length ? 'On. TruDaze opens only with your face or fingerprint.' + (list.length < 2 ? ' Add a backup below.' : '') : 'Off. Turn it on, and TruDaze opens only with your face or fingerprint. No password, ever.';
+      $('lock-on').hidden = list.length > 0; $('lock-off').hidden = !list.length;
+      $('lock-add-backup').hidden = list.length !== 1;
+      /* This device already holds the first passkey: a second one here would be the same lock, so offer only another device. */
+      $('backup-here').hidden = list.some(function (k) { return k.kind !== 'cross-platform'; });
+      var ul = $('lock-keys'); ul.textContent = '';
+      list.forEach(function (k, i) {
+        var li = el('li', {}, [el('span', { class: 'who', text: (k.role === 'primary' ? 'Primary: ' : 'Backup: ') + k.name })]);
+        if (list.length === 2 && k.role !== 'primary') {
+          var up = el('button', { type: 'button', class: 'btn s', text: 'Make this the primary' });
+          up.addEventListener('click', function () { saveLocks(list.map(function (z, j) { return { id: z.id, name: z.name, kind: z.kind, role: j === i ? 'primary' : 'backup' }; })); renderLock(); note('Switched. ' + k.name + ' is now the primary.'); });
+          li.appendChild(up);
+        }
+        if (list.length === 2) {
+          var rm = el('button', { type: 'button', class: 'btn s', text: 'Remove' });
+          rm.addEventListener('click', function () {
+            askFace().then(function () { var rest = list.filter(function (z, j) { return j !== i; }); rest[0].role = 'primary'; saveLocks(rest); renderLock(); note('Removed. ' + rest[0].name + ' is the primary.'); })
+              .catch(function () { note('Not changed.', true); });
+          });
+          li.appendChild(rm);
+        }
+        ul.appendChild(li);
+      });
+    });
+  }
+  function addKey(where, role, name) {
+    makeKey(where).then(function (c) {
+      var list = locks(); list.push({ id: b64(c.rawId), name: name, role: role, kind: where }); saveLocks(list);
+      renderLock(); note(role === 'primary' ? 'Locked. From now on, TruDaze opens with your face or fingerprint. You can add a backup.' : 'Backup added: ' + name + '.');
+    }).catch(function () { note('Nothing was added. Nothing changed.', true); });
+  }
+  $('lock-on').addEventListener('click', function () { addKey('platform', 'primary', 'Face or fingerprint on this device'); });
+  $('backup-here').addEventListener('click', function () { addKey('platform', 'backup', 'This device (face or fingerprint)'); });
+  $('backup-key').addEventListener('click', function () { addKey('cross-platform', 'backup', 'Security key or another phone'); });
   $('lock-off').addEventListener('click', function () {
-    askFace().then(function () { try { store.removeItem(LOCK_KEY); } catch (e) { /* ignore */ } renderLock(); note('The lock is off.'); })
+    askFace().then(function () { saveLocks([]); renderLock(); note('The lock is off.'); })
       .catch(function () { note('Not changed. The lock stays on.', true); });
   });
   var lockedNext = null;

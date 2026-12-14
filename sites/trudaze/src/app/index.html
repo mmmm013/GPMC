@@ -279,7 +279,13 @@
     <div id="lock-box" hidden>
       <h2>Lock with your face or fingerprint</h2>
       <p class="small" id="lock-state"></p>
+      <ul id="lock-keys" class="accounts"></ul>
       <button type="button" class="btn p" id="lock-on">Lock TruDaze with Face ID</button>
+      <div id="lock-add-backup" hidden>
+        <p class="small">Add a backup, in case your primary isn&rsquo;t at hand:</p>
+        <button type="button" class="btn s" id="backup-here">Backup: this device (face or fingerprint)</button>
+        <button type="button" class="btn s" id="backup-key">Backup: a security key or another phone</button>
+      </div>
       <button type="button" class="btn s" id="lock-off" hidden>Turn off the lock</button>
     </div>
     <h2>What TruDaze may use</h2>
