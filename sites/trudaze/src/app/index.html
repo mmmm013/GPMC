@@ -42,6 +42,7 @@
     <p class="fact" data-promise>Your name stays on this phone. It is never sent anywhere.</p>
     <button type="button" class="btn p big" id="name-next">Next</button>
     <button type="button" class="btn s" data-go="welcome">Back</button>
+    <button type="button" class="btn s backday" data-go="today" hidden>Back to my day</button>
   </section>
 
   <section id="s-step2" class="screen" hidden>
@@ -59,6 +60,7 @@
     <p class="fact" data-promise>For the weather, TruDaze asks Open-Meteo, a free weather service, about the town you choose. Nothing else goes with it.</p>
     <button type="button" class="btn p big" data-go="step3">Next</button>
     <button type="button" class="btn s" data-go="step1">Back</button>
+    <button type="button" class="btn s backday" data-go="today" hidden>Back to my day</button>
   </section>
 
   <section id="s-step3" class="screen" hidden>
@@ -69,6 +71,7 @@
     <div class="connect" data-what="calendar"></div>
     <p class="fact" data-promise>TruDaze only reads. It cannot send, change or delete your email or calendar.</p>
     <button type="button" class="btn s" data-go="step2">Back</button>
+    <button type="button" class="btn s backday" data-go="today" hidden>Back to my day</button>
   </section>
 
   <section id="s-step4" class="screen" hidden>
@@ -79,6 +82,7 @@
     <div class="connect" data-what="email"></div>
     <p class="fact" data-promise>Your email and calendar are read only while this screen is open. They are never saved.</p>
     <button type="button" class="btn s" data-go="step3">Back</button>
+    <button type="button" class="btn s backday" data-go="today" hidden>Back to my day</button>
   </section>
 
   <section id="s-step5" class="screen" hidden>
@@ -88,6 +92,7 @@
     <p class="lede">Every time you open TruDaze, your day is right here: the weather, your calendar, and who needs you.</p>
     <button type="button" class="btn p big" id="finish">Show my day</button>
     <button type="button" class="btn s" data-go="step4">Back</button>
+    <button type="button" class="btn s backday" data-go="today" hidden>Back to my day</button>
   </section>
 
   <!-- ============ TODAY ============ -->
@@ -102,6 +107,11 @@
       <button type="button" class="btn p big" data-go="body">Mark where</button>
       <p class="marked" id="body-today" hidden></p>
       <button type="button" class="btn s" data-go="history">History</button>
+      <div id="copy-nudge" class="nudge" hidden>
+        <p class="small">It has been a while since you saved a copy of your marks.</p>
+        <button type="button" class="btn p" id="nudge-save">Save a copy now</button>
+        <button type="button" class="btn s" id="nudge-later">Not now</button>
+      </div>
     </div>
 
     <div class="card weather" id="weather" aria-live="polite">
@@ -139,8 +149,8 @@
     <h1 tabindex="-1">Mark where</h1>
     <p class="date" id="body-date"></p>
     <div class="seg" role="group" aria-label="Which side of the body">
-      <button type="button" class="btn s" id="view-front" aria-pressed="true">Front</button>
-      <button type="button" class="btn s" id="view-back" aria-pressed="false">Back</button>
+      <button type="button" class="btn s" id="view-front" aria-pressed="true">Front of body</button>
+      <button type="button" class="btn s" id="view-back" aria-pressed="false">Back of body</button>
     </div>
     <p class="small dim">Tap a spot. Tap again to clear.</p>
     <div class="figure" id="figure"></div>

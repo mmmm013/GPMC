@@ -52,6 +52,43 @@
     return 'https://geocoding-api.open-meteo.com/v1/search?count=4&language=en&format=json&name=' + encodeURIComponent(String(words || '').trim().slice(0, 80));
   }
 
+
+  /* A town typed however a person types it: "Normal Illinois", "Normal, IL", "normal il". The weather service matches
+     place names only, so the state is taken off the words and used to put that state's town first
+     (GD, 2026-12-14, Round 1). Answers the searches to try, in order. */
+  var STATES = { AL: 'Alabama', AK: 'Alaska', AZ: 'Arizona', AR: 'Arkansas', CA: 'California', CO: 'Colorado', CT: 'Connecticut',
+    DE: 'Delaware', FL: 'Florida', GA: 'Georgia', HI: 'Hawaii', ID: 'Idaho', IL: 'Illinois', IN: 'Indiana', IA: 'Iowa',
+    KS: 'Kansas', KY: 'Kentucky', LA: 'Louisiana', ME: 'Maine', MD: 'Maryland', MA: 'Massachusetts', MI: 'Michigan',
+    MN: 'Minnesota', MS: 'Mississippi', MO: 'Missouri', MT: 'Montana', NE: 'Nebraska', NV: 'Nevada', NH: 'New Hampshire',
+    NJ: 'New Jersey', NM: 'New Mexico', NY: 'New York', NC: 'North Carolina', ND: 'North Dakota', OH: 'Ohio', OK: 'Oklahoma',
+    OR: 'Oregon', PA: 'Pennsylvania', RI: 'Rhode Island', SC: 'South Carolina', SD: 'South Dakota', TN: 'Tennessee',
+    TX: 'Texas', UT: 'Utah', VT: 'Vermont', VA: 'Virginia', WA: 'Washington', WV: 'West Virginia', WI: 'Wisconsin', WY: 'Wyoming', DC: 'District of Columbia' };
+  function townTries(words) {
+    var w = String(words || '').replace(/[.]/g, ' ').replace(/\s+/g, ' ').trim();
+    var state = '', name = w;
+    var parts = w.split(',');
+    if (parts.length > 1) { name = parts[0].trim(); state = parts.slice(1).join(' ').trim(); }
+    else {
+      var lower = w.toLowerCase();
+      Object.keys(STATES).forEach(function (ab) {
+        var full = STATES[ab].toLowerCase();
+        if (!state && lower.length > full.length + 1 && lower.slice(-full.length - 1) === ' ' + full) { state = STATES[ab]; name = w.slice(0, -full.length - 1).trim(); }
+      });
+      var m = !state && w.match(/^(.+)\s([A-Za-z]{2})$/);
+      if (m && STATES[m[2].toUpperCase()]) { name = m[1].trim(); state = m[2]; }
+    }
+    if (state && STATES[state.toUpperCase()]) state = STATES[state.toUpperCase()];
+    var out = [{ name: name, state: state }];
+    if (name !== w) out.push({ name: w, state: '' });
+    var first = name.split(' ')[0];
+    if (first && first !== name) out.push({ name: first, state: state });
+    return out;
+  }
+  function preferState(list, state) {
+    if (!state) return list;
+    var s = state.toLowerCase();
+    return list.slice().sort(function (a, b) { return (String(b.admin1 || '').toLowerCase() === s) - (String(a.admin1 || '').toLowerCase() === s); });
+  }
   function townFromPlace(p) {
     var where = [p.name, p.admin1].filter(Boolean).join(', ');
     if (p.country_code && p.country_code !== 'US' && p.country) where += ', ' + p.country;
@@ -161,13 +198,6 @@
     { id: 'rest', label: 'Rest' }, { id: 'meds', label: 'Medicine' }, { id: 'moved', label: 'Moved or stretched' },
     { id: 'food', label: 'Food or drink' }, { id: 'quiet', label: 'Quiet time' }
   ];
-  /* ONE-TIME MOVE, to be deleted in the next release: the ready-made chips shipped on 2026-12-13 that are no longer
-     ready-made. A day already marked with one keeps its mark: the chip becomes one of his own, on his phone. */
-  var MOVED = {
-    sym: { neck: 'Neck pain', spasms: 'Spasms', tight: 'Tightness', numb: 'Numbness or tingling', coord: 'Coordination off',
-           teeth: 'Teeth chattering', phlegm: 'Phlegm or coughing', vision: 'Vision worse' },
-    help: { relaxed: 'Relaxed on purpose', cannabis: 'Cannabis' }
-  };
   var CUSTOM_MAX = 40, CUSTOM_ID = /^c-[a-z0-9]{4,24}$/;
   var KINDS = { spots: ZONES, sym: SYMPTOMS, help: HELPED };
   var DAY_RE = /^\d{4}-\d\d-\d\d$/;
@@ -234,19 +264,9 @@
           b.custom[kind].push(x.gone === true ? { id: x.id, label: label, gone: true } : { id: x.id, label: label });
         });
       });
-      var moved = {};
-      function carry(kind, list) {
-        return (Array.isArray(list) ? list : []).map(function (id) {
-          var words = MOVED[kind] && Object.prototype.hasOwnProperty.call(MOVED[kind], id) && !known(kind, id, b) ? MOVED[kind][id] : '';
-          if (!words) return id;
-          if (!moved[kind + ':' + id]) { moved[kind + ':' + id] = addCustom(b, kind, words); b.moved = true; }
-          return moved[kind + ':' + id];
-        });
-      }
       Object.keys(s.days).forEach(function (k) {
         var d = s.days[k];
         if (!DAY_RE.test(k) || !d || typeof d !== 'object') return;
-        d = { rough: d.rough, spots: d.spots, sym: carry('sym', d.sym), help: carry('help', d.help) };
         var day = { rough: d.rough === true, spots: cleanList('spots', d.spots, b), sym: cleanList('sym', d.sym, b), help: cleanList('help', d.help, b) };
         if (day.rough || day.spots.length || day.sym.length || day.help.length) b.days[k] = day;
       });
@@ -402,7 +422,7 @@
   root.TDZ = {
     NORMAL: NORMAL, KEY: KEY, STEPS: STEPS,
     greeting: greeting, hello: hello, weatherWord: weatherWord, forecastUrl: forecastUrl, geocodeUrl: geocodeUrl,
-    townFromPlace: townFromPlace, townFromPosition: townFromPosition, distanceKm: distanceKm, nearNormal: nearNormal,
+    townFromPlace: townFromPlace, townTries: townTries, preferState: preferState, townFromPosition: townFromPosition, distanceKm: distanceKm, nearNormal: nearNormal,
     readWeather: readWeather, dayName: dayName, blankSetup: blankSetup, loadSetup: loadSetup, saveSetup: saveSetup,
     setResume: setResume, takeResume: takeResume, progress: progress, firstScreen: firstScreen,
     Body: Body

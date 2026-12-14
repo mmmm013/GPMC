@@ -468,6 +468,7 @@ test('body: the picture has every spot, as a big tap target, front and back', ()
   assert.doesNotMatch(APP_HTML.slice(APP_HTML.indexOf('<main')) + APP_JS, /<img\b|\.png|\.jpg|\.svg['"]/i);
   assert.match(APP_JS, /createElementNS\(SVGNS/);
   // General labels only (GD, 2026-12-14): one person's own words are added on the phone, never shipped here.
+  assert.doesNotMatch(read('../src/app/lib.js'), /teeth chattering|phlegm|cannabis|coordination|spasm|tingling|vision worse/i, 'no one person\'s words in public code');
   assert.deepEqual(B.SYMPTOMS.map((x) => x.label), ['Pain', 'Stiffness', 'Tired', 'Headache', 'Dizzy', 'Bad sleep', 'Upset stomach', 'Restless']);
   assert.deepEqual(B.HELPED.map((x) => x.label), ['Rest', 'Medicine', 'Moved or stretched', 'Food or drink', 'Quiet time']);
 });
@@ -561,23 +562,6 @@ test('A5 his own chip words never leave the phone', async () => {
   assert.doesNotMatch(APP_HTML, /<form\b/);
 });
 
-test('body: marks made with the old ready-made chips are kept, as chips of his own', () => {
-  const st = { d: {}, getItem(k) { return this.d[k] ?? null; }, setItem(k, v) { this.d[k] = v; } };
-  st.setItem(B.KEY, JSON.stringify({ v: 1, days: { [DAY]: { rough: true, spots: ['neck'], sym: ['spasms', 'headache'], help: ['relaxed', 'rest'] } }, custom: { sym: [], help: [] } }));
-  const b = B.load(st);
-  assert.equal(b.moved, true);
-  const d = B.dayOf(b, DAY);
-  assert.equal(d.sym.length, 2); assert.ok(d.sym.includes('headache'));
-  const own = d.sym.find((id) => id !== 'headache');
-  assert.match(own, /^c-/); assert.equal(B.labelOf('sym', own, b), 'Spasms');
-  assert.equal(B.labelOf('help', d.help.find((id) => id !== 'rest'), b), 'Relaxed on purpose');
-  B.save(st, b);
-  const again = B.load(st);
-  assert.equal(again.moved, undefined, 'moved once, then kept');
-  assert.deepEqual(B.dayOf(again, DAY), d);
-  assert.doesNotMatch(st.d[B.KEY], /"moved"/);
-});
-
 test('body: a copy of the marks can be saved and brought back without losing anything', () => {
   const b = B.blank();
   B.toggleRough(b, DAY); B.toggleMark(b, DAY, 'spots', 'knee-l');
@@ -604,4 +588,39 @@ test('offline: the app registers a service worker that keeps only its own files,
   for (const f of ['/app/', '/app/app.js', '/app/lib.js', '/app/app.css']) assert.ok(sw.includes("'" + f + "'"), f);
   assert.match(sw, /indexOf\('\/api\/'\) === 0\) return/);
   assert.match(sw, /fetch\(r\)\.then[\s\S]*\.catch\(function \(\) \{ return caches\.match\(key\); \}\)/, 'network first, the kept copy only with no signal');
+});
+
+test('Round 1: a town is found however it is typed', () => {
+  const j = (x) => JSON.stringify(x);
+  assert.equal(j(T.townTries('Normal Illinois')[0]), j({ name: 'Normal', state: 'Illinois' }));
+  assert.equal(j(T.townTries('Normal, IL')[0]), j({ name: 'Normal', state: 'Illinois' }));
+  assert.equal(j(T.townTries('normal il')[0]), j({ name: 'normal', state: 'Illinois' }));
+  assert.equal(j(T.townTries('Peoria')), j([{ name: 'Peoria', state: '' }]));
+  assert.equal(j(T.preferState([{ admin1: 'Alabama' }, { admin1: 'Illinois' }], 'Illinois').map((x) => x.admin1)), j(['Illinois', 'Alabama']));
+});
+
+test('Round 1: no dead ends, no lost taps, Back stays in the app, one word one meaning', () => {
+  assert.equal((APP_HTML.match(/class="btn s backday" data-go="today" hidden>Back to my day</g) || []).length, 5, 'every setup step has Back to my day');
+  assert.match(APP_JS, /backs\[j\]\.hidden = !setup\.done/);
+  assert.match(APP_JS, /removing = null; held = false; show\(removeBack\)/, 'removing a chip never eats the next tap');
+  assert.match(APP_JS, /history\.pushState\(\{ s: name \}/);
+  assert.match(APP_JS, /addEventListener\('popstate'/);
+  assert.match(APP_HTML, />Front of body</); assert.match(APP_HTML, />Back of body</);
+  assert.doesNotMatch(APP_HTML, /id="view-back" aria-pressed="false">Back</);
+});
+
+test('Round 1: the weather row fits a narrow phone, and the copy reminder is gentle', () => {
+  const css = read('../src/app/app.css');
+  assert.match(css, /grid-template-columns:repeat\(3,minmax\(0,1fr\)\)/);
+  assert.match(APP_HTML, /id="copy-nudge" class="nudge" hidden/);
+  assert.match(APP_JS, /daysSince\(copyAt\) >= 7 && daysSince\(nudgeAt\) >= 7/, 'at most once a week, and never when a copy is recent');
+});
+
+test('Round 1: the pages promise only what works now', () => {
+  const home = read('../src/index.html'), help = read('../src/help/index.html');
+  assert.match(home, /<b>Working now:<\/b>/); assert.match(home, /<b>Coming when TruDaze opens:<\/b>/);
+  assert.doesNotMatch(home, /Say what you want done\. Nothing goes out until you say yes\.<\/p>/);
+  assert.doesNotMatch(help, /The icon asks for no permissions:<\/b> no contacts, photos, location/);
+  assert.match(help, /asks for your location only if you tap <b>Use where I am<\/b>/);
+  assert.doesNotMatch(help, /opening soon<\/b>\. Until then/);
 });

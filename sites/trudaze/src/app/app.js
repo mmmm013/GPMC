@@ -37,7 +37,14 @@
   }
   function save() { T.saveSetup(store, setup); }
 
-  function show(name) {
+  /* Each screen is a step in the phone's own history, so Android's Back button and a browser's Back stay inside
+     TruDaze (GD, 2026-12-14, Round 1). */
+  function show(name, fromHistory) {
+    if (!fromHistory) {
+      try { if (current) history.pushState({ s: name }, '', location.pathname); else history.replaceState({ s: name }, '', location.pathname); } catch (e) { /* ignore */ }
+    }
+    var backs = document.querySelectorAll('.backday');
+    for (var j = 0; j < backs.length; j++) backs[j].hidden = !setup.done;
     var screens = document.querySelectorAll('.screen');
     for (var i = 0; i < screens.length; i++) screens[i].hidden = screens[i].id !== 's-' + name;
     current = name;
@@ -157,8 +164,14 @@
     var box = $('town-choices'); box.textContent = '';
     if (!words) { note('Type a town first.', true); return; }
     note('');
-    getJson(T.geocodeUrl(words)).then(function (j) {
-      var list = (j && j.results) || [];
+    var tries = T.townTries(words);
+    function ask(i) {
+      return getJson(T.geocodeUrl(tries[i].name)).then(function (j) {
+        var found = T.preferState((j && j.results) || [], tries[i].state);
+        return found.length || i + 1 >= tries.length ? found : ask(i + 1);
+      });
+    }
+    ask(0).then(function (list) {
       if (!list.length) { note('No town by that name was found. Please try again.', true); return; }
       box.appendChild(el('p', { class: 'label', text: 'Tap your town:' }));
       list.forEach(function (p) {
@@ -209,7 +222,10 @@
     var strip = $('w-strip'); strip.textContent = '';
     w.next.forEach(function (d) {
       strip.appendChild(el('li', {}, [
-        el('span', { class: 'd', text: T.dayName(d.date) }),
+        el('span', { class: 'd', 'aria-label': T.dayName(d.date) }, [
+          el('span', { class: 'long', 'aria-hidden': 'true', text: T.dayName(d.date) }),
+          el('span', { class: 'short', 'aria-hidden': 'true', text: T.dayName(d.date).slice(0, 3) })
+        ]),
         el('span', { class: 'w', text: d.word }),
         el('span', { class: 'h', text: d.high + '°' }),
         el('span', { class: 'l', text: 'low ' + d.low + '°' })
@@ -298,7 +314,7 @@
   }
 
   function renderToday() {
-    tick(); renderBodyCard(); renderWeather(); renderCalendar(); renderNeeds(); renderLocal();
+    tick(); renderBodyCard(); renderNudge(); renderWeather(); renderCalendar(); renderNeeds(); renderLocal();
   }
 
   function refresh() {
@@ -313,7 +329,6 @@
      Every mark is kept on this phone only (T.Body, localStorage "tdz-body"). No line below builds a request. */
   var B = T.Body;
   var bodyMarks = B.load(store);
-  if (bodyMarks.moved) B.save(store, bodyMarks);   /* the one-time move of old ready-made chips, kept */
   var bodyView = 'front';
   var histRange = 30;
   var histMonth = null;   /* [year, month] shown in the calendar strip */
@@ -461,8 +476,9 @@
   });
   $('own-remove-yes').addEventListener('click', function () {
     if (removing) { B.removeCustom(bodyMarks, removing.kind, removing.id); keep(); }
-    removing = null; show(removeBack); note('Removed. Days already marked with it stay in History.');
+    removing = null; held = false; show(removeBack); note('Removed. Days already marked with it stay in History.');
   });
+  window.addEventListener('popstate', function (e) { if (e.state && e.state.s) { note(''); show(e.state.s, true); } });
   $('own-remove-no').addEventListener('click', function () { removing = null; held = false; show(removeBack); });
   $('view-front').addEventListener('click', function () { bodyView = 'front'; renderBody(); });
   $('view-back').addEventListener('click', function () { bodyView = 'back'; renderBody(); });
@@ -569,6 +585,19 @@
       : has ? 'No copy saved yet. Save one now, so your marks are safe.' : 'Nothing to save yet.';
   }
   function copySaved(k) { try { store.setItem(COPY_AT, k); } catch (e) { /* ignore */ } copyLine(); note('Copy saved. Keep it in Files, or email it to yourself.'); }
+
+  /* A gentle reminder on Today, at most once a week: only when there are marks and no copy in 7 days. */
+  var NUDGE_AT = 'tdz-copy-nudge';
+  function daysSince(k) { if (!k) return 9999; return Math.round((B.dayKey ? (new Date(B.dayKey()) - new Date(k)) : 0) / 86400000); }
+  function renderNudge() {
+    var copyAt = null, nudgeAt = null;
+    try { copyAt = store.getItem(COPY_AT); nudgeAt = store.getItem(NUDGE_AT); } catch (e) { /* ignore */ }
+    var days = Object.keys(bodyMarks.days);
+    var oldest = days.length ? days.sort()[0] : null;
+    $('copy-nudge').hidden = !(days.length && daysSince(oldest) >= 7 && daysSince(copyAt) >= 7 && daysSince(nudgeAt) >= 7);
+  }
+  $('nudge-save').addEventListener('click', function () { show('history'); var c = $('copy-box'); if (c && c.scrollIntoView) c.scrollIntoView(); });
+  $('nudge-later').addEventListener('click', function () { try { store.setItem(NUDGE_AT, B.dayKey()); } catch (e) { /* ignore */ } renderNudge(); });
   $('copy-save').addEventListener('click', function () {
     var k = B.dayKey(), text = B.copyText(bodyMarks, k), name = B.copyName(k), file = null;
     function download() {
