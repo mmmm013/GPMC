@@ -27,6 +27,14 @@
 <main id="main">
   <p id="note" class="note" role="status" hidden></p>
 
+  <!-- ============ LOCK (Face ID / Touch ID) ============ -->
+  <section id="s-lock" class="screen" hidden>
+    <h1 tabindex="-1">TruDaze is locked.</h1>
+    <p class="lede">Open it with your face or fingerprint. No password, ever.</p>
+    <button type="button" class="btn p big" id="unlock">Open TruDaze</button>
+    <p class="small dim">Your phone checks your face or fingerprint. TruDaze never sees it.</p>
+  </section>
+
   <!-- ============ SETUP ============ -->
   <section id="s-welcome" class="screen" hidden>
     <h1 tabindex="-1">Hi. I&rsquo;m TruDaze.</h1>
@@ -38,6 +46,7 @@
         <li>I don&rsquo;t copy your information, and I never sell or share it.</li>
         <li>I don&rsquo;t decide anything for you. You choose. I only show and remind.</li>
         <li>I use only what you allow, the way you want it done.</li>
+        <li>No password, ever. You can lock me with your face or fingerprint.</li>
       </ul>
     </div>
     <p class="lede">Let&rsquo;s set it up. Five short steps, one at a time.</p>
@@ -266,6 +275,12 @@
     <div id="own-box" hidden>
       <h2>Your own buttons</h2>
       <ul id="own-list" class="accounts"></ul>
+    </div>
+    <div id="lock-box" hidden>
+      <h2>Lock with your face or fingerprint</h2>
+      <p class="small" id="lock-state"></p>
+      <button type="button" class="btn p" id="lock-on">Lock TruDaze with Face ID</button>
+      <button type="button" class="btn s" id="lock-off" hidden>Turn off the lock</button>
     </div>
     <h2>What TruDaze may use</h2>
     <div class="allow" id="allow-settings"></div>
