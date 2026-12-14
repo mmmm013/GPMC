@@ -163,3 +163,8 @@ input[type=text]:focus{outline:none;border-color:var(--accent)}
 .nudge{margin-top:12px;padding:14px;border-radius:16px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
 .strip .short{display:none}
 @media (max-width:400px){.strip .long{display:none}.strip .short{display:inline}.strip .d{font-size:19px}}
+.aids{display:flex;flex-direction:column;gap:10px;margin:4px 0 8px}
+html.bigtext body{zoom:1.22}
+.month .day button{all:unset;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;min-height:44px;cursor:pointer;border-radius:12px}
+.month .day button:focus-visible{outline:3px solid var(--accent,#1d4f91)}
+.item a.more{font-weight:800;font-size:19px;padding:8px 0;display:inline-block}

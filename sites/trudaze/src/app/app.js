@@ -40,6 +40,8 @@
   /* Each screen is a step in the phone's own history, so Android's Back button and a browser's Back stay inside
      TruDaze (GD, 2026-12-14, Round 1). */
   function show(name, fromHistory) {
+    if (name !== 'body' && name !== 'own-remove') markDay = null;
+    if (window.speechSynthesis && speaking) { window.speechSynthesis.cancel(); speaking = false; $('read-day').textContent = 'Read my day to me'; }
     if (!fromHistory) {
       try { if (current) history.pushState({ s: name }, '', location.pathname); else history.replaceState({ s: name }, '', location.pathname); } catch (e) { /* ignore */ }
     }
@@ -231,7 +233,8 @@
         el('span', { class: 'l', text: 'low ' + d.low + '°' })
       ]));
     });
-    var at = new Date(weather.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    var atD = new Date(weather.at), at = atD.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    if (B.dayKey(atD) !== today()) at = atD.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) + ', ' + at;
     $('w-when').textContent = (weatherFailed ? 'From ' + at + '. No connection right now.' : 'Updated ' + at + '.') + ' Weather by Open-Meteo.';
   }
 
@@ -307,13 +310,15 @@
       ol.appendChild(el('li', { class: 'item' }, [
         el('p', { class: 'when', text: e.day + ', ' + e.time }),
         el('p', { class: 'what', text: e.title }),
-        e.where ? el('p', { class: 'where', text: e.where }) : null
+        e.where ? el('p', { class: 'where', text: e.where }) : null,
+        /^https:\/\/(www\.)?normalil\.gov\//.test(String(e.link || '')) ? el('a', { class: 'more', href: e.link, rel: 'noopener', target: '_blank', text: 'More about this' }) : null
       ]));
     });
     $('local-src').textContent = 'From ' + (local.source || 'the Town of Normal’s public calendar') + '.';
   }
 
   function renderToday() {
+    $('read-day').hidden = !('speechSynthesis' in window);
     tick(); renderBodyCard(); renderNudge(); renderWeather(); renderCalendar(); renderNeeds(); renderLocal();
   }
 
@@ -398,9 +403,14 @@
     return b;
   }
 
+  /* The day being marked: today, or an earlier day opened from History (GD, 2026-12-14, Round 2: mark a day you missed). */
+  var markDay = null;
+  function workDay() { return markDay || today(); }
   function renderBody() {
-    var k = today(), d = B.dayOf(bodyMarks, k);
-    $('body-date').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    var k = workDay(), d = B.dayOf(bodyMarks, k);
+    $('body-date').textContent = markDay ? 'Marking ' + B.dateWords(markDay, true) + ' (an earlier day)' : new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    $('body-rough').hidden = !markDay;
+    $('body-rough').setAttribute('aria-pressed', String(d.rough));
     $('view-front').setAttribute('aria-pressed', String(bodyView === 'front'));
     $('view-back').setAttribute('aria-pressed', String(bodyView === 'back'));
     var fig = $('figure'); fig.textContent = '';
@@ -413,7 +423,7 @@
     $('own-hint').hidden = !B.customList(bodyMarks).length;
   }
   function tapZone(z) {
-    B.toggleMark(bodyMarks, today(), 'spots', z.getAttribute('data-zone')); keep(); renderBody();
+    B.toggleMark(bodyMarks, workDay(), 'spots', z.getAttribute('data-zone')); keep(); renderBody();
     var again = document.querySelector('#figure [data-zone="' + z.getAttribute('data-zone') + '"]');
     if (again) again.focus({ preventScroll: true });
   }
@@ -429,7 +439,7 @@
     var c = e.target.closest ? e.target.closest('[data-kind]') : null;
     if (!c) return;
     if (held) { held = false; return; }  /* that was a long press, not a tap */
-    B.toggleMark(bodyMarks, today(), c.getAttribute('data-kind'), c.getAttribute('data-id')); keep(); renderBody();
+    B.toggleMark(bodyMarks, workDay(), c.getAttribute('data-kind'), c.getAttribute('data-id')); keep(); renderBody();
     var again = document.querySelector('[data-kind="' + c.getAttribute('data-kind') + '"][data-id="' + c.getAttribute('data-id') + '"]');
     if (again) again.focus({ preventScroll: true });
   }
@@ -506,10 +516,11 @@
     m.cells.forEach(function (c) {
       if (!c) { ol.appendChild(el('li', { class: 'blank', 'aria-hidden': 'true' })); return; }
       var words = B.dateWords(c.key) + ': ' + (c.marks ? c.marks + (c.marks === 1 ? ' mark' : ' marks') : 'no marks') + (c.rough ? ', rough day' : '');
-      ol.appendChild(el('li', { class: 'day' + (c.rough ? ' rough' : '') + (c.today ? ' now' : '') + (c.future ? ' later' : ''), 'aria-label': words }, [
-        el('span', { class: 'num', text: String(c.day) }),
-        el('span', { class: 'dot d' + c.size, 'aria-hidden': 'true' })
-      ]));
+      var inner = [el('span', { class: 'num', text: String(c.day) }), el('span', { class: 'dot d' + c.size, 'aria-hidden': 'true' })];
+      if (c.future) { ol.appendChild(el('li', { class: 'day later', 'aria-label': words }, inner)); return; }
+      var open = el('button', { type: 'button', 'aria-label': words + '. Tap to see or mark this day.' }, inner);
+      open.addEventListener('click', function () { markDay = c.today ? null : c.key; note(''); show('body'); });
+      ol.appendChild(el('li', { class: 'day' + (c.rough ? ' rough' : '') + (c.today ? ' now' : '') }, [open]));
     });
     $('range-30').setAttribute('aria-pressed', String(histRange === 30));
     $('range-90').setAttribute('aria-pressed', String(histRange === 90));
@@ -625,6 +636,48 @@
       note('Brought back ' + n + (n === 1 ? ' day' : ' days') + '. Nothing already on this phone was changed.');
     }).catch(function () { note('That file could not be read. Nothing was changed.', true); });
   });
+
+
+  /* ---------- Read my day to me (GD, 2026-12-14, Round 2: a showcase, made for double vision) ----------
+     The phone's own voice reads the day aloud. Nothing is sent anywhere; the words never leave the phone. */
+  var speaking = false;
+  function dayWords() {
+    var parts = [$('hello').textContent, $('date').textContent + '.'];
+    var d = B.dayOf(bodyMarks, today());
+    if (d.rough) parts.push('Today is marked a rough day.');
+    if (weather && weather.w && weather.town === setup.town.label) {
+      var w = weather.w;
+      parts.push('The weather in ' + setup.town.label + ': ' + w.now + ' degrees and ' + w.word + '. High ' + w.today.high + ', low ' + w.today.low + '.');
+      if (w.today.rain >= 30) parts.push('Chance of rain or snow, ' + w.today.rain + ' percent.');
+    }
+    var ev = (local && local.events || []).slice(0, 3);
+    if (ev.length && T.nearNormal(setup.town)) {
+      parts.push('In town this week:');
+      ev.forEach(function (e) { parts.push(e.title + ', ' + e.day + ' at ' + e.time + '.'); });
+    }
+    return parts.join(' ');
+  }
+  $('read-day').addEventListener('click', function () {
+    var S = window.speechSynthesis; if (!S) return;
+    if (speaking) { S.cancel(); speaking = false; this.textContent = 'Read my day to me'; return; }
+    var u = new SpeechSynthesisUtterance(dayWords()); u.rate = 0.9; u.lang = 'en-US';
+    var b = this; u.onend = u.onerror = function () { speaking = false; b.textContent = 'Read my day to me'; };
+    S.cancel(); S.speak(u); speaking = true; b.textContent = 'Stop reading';
+  });
+
+  /* ---------- Bigger text, kept on this phone ---------- */
+  function applyBig(on) {
+    document.documentElement.classList.toggle('bigtext', on);
+    $('big-text').setAttribute('aria-pressed', String(on));
+    $('big-text').textContent = on ? 'Normal text' : 'Bigger text';
+  }
+  var bigOn = false; try { bigOn = store.getItem('tdz-big') === '1'; } catch (e) { /* ignore */ }
+  applyBig(bigOn);
+  $('big-text').addEventListener('click', function () {
+    bigOn = !bigOn; try { store.setItem('tdz-big', bigOn ? '1' : '0'); } catch (e) { /* ignore */ } applyBig(bigOn);
+  });
+
+  $('body-rough').addEventListener('click', function () { if (!markDay) return; B.toggleRough(bodyMarks, markDay); keep(); renderBody(); });
 
   /* Settings: delete the body history. */
   $('ask-body-delete').addEventListener('click', function () { note(''); show('body-confirm'); });

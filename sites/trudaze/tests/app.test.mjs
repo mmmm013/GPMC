@@ -624,3 +624,16 @@ test('Round 1: the pages promise only what works now', () => {
   assert.match(help, /asks for your location only if you tap <b>Use where I am<\/b>/);
   assert.doesNotMatch(help, /opening soon<\/b>\. Until then/);
 });
+
+test('Round 2: read my day aloud, bigger text, past days, dated weather, event links', () => {
+  assert.match(APP_HTML, /id="read-day" hidden>Read my day to me</);
+  assert.match(APP_JS, /new SpeechSynthesisUtterance\(dayWords\(\)\)/);
+  assert.doesNotMatch(APP_JS.slice(APP_JS.indexOf('function dayWords'), APP_JS.indexOf('Bigger text, kept')), /fetch\(|getJson\(|post\(/, 'reading aloud sends nothing');
+  assert.match(APP_HTML, /id="big-text" aria-pressed="false">Bigger text</);
+  assert.match(APP_JS, /store\.setItem\('tdz-big'/);
+  assert.match(APP_JS, /function workDay\(\) \{ return markDay \|\| today\(\); \}/);
+  assert.match(APP_JS, /B\.toggleMark\(bodyMarks, workDay\(\), 'spots'/);
+  assert.match(APP_JS, /if \(name !== 'body' && name !== 'own-remove'\) markDay = null;/, 'leaving Mark where always goes back to today');
+  assert.match(APP_JS, /if \(B\.dayKey\(atD\) !== today\(\)\) at = /, 'an old forecast shows its date');
+  assert.match(APP_JS, /normalil\\\.gov/, 'only the Town of Normal\'s own links open');
+});

@@ -99,6 +99,10 @@
   <section id="s-today" class="screen" hidden>
     <h1 tabindex="-1" id="hello">Good day.</h1>
     <p class="date" id="date"></p>
+    <div class="aids">
+      <button type="button" class="btn p big" id="read-day" hidden>Read my day to me</button>
+      <button type="button" class="btn s" id="big-text" aria-pressed="false">Bigger text</button>
+    </div>
 
     <div class="card bodycard" id="bodycard">
       <p class="cardtitle">Body today</p>
@@ -148,6 +152,7 @@
   <section id="s-body" class="screen" hidden>
     <h1 tabindex="-1">Mark where</h1>
     <p class="date" id="body-date"></p>
+    <button type="button" class="btn rough big" id="body-rough" aria-pressed="false" hidden>Rough day</button>
     <div class="seg" role="group" aria-label="Which side of the body">
       <button type="button" class="btn s" id="view-front" aria-pressed="true">Front of body</button>
       <button type="button" class="btn s" id="view-back" aria-pressed="false">Back of body</button>
