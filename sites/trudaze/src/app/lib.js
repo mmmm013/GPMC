@@ -131,7 +131,9 @@
     return d.toLocaleDateString('en-US', { weekday: 'long', timeZone: 'UTC' });
   }
 
-  function blankSetup() { return { name: '', town: NORMAL, calendar: '', email: '', done: false }; }
+  /* What he allows TruDaze to use (GD, 2026-12-14, Round 3: one approval, he picks which). Town events are public and on by default. */
+  function blankAllow() { return { events: true, calendar: false, mail: false }; }
+  function blankSetup() { return { name: '', town: NORMAL, calendar: '', email: '', done: false, allow: blankAllow() }; }
 
   function loadSetup(store) {
     try {
@@ -143,7 +145,8 @@
         town: s.town && isFinite(s.town.lat) && isFinite(s.town.lon) && s.town.label ? { label: String(s.town.label).slice(0, 80), lat: Number(s.town.lat), lon: Number(s.town.lon) } : b.town,
         calendar: s.calendar === 'connected' || s.calendar === 'skipped' ? s.calendar : '',
         email: s.email === 'connected' || s.email === 'skipped' ? s.email : '',
-        done: s.done === true
+        done: s.done === true,
+        allow: s.allow && typeof s.allow === 'object' ? { events: s.allow.events !== false, calendar: s.allow.calendar === true, mail: s.allow.mail === true } : blankAllow()
       };
     } catch (e) { return blankSetup(); }
   }

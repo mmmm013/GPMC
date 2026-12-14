@@ -29,7 +29,17 @@
 
   <!-- ============ SETUP ============ -->
   <section id="s-welcome" class="screen" hidden>
-    <h1 tabindex="-1">Welcome to TruDaze.</h1>
+    <h1 tabindex="-1">Hi. I&rsquo;m TruDaze.</h1>
+    <p class="lede">I&rsquo;m your helper for the day. I show your day on one calm screen, and I help you keep track of how your body is doing, so you can show your doctor.</p>
+    <div class="card calm intro">
+      <p class="cardtitle">I work with your processes, not your data.</p>
+      <ul class="promises">
+        <li>I keep your name, your marks, and your choices on this phone only.</li>
+        <li>I don&rsquo;t copy your information, and I never sell or share it.</li>
+        <li>I don&rsquo;t decide anything for you. You choose. I only show and remind.</li>
+        <li>I use only what you allow, the way you want it done.</li>
+      </ul>
+    </div>
     <p class="lede">Let&rsquo;s set it up. Five short steps, one at a time.</p>
     <button type="button" class="btn p big" data-go="step1">Start</button>
   </section>
@@ -66,10 +76,12 @@
   <section id="s-step3" class="screen" hidden>
     <p class="step">Step 3 of 5</p>
     <div class="progress" aria-hidden="true"><span style="width:60%"></span></div>
-    <h1 tabindex="-1">Connect your calendar.</h1>
-    <p class="lede">See today&rsquo;s events from your Outlook calendar.</p>
+    <h1 tabindex="-1">What may TruDaze use?</h1>
+    <p class="lede">Tick what you want. Only what you tick is used. You can change it any time in Settings.</p>
+    <div class="allow" id="allow-step"></div>
     <div class="connect" data-what="calendar"></div>
     <p class="fact" data-promise>TruDaze only reads. It cannot send, change or delete your email or calendar.</p>
+    <button type="button" class="btn p big" id="allow-save">Allow what I ticked</button>
     <button type="button" class="btn s" data-go="step2">Back</button>
     <button type="button" class="btn s backday" data-go="today" hidden>Back to my day</button>
   </section>
@@ -77,10 +89,16 @@
   <section id="s-step4" class="screen" hidden>
     <p class="step">Step 4 of 5</p>
     <div class="progress" aria-hidden="true"><span style="width:80%"></span></div>
-    <h1 tabindex="-1">Connect your email.</h1>
-    <p class="lede">See who is waiting to hear from you.</p>
-    <div class="connect" data-what="email"></div>
+    <h1 tabindex="-1">I work with your processes, not your data.</h1>
+    <ul class="promises big-list">
+      <li>Your name, your town, your body marks, and your choices stay on this phone only.</li>
+      <li>I don&rsquo;t copy your information, and I never sell or share it.</li>
+      <li>I don&rsquo;t decide anything for you. You choose; I only show and remind.</li>
+      <li id="allowed-now"></li>
+    </ul>
     <p class="fact" data-promise>Your email and calendar are read only while this screen is open. They are never saved.</p>
+    <p class="small dim">If you allow your calendar or mail, I keep only the key that lets me read them. Two taps in Settings delete it.</p>
+    <button type="button" class="btn p big" data-go="step5">Next</button>
     <button type="button" class="btn s" data-go="step3">Back</button>
     <button type="button" class="btn s backday" data-go="today" hidden>Back to my day</button>
   </section>
@@ -249,6 +267,9 @@
       <h2>Your own buttons</h2>
       <ul id="own-list" class="accounts"></ul>
     </div>
+    <h2>What TruDaze may use</h2>
+    <div class="allow" id="allow-settings"></div>
+    <button type="button" class="btn p" id="allow-settings-save">Save my choices</button>
     <h2>Body history</h2>
     <p class="small">Your marks are kept only on this phone. Removing the TruDaze icon deletes them, so save a copy first.</p>
     <button type="button" class="btn s" data-go="history">Save a copy of my marks</button>
