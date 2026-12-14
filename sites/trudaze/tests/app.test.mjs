@@ -337,7 +337,7 @@ test('A5 the body marks are kept on the phone and never go into a request', asyn
     const b = B.load(s);
     B.toggleRough(b, DAY);
     B.toggleMark(b, DAY, 'spots', 'knee-l');
-    B.toggleMark(b, DAY, 'sym', 'numb');
+    B.toggleMark(b, DAY, 'sym', 'stiff');
     B.toggleMark(b, DAY, 'help', 'rest');
     B.save(s, b);
     B.tally(B.load(s), DAY, 90);
@@ -345,13 +345,18 @@ test('A5 the body marks are kept on the phone and never go into a request', asyn
   });
   assert.deepEqual(calls, []);
   assert.deepEqual([...s.m.keys()], ['tdz-body']);
-  assert.deepEqual(B.load(s).days[DAY], { rough: true, spots: ['knee-l'], sym: ['numb'], help: ['rest'] });
+  assert.deepEqual(B.load(s).days[DAY], { rough: true, spots: ['knee-l'], sym: ['stiff'], help: ['rest'] });
   // The rules hold no way to send anything.
   const libSrc = read('../src/app/lib.js');
   assert.doesNotMatch(libSrc, /fetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource/);
   // The app has no other way out than the two fetches already checked in A2, and no line that builds a
   // request mentions the body marks.
-  for (const f of APP_FILES) assert.doesNotMatch(read(f), /XMLHttpRequest|sendBeacon|WebSocket|EventSource|new Image\(|navigator\.share|<form\b|\.submit\(\)/, f);
+  for (const f of APP_FILES) assert.doesNotMatch(read(f), /XMLHttpRequest|sendBeacon|WebSocket|EventSource|new Image\(|<form\b|\.submit\(\)/, f);
+  // The one exception is his own copy (GD, 2026-12-14: "a backup of my marks"): only when he taps "Save a copy of my
+  // marks", it hands a file to his phone's own Share sheet (or a download), and he picks where it goes. TruDaze never sees it.
+  assert.equal((APP_JS.match(/navigator\.share\(/g) || []).length, 1);
+  const save = APP_JS.slice(APP_JS.indexOf("$('copy-save').addEventListener('click'"));
+  assert.ok(save.indexOf('navigator.share(') > 0 && save.indexOf('navigator.share(') < save.indexOf("$('copy-back')"), 'shared only from the Save a copy button');
   const reqLines = APP_JS.split('\n').filter((l) => /getJson\(|post\(|fetch\(|href|location\.|Url\(/.test(l));
   assert.ok(reqLines.length >= 5);
   for (const l of reqLines) assert.doesNotMatch(l, /bodyMarks|\bB\.|tdz-body|spots|\bsym\b|rough|histRange/, l);
@@ -413,18 +418,18 @@ test('body: the day rolls over at local midnight', () => {
 
 test('body: history counts days, and the calendar dot grows with the marks', () => {
   const b = B.blank();
-  B.toggleMark(b, DAY, 'spots', 'neck'); B.toggleMark(b, DAY, 'sym', 'neck'); B.toggleMark(b, DAY, 'sym', 'phlegm'); B.toggleRough(b, DAY);
-  B.toggleMark(b, B.addDays(DAY, -1), 'sym', 'phlegm');
-  B.toggleMark(b, B.addDays(DAY, -40), 'sym', 'phlegm'); B.toggleRough(b, B.addDays(DAY, -40));
-  B.toggleMark(b, B.addDays(DAY, -100), 'sym', 'phlegm');
+  B.toggleMark(b, DAY, 'spots', 'neck'); B.toggleMark(b, DAY, 'sym', 'pain'); B.toggleMark(b, DAY, 'sym', 'stiff'); B.toggleRough(b, DAY);
+  B.toggleMark(b, B.addDays(DAY, -1), 'sym', 'stiff');
+  B.toggleMark(b, B.addDays(DAY, -40), 'sym', 'stiff'); B.toggleRough(b, B.addDays(DAY, -40));
+  B.toggleMark(b, B.addDays(DAY, -100), 'sym', 'stiff');
   B.toggleMark(b, DAY, 'help', 'food');
   const t30 = B.tally(b, DAY, 30), t90 = B.tally(b, DAY, 90);
   assert.deepEqual([t30.from, t30.to], ['2026-11-14', DAY]);
-  assert.deepEqual(t30.sym.map((x) => [x.label, x.n]), [['Phlegm or coughing', 2], ['Neck pain', 1]]);
-  assert.deepEqual(t90.sym.map((x) => [x.id, x.n]), [['phlegm', 3], ['neck', 1]]);
+  assert.deepEqual(t30.sym.map((x) => [x.label, x.n]), [['Stiffness', 2], ['Pain', 1]]);
+  assert.deepEqual(t90.sym.map((x) => [x.id, x.n]), [['stiff', 3], ['pain', 1]]);
   assert.deepEqual([t30.rough, t90.rough], [1, 2]);
   assert.deepEqual(t30.spots, [{ id: 'neck', label: 'Neck', n: 1 }]);
-  assert.deepEqual(t30.help, [{ id: 'food', label: 'Changed what I ate', n: 1 }]);
+  assert.deepEqual(t30.help, [{ id: 'food', label: 'Food or drink', n: 1 }]);
   assert.equal(B.markCount(b, DAY), 3, 'what helped is not counted as a mark');
   assert.deepEqual([0, 1, 2, 3, 5, 6, 12].map(B.dotSize), [0, 1, 1, 2, 2, 3, 3]);
   const m = B.monthCells(b, 2026, 11, DAY);
@@ -462,8 +467,9 @@ test('body: the picture has every spot, as a big tap target, front and back', ()
   // Plain SVG drawn in code: no pictures.
   assert.doesNotMatch(APP_HTML.slice(APP_HTML.indexOf('<main')) + APP_JS, /<img\b|\.png|\.jpg|\.svg['"]/i);
   assert.match(APP_JS, /createElementNS\(SVGNS/);
-  assert.deepEqual(B.SYMPTOMS.map((x) => x.label), ['Neck pain', 'Spasms', 'Tightness', 'Numbness or tingling', 'Coordination off', 'Teeth chattering', 'Phlegm or coughing', 'Headache', 'Bad sleep', 'Vision worse']);
-  assert.deepEqual(B.HELPED.map((x) => x.label), ['Relaxed on purpose', 'Rest', 'Medication', 'Cannabis', 'Changed what I ate']);
+  // General labels only (GD, 2026-12-14): one person's own words are added on the phone, never shipped here.
+  assert.deepEqual(B.SYMPTOMS.map((x) => x.label), ['Pain', 'Stiffness', 'Tired', 'Headache', 'Dizzy', 'Bad sleep', 'Upset stomach', 'Restless']);
+  assert.deepEqual(B.HELPED.map((x) => x.label), ['Rest', 'Medicine', 'Moved or stretched', 'Food or drink', 'Quiet time']);
 });
 
 test('body: big type and big targets, in light and dark', () => {
@@ -496,7 +502,7 @@ test('body: never asks how he is, never cheers, never judges', () => {
 
 test('body: the ready-made chips are general; his own are added on the phone, count like any other, and can be removed', () => {
   // The ready-made chips are exactly the general lists checked above; anything of one person's own is added on the phone.
-  assert.equal(B.SYMPTOMS.length + B.HELPED.length, 15);
+  assert.equal(B.SYMPTOMS.length + B.HELPED.length, 13);
   const b = B.blank();
   const own = B.addCustom(b, 'sym', '  Ringing   in my ears (both) ');
   assert.match(own, /^c-[a-z0-9]+$/);
@@ -553,4 +559,49 @@ test('A5 his own chip words never leave the phone', async () => {
   // The words box is never sent with a form, and the phone is asked not to remember or suggest it.
   assert.match(APP_HTML, /id="add-sym-words" type="text" maxlength="40" autocomplete="off"/);
   assert.doesNotMatch(APP_HTML, /<form\b/);
+});
+
+test('body: marks made with the old ready-made chips are kept, as chips of his own', () => {
+  const st = { d: {}, getItem(k) { return this.d[k] ?? null; }, setItem(k, v) { this.d[k] = v; } };
+  st.setItem(B.KEY, JSON.stringify({ v: 1, days: { [DAY]: { rough: true, spots: ['neck'], sym: ['spasms', 'headache'], help: ['relaxed', 'rest'] } }, custom: { sym: [], help: [] } }));
+  const b = B.load(st);
+  assert.equal(b.moved, true);
+  const d = B.dayOf(b, DAY);
+  assert.equal(d.sym.length, 2); assert.ok(d.sym.includes('headache'));
+  const own = d.sym.find((id) => id !== 'headache');
+  assert.match(own, /^c-/); assert.equal(B.labelOf('sym', own, b), 'Spasms');
+  assert.equal(B.labelOf('help', d.help.find((id) => id !== 'rest'), b), 'Relaxed on purpose');
+  B.save(st, b);
+  const again = B.load(st);
+  assert.equal(again.moved, undefined, 'moved once, then kept');
+  assert.deepEqual(B.dayOf(again, DAY), d);
+  assert.doesNotMatch(st.d[B.KEY], /"moved"/);
+});
+
+test('body: a copy of the marks can be saved and brought back without losing anything', () => {
+  const b = B.blank();
+  B.toggleRough(b, DAY); B.toggleMark(b, DAY, 'spots', 'knee-l');
+  const mine = B.addCustom(b, 'sym', 'Zq own words'); B.toggleMark(b, DAY, 'sym', mine);
+  const text = B.copyText(b, DAY);
+  assert.equal(B.copyName(DAY), 'TruDaze marks ' + DAY + '.json');
+  const phone = B.blank();
+  B.toggleMark(phone, DAY, 'sym', 'pain'); B.toggleMark(phone, B.addDays(DAY, -1), 'spots', 'neck');
+  assert.equal(B.mergeCopy(phone, text), 1);
+  const d = B.dayOf(phone, DAY);
+  assert.equal(d.rough, true); assert.deepEqual(d.spots, ['knee-l']);
+  assert.ok(d.sym.includes('pain'), 'what was already on the phone stays');
+  assert.ok(d.sym.some((id) => B.labelOf('sym', id, phone) === 'Zq own words'), 'his own chip comes back with its words');
+  assert.deepEqual(B.dayOf(phone, B.addDays(DAY, -1)).spots, ['neck']);
+  assert.equal(B.mergeCopy(phone, text), 1);
+  assert.equal(B.dayOf(phone, DAY).sym.length, 2, 'bringing the same copy back twice adds nothing twice');
+  assert.equal(B.mergeCopy(phone, '{"kind":"something else"}'), -1);
+  assert.equal(B.mergeCopy(phone, 'not json'), -1);
+});
+
+test('offline: the app registers a service worker that keeps only its own files, never /api', () => {
+  const sw = read('../src/sw.js');
+  assert.match(APP_JS, /navigator\.serviceWorker\.register\('\/sw\.js'\)/);
+  for (const f of ['/app/', '/app/app.js', '/app/lib.js', '/app/app.css']) assert.ok(sw.includes("'" + f + "'"), f);
+  assert.match(sw, /indexOf\('\/api\/'\) === 0\) return/);
+  assert.match(sw, /fetch\(r\)\.then[\s\S]*\.catch\(function \(\) \{ return caches\.match\(key\); \}\)/, 'network first, the kept copy only with no signal');
 });

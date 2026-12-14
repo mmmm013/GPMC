@@ -190,6 +190,15 @@
     </div>
     <div id="counts"></div>
 
+    <div class="card calm" id="copy-box">
+      <h2>Keep a copy</h2>
+      <p class="small" id="copy-when"></p>
+      <button type="button" class="btn p big" id="copy-save">Save a copy of my marks</button>
+      <button type="button" class="btn s" id="copy-back">Bring back a copy</button>
+      <input type="file" id="copy-file" accept="application/json,.json" hidden>
+      <p class="small dim">Your marks are kept only on this phone. Removing the TruDaze icon deletes them, so save a copy first.</p>
+    </div>
+
     <button type="button" class="btn p big" data-go="doctor">Show my doctor</button>
     <button type="button" class="btn s" data-go="body">Mark where</button>
     <button type="button" class="btn s" data-go="today">Back to today</button>
@@ -226,6 +235,8 @@
       <ul id="own-list" class="accounts"></ul>
     </div>
     <h2>Body history</h2>
+    <p class="small">Your marks are kept only on this phone. Removing the TruDaze icon deletes them, so save a copy first.</p>
+    <button type="button" class="btn s" data-go="history">Save a copy of my marks</button>
     <button type="button" class="btn danger" id="ask-body-delete">Delete my body history</button>
     <button type="button" class="btn p big" data-go="today">Back to today</button>
     <p class="small dim">Questions? A real person replies within 24 hours: <a href="mailto:reachus@gputnammusic.com">reachus@gputnammusic.com</a></p>
@@ -247,7 +258,7 @@
 
   <section id="s-body-confirm" class="screen" hidden>
     <h1 tabindex="-1">Delete your body history?</h1>
-    <p class="fact" data-promise>This deletes every body mark and your own buttons kept on this phone, for good. It can&rsquo;t be undone.</p>
+    <p class="fact" data-promise>This deletes every body mark and your own buttons kept on this phone, for good. It can&rsquo;t be undone, unless you saved a copy first (History, then Save a copy of my marks).</p>
     <button type="button" id="body-delete" class="btn danger big">Yes, delete it</button>
     <button type="button" class="btn s" data-go="settings">No, keep it</button>
   </section>

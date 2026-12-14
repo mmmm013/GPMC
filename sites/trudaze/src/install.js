@@ -5,13 +5,14 @@
    this is not friendly to users." So the button is back, big, near the top, and on iPhone it opens a full-screen
    guide, one step per screen, with a big arrow at the spot to tap.
 
-   Promises kept here: it asks for no permissions, stores nothing on the phone (no cookies, no site storage), and nothing comes
-   from an app store. Android Chrome uses its own one-tap install prompt when it offers one. */
+   Promises kept here: adding it asks for no permissions and nothing comes from an app store. The app keeps its
+   setup and body marks only on the phone (GD, 2026-12-14: a backup of the marks, and the wording made true). Android Chrome uses its own one-tap install prompt when it offers one. */
 (function () {
   var btns = [].slice.call(document.querySelectorAll('[data-install], #install'));
   if (!btns.length) return;
   var installed = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
-  if (installed) { btns.forEach(function (b) { b.hidden = true; }); return; }
+  /* An icon added before 2026-12-13 08:51 CST opens this page, not the app: take it straight in (GD, 2026-12-14). */
+  if (installed) { btns.forEach(function (b) { b.hidden = true; }); try { location.replace('/app/'); } catch (e) { /* ignore */ } return; }
 
   var ua = navigator.userAgent || '';
   var isIPad = /iPad/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -21,7 +22,7 @@
   var notSafari = isIOS && /CriOS|FxiOS|EdgiOS|OPiOS|GSA\/|FBAN|FBAV|Instagram|Line\/|Snapchat|DuckDuckGo/.test(ua);
   var deferred = null;
 
-  if (!isIOS && 'serviceWorker' in navigator) { try { navigator.serviceWorker.register('/sw.js'); } catch (e) {} }
+  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('/sw.js'); } catch (e) {} }
   window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; });
   window.addEventListener('appinstalled', function () { btns.forEach(function (b) { b.hidden = true; }); close(); });
 
@@ -37,8 +38,8 @@
   function arrow(where) { return '<svg class="tz-arrow tz-to-' + where + '" viewBox="0 0 120 160" aria-hidden="true"><path d="M60 6v118" stroke="currentColor" stroke-width="16" stroke-linecap="round"/><path d="M20 98l40 50 40-50" stroke="currentColor" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>'; }
 
   /* ---------- the steps ---------- */
-  var REMOVE = '<p class="tz-small"><b>Changed your mind?</b> Press and hold the TruDaze icon, then tap <b>Remove App</b>. Nothing is left behind.</p>';
-  var SAFE = '<p class="tz-small">Nothing from an app store. No permissions. Nothing saved on your phone.</p>';
+  var REMOVE = '<p class="tz-small"><b>Changed your mind?</b> Press and hold the TruDaze icon, then tap <b>Remove App</b>. Removing it deletes your body marks, so save a copy first (History, then Save a copy of my marks).</p>';
+  var SAFE = '<p class="tz-small">Nothing from an app store. No permissions. Your marks stay on your phone only.</p>';
   var IOS = [
     { skip: true, say: 'Look at the <b>bottom</b> of your screen. Find the bar that says <b>trudaze.com</b>.', pic: bar(false), more: 'Is the bar small? Tap it once and it gets bigger.', arrow: 'bl' },
     { list1: 'Tap the <b>three lines</b> in the bottom bar', say: 'At the <b>left end</b> of that bar, tap the <b>three lines</b>.', pic: bar(true), more: 'It is the small icon right next to trudaze.com.', arrow: 'bl' },

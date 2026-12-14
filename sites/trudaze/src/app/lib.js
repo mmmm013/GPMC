@@ -149,18 +149,25 @@
     { id: 'shin-l', label: 'Left lower leg' }, { id: 'shin-r', label: 'Right lower leg' },
     { id: 'foot-l', label: 'Left foot' }, { id: 'foot-r', label: 'Right foot' }
   ];
-  /* The ready-made chips are general on purpose: anything that is one person's own is added on the phone
-     with "+ Add my own" and kept there (b.custom), never in this file. */
+  /* The ready-made chips are general labels on purpose (GD, 2026-12-14: "We don't see or use data ... general
+     labels on the public site; your own words go in + Add my own on your phone only"). Anything that is one
+     person's own is added on the phone with "+ Add my own" and kept there (b.custom), never in this file. */
   var SYMPTOMS = [
-    { id: 'neck', label: 'Neck pain' }, { id: 'spasms', label: 'Spasms' }, { id: 'tight', label: 'Tightness' },
-    { id: 'numb', label: 'Numbness or tingling' }, { id: 'coord', label: 'Coordination off' },
-    { id: 'teeth', label: 'Teeth chattering' }, { id: 'phlegm', label: 'Phlegm or coughing' },
-    { id: 'headache', label: 'Headache' }, { id: 'sleep', label: 'Bad sleep' }, { id: 'vision', label: 'Vision worse' }
+    { id: 'pain', label: 'Pain' }, { id: 'stiff', label: 'Stiffness' }, { id: 'tired', label: 'Tired' },
+    { id: 'headache', label: 'Headache' }, { id: 'dizzy', label: 'Dizzy' }, { id: 'sleep', label: 'Bad sleep' },
+    { id: 'stomach', label: 'Upset stomach' }, { id: 'restless', label: 'Restless' }
   ];
   var HELPED = [
-    { id: 'relaxed', label: 'Relaxed on purpose' }, { id: 'rest', label: 'Rest' }, { id: 'meds', label: 'Medication' },
-    { id: 'cannabis', label: 'Cannabis' }, { id: 'food', label: 'Changed what I ate' }
+    { id: 'rest', label: 'Rest' }, { id: 'meds', label: 'Medicine' }, { id: 'moved', label: 'Moved or stretched' },
+    { id: 'food', label: 'Food or drink' }, { id: 'quiet', label: 'Quiet time' }
   ];
+  /* ONE-TIME MOVE, to be deleted in the next release: the ready-made chips shipped on 2026-12-13 that are no longer
+     ready-made. A day already marked with one keeps its mark: the chip becomes one of his own, on his phone. */
+  var MOVED = {
+    sym: { neck: 'Neck pain', spasms: 'Spasms', tight: 'Tightness', numb: 'Numbness or tingling', coord: 'Coordination off',
+           teeth: 'Teeth chattering', phlegm: 'Phlegm or coughing', vision: 'Vision worse' },
+    help: { relaxed: 'Relaxed on purpose', cannabis: 'Cannabis' }
+  };
   var CUSTOM_MAX = 40, CUSTOM_ID = /^c-[a-z0-9]{4,24}$/;
   var KINDS = { spots: ZONES, sym: SYMPTOMS, help: HELPED };
   var DAY_RE = /^\d{4}-\d\d-\d\d$/;
@@ -227,16 +234,26 @@
           b.custom[kind].push(x.gone === true ? { id: x.id, label: label, gone: true } : { id: x.id, label: label });
         });
       });
+      var moved = {};
+      function carry(kind, list) {
+        return (Array.isArray(list) ? list : []).map(function (id) {
+          var words = MOVED[kind] && Object.prototype.hasOwnProperty.call(MOVED[kind], id) && !known(kind, id, b) ? MOVED[kind][id] : '';
+          if (!words) return id;
+          if (!moved[kind + ':' + id]) { moved[kind + ':' + id] = addCustom(b, kind, words); b.moved = true; }
+          return moved[kind + ':' + id];
+        });
+      }
       Object.keys(s.days).forEach(function (k) {
         var d = s.days[k];
         if (!DAY_RE.test(k) || !d || typeof d !== 'object') return;
+        d = { rough: d.rough, spots: d.spots, sym: carry('sym', d.sym), help: carry('help', d.help) };
         var day = { rough: d.rough === true, spots: cleanList('spots', d.spots, b), sym: cleanList('sym', d.sym, b), help: cleanList('help', d.help, b) };
         if (day.rough || day.spots.length || day.sym.length || day.help.length) b.days[k] = day;
       });
     } catch (e) { /* unreadable: start empty */ }
     return b;
   }
-  function saveBody(store, b) { try { store.setItem(BODY_KEY, JSON.stringify(b)); } catch (e) { /* private mode: kept until the app closes */ } }
+  function saveBody(store, b) { try { var o = { v: b.v, days: b.days, custom: b.custom }; store.setItem(BODY_KEY, JSON.stringify(o)); } catch (e) { /* private mode: kept until the app closes */ } }
   function deleteBody(store) { try { store.removeItem(BODY_KEY); } catch (e) { /* ignore */ } }
 
   function dayOf(b, k) {
@@ -338,6 +355,39 @@
     /* Which of his sides is on the left of the screen. */
     nearSide: { front: 'Right', back: 'Left' }
   };
+
+  /* A COPY OF THE MARKS (GD, 2026-12-14: "a backup of my marks"). Removing the home-screen icon on an iPhone deletes
+     what the app kept, so he can save a copy as a file (Files, AirDrop, mail to himself) and bring it back later.
+     The copy goes only where he sends it; TruDaze never sees it. */
+  var COPY_KIND = 'trudaze-body-marks';
+  function copyText(b, todayK) {
+    return JSON.stringify({ kind: COPY_KIND, v: 1, saved: todayK || dayKey(), body: { v: b.v, days: b.days, custom: b.custom } }, null, 1);
+  }
+  function copyName(todayK) { return 'TruDaze marks ' + (todayK || dayKey()) + '.json'; }
+  /* Reads a copy and adds it to the marks on this phone. Nothing on the phone is lost: a day marked in both keeps
+     every mark from both. Answers the number of days the copy held, or -1 when the file is not a TruDaze copy. */
+  function mergeCopy(b, text) {
+    var o; try { o = JSON.parse(String(text)); } catch (e) { return -1; }
+    if (!o || o.kind !== COPY_KIND || !o.body) return -1;
+    var mem = { getItem: function () { return JSON.stringify(o.body); } };
+    var c = loadBody(mem), map = { sym: {}, help: {} };
+    ['sym', 'help'].forEach(function (kind) {
+      c.custom[kind].forEach(function (x) {
+        map[kind][x.id] = addCustom(b, kind, x.label);
+      });
+    });
+    var n = 0;
+    Object.keys(c.days).forEach(function (k) {
+      var d = c.days[k], t = slot(b, k); n += 1;
+      if (d.rough) t.rough = true;
+      d.spots.forEach(function (id) { if (t.spots.indexOf(id) < 0) t.spots.push(id); });
+      ['sym', 'help'].forEach(function (kind) {
+        d[kind].forEach(function (id) { var j = map[kind][id] || id; if (known(kind, j, b) && t[kind].indexOf(j) < 0) t[kind].push(j); });
+      });
+      tidy(b, k);
+    });
+    return n;
+  }
   /* Shading on the doctor page: 0 for never, then five steps up to the most-marked spot. */
   function shade(n, max) { return n > 0 && max > 0 ? Math.max(1, Math.ceil((n / max) * 5)) : 0; }
 
@@ -345,7 +395,8 @@
     KEY: BODY_KEY, ZONES: ZONES, SYMPTOMS: SYMPTOMS, HELPED: HELPED, FIGURE: FIGURE,
     dayKey: dayKey, addDays: addDays, labelOf: labelOf, chips: chips, addCustom: addCustom, removeCustom: removeCustom, customList: customList, CUSTOM_MAX: CUSTOM_MAX, blank: blankBody, load: loadBody, save: saveBody, erase: deleteBody,
     dayOf: dayOf, toggleMark: toggleMark, toggleRough: toggleRough, markCount: markCount, dotSize: dotSize, tally: tally,
-    monthCells: monthCells, dateWords: dateWords, rangeWords: rangeWords, shade: shade
+    monthCells: monthCells, dateWords: dateWords, rangeWords: rangeWords, shade: shade,
+    copyText: copyText, copyName: copyName, mergeCopy: mergeCopy
   };
 
   root.TDZ = {

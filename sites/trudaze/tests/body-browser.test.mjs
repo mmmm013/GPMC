@@ -24,7 +24,7 @@ const skip = browserOk ? false : 'Playwright with Chromium is not installed here
 const WEATHER = { current: { temperature_2m: 31, weather_code: 3 }, daily: { time: ['2026-12-13', '2026-12-14', '2026-12-15', '2026-12-16'], weather_code: [3, 0, 71, 2], temperature_2m_max: [38, 41, 33, 36], temperature_2m_min: [24, 27, 20, 22], precipitation_probability_max: [10, 0, 60, 15] } };
 /* Every id and label a mark can have, and the store's own key. None may appear in any request. */
 const OWN = 'Zq own words 5521';
-const LEAK = /Zq own words|tdz-body|neck|knee|shin|thigh|shoulder|upper-back|lower-back|jaw|spasm|tight|numb|coord|teeth|phlegm|cough|headache|sleep|vision|rough|cannabis|medication|changed what|food|relax|"spots"|"sym"|"help"/i;
+const LEAK = /Zq own words|tdz-body|neck|knee|shin|thigh|shoulder|upper-back|lower-back|jaw|stiff|tired|headache|dizzy|sleep|stomach|rough|medicine|stretched|food|quiet time|"spots"|"sym"|"help"/i;
 
 test('A5 in a real browser, marking the body sends nothing that carries a mark', { skip, timeout: 60000 }, async () => {
   const chromium = pw.chromium || pw.default.chromium;
@@ -51,8 +51,8 @@ test('A5 in a real browser, marking the body sends nothing that carries a mark',
     await page.click('#figure [data-zone="jaw"]');  /* tap again: cleared */
     await page.click('#view-back');
     await page.click('#figure [data-zone="upper-back"]');
-    for (const s of ['Neck pain', 'Spasms', 'Numbness or tingling', 'Phlegm or coughing']) await page.click(`#sym-chips >> text="${s}"`);
-    await page.click('#help-chips >> text="Changed what I ate"');
+    for (const s of ['Pain', 'Stiffness', 'Tired', 'Dizzy']) await page.click(`#sym-chips >> text="${s}"`);
+    await page.click('#help-chips >> text="Food or drink"');
     /* His own chip: typed once, then tapped like any other. */
     await page.click('#add-sym-open');
     await page.fill('#add-sym-words', OWN);
@@ -61,12 +61,12 @@ test('A5 in a real browser, marking the body sends nothing that carries a mark',
     const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('tdz-body')));
     const day = Object.values(stored.days)[0];
     const ownId = stored.custom.sym[0].id;
-    assert.deepEqual([day.rough, day.spots, day.sym, day.help], [true, ['neck', 'knee-l', 'shin-l', 'upper-back'], ['neck', 'spasms', 'numb', 'phlegm', ownId], ['food']]);
+    assert.deepEqual([day.rough, day.spots, day.sym, day.help], [true, ['neck', 'knee-l', 'shin-l', 'upper-back'], ['pain', 'stiff', 'tired', 'dizzy', ownId], ['food']]);
     await page.click('#s-body >> text=History');
     assert.match(await page.textContent('#counts'), /Rough days: 1 of 30/);
     await page.click('#s-history >> text=Show my doctor >> nth=0');
     await page.click('#doc-90');
-    assert.match(await page.textContent('#doc-lists'), /Numbness or tingling1 day/);
+    assert.match(await page.textContent('#doc-lists'), /Tired1 day/);
     assert.match(await page.textContent('#doc-lists'), new RegExp(OWN + '1 day'));
     /* Long press removes his own chip from the buttons; the day still counts. */
     await page.click('#s-doctor >> text=Back');
