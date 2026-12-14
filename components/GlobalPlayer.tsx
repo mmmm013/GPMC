@@ -6,6 +6,7 @@ import { gpmET } from '@/lib/gpm-et';
 import { resolveAudioUrl } from '@/lib/audio/resolveAudioUrl';
 import { safePlay } from '@/lib/audio/safePlay';
 import { AUDIO_UI_MESSAGES } from '@/lib/audio/messages';
+import { fetchRandomTrack } from '@/lib/audio/randomTrack';
 
 /**
  * GLOBAL PLAYER - BIC MC BOT Streaming Player
@@ -29,6 +30,7 @@ export default function GlobalPlayer() {
     moodColor: "#8B4513"
   });
   const [pendingPlay, setPendingPlay] = useState(false);
+  const [isPickingRandom, setIsPickingRandom] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const playStartRef = useRef<number>(0);
 
@@ -239,11 +241,47 @@ export default function GlobalPlayer() {
     };
   }, []);
 
-  const togglePlay = () => {
-    /* Nothing chosen on this page: Play goes where every song plays
-       (GD, 2026-10-11, "do A" -- no dead Play buttons). */
-    if (!track.url) {
+  /* RANDOM PLAY -- one playable song out of the whole catalogue.
+     The pick itself lives in lib/audio/randomTrack.ts, so this surface and
+     FPPixBar compute it in exactly one place (LLBP-005). */
+  const playRandom = async () => {
+    if (isPickingRandom) return;
+    setError('');
+    setIsPickingRandom(true);
+    setIsLoading(true);
+    try {
+      const picked = await fetchRandomTrack();
+      if (!picked) {
+        /* Catalogue unreachable: Play still goes where every song plays. */
+        setIsLoading(false);
+        window.location.href = '/listen';
+        return;
+      }
+      setPendingPlay(true);
+      setIsPlaying(false);
+      window.dispatchEvent(new CustomEvent('stop-all-audio', { detail: { source: 'global' } }));
+      setTrack({
+        title: picked.title,
+        vocalist: picked.vocalist,
+        url: picked.url,
+        moodColor: '#8B4513',
+      });
+    } catch {
+      setIsLoading(false);
       window.location.href = '/listen';
+    } finally {
+      setIsPickingRandom(false);
+    }
+  };
+
+  const togglePlay = () => {
+    /* Nothing chosen on this page: the bar says "Tap Play to hear every song",
+       so Play plays a song -- one picked at random out of the whole playable
+       catalogue (GD, 2026-11-06, "WE NEED RNDOM PLAY OPTION"; GD, 2026-10-11,
+       "do A" -- no dead Play buttons). Only if the catalogue cannot be reached
+       does Play fall back to /listen, where every song plays. */
+    if (!track.url) {
+      void playRandom();
       return;
     }
     setError('');
@@ -359,13 +397,16 @@ export default function GlobalPlayer() {
         {/* Play/Pause Button */}
         <button
           onClick={togglePlay}
-          disabled={!hasTrack || isLoading}
+          /* NOT disabled when nothing is chosen: with no track Play picks one at
+             random. Disabling it here is what made Play dead on /who, /jazz,
+             /artists, /accolades, /ships, /song-and-chance, and /commercial. */
+          disabled={isLoading}
           className="p-2 rounded-full transition-all min-h-[44px] min-w-[44px] flex items-center justify-center"
           style={{
-            background: hasTrack ? activeColor : '#555',
+            background: activeColor,
             opacity: isLoading ? 0.5 : 1
           }}
-          aria-label={isPlaying ? 'Pause' : 'Play'}
+          aria-label={isPlaying ? 'Pause' : hasTrack ? 'Play' : 'Play a song at random'}
         >
           {isLoading ? (
             <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />

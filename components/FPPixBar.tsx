@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import { Play, Music } from 'lucide-react';
 import { createClient } from '@supabase/supabase-js';
-import { resolveAudioUrl } from '@/lib/audio/resolveAudioUrl';
+import { playableTracksQuery, pickOne } from '@/lib/audio/randomTrack';
 
 /**
  * FP PIX BAR - Featured Playlist Quick-Pick Buttons
@@ -54,49 +54,31 @@ export default function FPPixBar() {
     if (!supabase) return;
     try {
       const moodTag = pick.mood_tag || pick.display_name;
-      // BIC UPDATE: Query 'url' and 'file_path' from gpm_tracks
-      const { data: tracks } = await supabase
-        .from('gpm_tracks')
-        .select('id, title, artist, url, file_path')
-        .not('url', 'is', null)
-        .neq('url', 'EMPTY')
-        .neq('url', '')
+      // The playable-track filter and the random pick are ONE rule, held in
+      // lib/audio/randomTrack.ts. This surface only adds the mood filter.
+      const { data: tracks } = await playableTracksQuery(supabase)
         .ilike('mood', `%${moodTag}%`)
         .limit(10);
 
-      let finalTracks = tracks || [];
-      if (finalTracks.length === 0) {
-        const { data: fallback } = await supabase
-          .from('gpm_tracks')
-          .select('id, title, artist, url, file_path')
-          .not('url', 'is', null)
-          .neq('url', 'EMPTY')
-          .neq('url', '')
-          .limit(10);
-        finalTracks = fallback || [];
+      let track = pickOne(tracks);
+      if (!track) {
+        const { data: fallback } = await playableTracksQuery(supabase).limit(10);
+        track = pickOne(fallback);
       }
 
-      if (finalTracks.length > 0) {
-        const randomIdx = Math.floor(Math.random() * finalTracks.length);
-        const track = finalTracks[randomIdx];
-        
-        // Resolve final playable URL via canonical resolver
-        const finalUrl = resolveAudioUrl(track.url || track.file_path || '');
+      if (track) {
+        // SINGLE-SONG: Stop ALL other audio sources first
+        window.dispatchEvent(new CustomEvent('stop-all-audio', { detail: { source: 'pix' } }));
 
-        if (finalUrl) {
-          // SINGLE-SONG: Stop ALL other audio sources first
-          window.dispatchEvent(new CustomEvent('stop-all-audio', { detail: { source: 'pix' } }));
-          
-          // Then tell GlobalPlayer to load and play this track
-          window.dispatchEvent(new CustomEvent('play-track', {
-            detail: {
-              url: finalUrl,
-              title: track.title || 'Unknown Track',
-              vocalist: track.artist || 'G Putnam Music',
-              moodTheme: { primary: pick.theme_color || '#D4A017' }
-            }
-          }));
-        }
+        // Then tell GlobalPlayer to load and play this track
+        window.dispatchEvent(new CustomEvent('play-track', {
+          detail: {
+            url: track.url,
+            title: track.title,
+            vocalist: track.vocalist,
+            moodTheme: { primary: pick.theme_color || '#D4A017' }
+          }
+        }));
       }
     } catch (err) {
       console.error('FPPixBar error:', err);
