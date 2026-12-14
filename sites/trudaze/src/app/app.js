@@ -52,7 +52,8 @@
     current = name;
     if (name === 'step1') $('name').value = setup.name;
     if (name === 'step2') $('town-now').textContent = setup.town.label;
-    if (name === 'step3' || name === 'step4') renderConnect();
+    if (name === 'step3') renderConnect();
+    if (name === 'step4') $('allowed-now').textContent = allowedWords();
     if (name === 'step5') $('set-title').textContent = setup.name ? 'You’re set, ' + setup.name + '.' : 'You’re set.';
     if (name === 'today') renderToday();
     if (name === 'settings') renderSettings();
@@ -110,30 +111,53 @@
     return a;
   }
 
-  /* Step 3 and step 4: connect, or skip. */
-  function renderConnect() {
-    var what = current === 'step3' ? 'calendar' : 'email';
-    var box = document.querySelector('#s-' + current + ' .connect');
-    box.textContent = '';
-    var acct = msAccount();
-    var next = current === 'step3' ? 'step4' : 'step5';
-    if (acct && acct.ok) {
-      box.appendChild(el('p', { class: 'good', text: what === 'calendar' ? 'Your Outlook calendar is connected.' : 'Your Outlook email is connected. The same sign-in covers your calendar and your email.' }));
-      setup[what] = 'connected'; save();
-      var n = el('button', { type: 'button', class: 'btn p big', text: 'Next' });
-      n.addEventListener('click', function () { show(next); });
-      box.appendChild(n);
-      return;
-    }
-    if (ready()) {
-      box.appendChild(connectLink(what === 'calendar' ? 'Connect Outlook calendar' : 'Connect Outlook email'));
-    } else {
-      box.appendChild(el('p', { class: 'card calm', text: 'This is not switched on yet. There is nothing for you to do. Tap Skip for now, and it will show up on your Today screen once it is on.' }));
-    }
-    var skip = el('button', { type: 'button', class: 'btn s big', text: 'Skip for now' });
-    skip.addEventListener('click', function () { setup[what] = 'skipped'; save(); note(''); show(next); });
-    box.appendChild(skip);
+  /* ---------- One approval (GD, 2026-12-14, Round 3): he ticks what TruDaze may use, taps once ----------
+     "We access processes, not data." Only what is ticked is used; it can be changed any time in Settings. */
+  var ALLOW = [
+    { id: 'events', title: 'Town of Normal events', why: 'What is on in town this week, from the Town of Normal’s public calendar. Nothing about you is sent.' },
+    { id: 'calendar', title: 'My calendar (Outlook)', why: 'Today’s events on your Today screen. Read only, never copied, never changed.' },
+    { id: 'mail', title: 'My mail (Outlook)', why: 'Who is waiting to hear from you. Read only, never copied, never sent.' }
+  ];
+  function allowed(id) { return !!(setup.allow && setup.allow[id]); }
+  function renderAllow(boxId) {
+    var box = $(boxId); box.textContent = '';
+    ALLOW.forEach(function (x) {
+      var off = (x.id === 'calendar' || x.id === 'mail') && !ready();
+      var input = el('input', { type: 'checkbox', 'data-allow': x.id });
+      input.checked = allowed(x.id);
+      var why = el('span', { class: 'why', text: x.why + (off ? ' Not switched on yet: tick it now, and it shows once it is on.' : '') });
+      var title = el('b', { text: x.title });
+      box.appendChild(el('label', { class: off ? 'off' : '' }, [input, el('span', {}, [title, why])]));
+    });
   }
+  function readAllow(boxId) {
+    var a = { events: false, calendar: false, mail: false };
+    [].slice.call($(boxId).querySelectorAll('input[data-allow]')).forEach(function (i) { a[i.getAttribute('data-allow')] = i.checked; });
+    return a;
+  }
+  function allowedWords() {
+    var names = ALLOW.filter(function (x) { return allowed(x.id); }).map(function (x) { return x.title; });
+    return names.length ? 'You allowed: ' + names.join(', ') + '. Nothing else is used.' : 'You allowed nothing extra. TruDaze uses only the weather for your town.';
+  }
+  /* Step 3: the list, and the Outlook status underneath. */
+  function renderConnect() {
+    renderAllow('allow-step');
+    var box = document.querySelector('#s-step3 .connect'); box.textContent = '';
+    var acct = msAccount();
+    if (acct && acct.ok) { setup.calendar = setup.email = 'connected'; save(); box.appendChild(el('p', { class: 'good', text: 'Your Outlook is connected. One sign-in covers your calendar and your mail.' })); }
+  }
+  $('allow-save').addEventListener('click', function () {
+    setup.allow = readAllow('allow-step'); save(); note('');
+    var wantsOutlook = setup.allow.calendar || setup.allow.mail, acct = msAccount();
+    if (wantsOutlook && ready() && !(acct && acct.ok)) { T.setResume(store, 4); location.href = '/api/auth/start?provider=microsoft'; return; }
+    show('step4');
+  });
+  $('allow-settings-save').addEventListener('click', function () {
+    setup.allow = readAllow('allow-settings'); save();
+    var acct = msAccount();
+    if ((setup.allow.calendar || setup.allow.mail) && ready() && !(acct && acct.ok)) { location.href = '/api/auth/start?provider=microsoft'; return; }
+    note('Saved. ' + allowedWords()); renderSettings();
+  });
 
   /* ---------- setup steps ---------- */
   $('name-next').addEventListener('click', function () {
@@ -263,6 +287,7 @@
   function renderCalendar() {
     var box = $('cal'); box.textContent = '';
     var acct = msAccount();
+    if (!allowed('calendar')) { box.appendChild(el('p', { class: 'card calm', text: 'You chose not to show your calendar here. You can change that in Settings.' })); return; }
     if (!acct || !acct.ok) { box.appendChild(connectCard('calendar')); return; }
     var events = server.events || [];
     if (!events.length) { box.appendChild(el('p', { class: 'card empty', text: 'Nothing on your calendar today.' })); return; }
@@ -280,6 +305,7 @@
   function renderNeeds() {
     var box = $('needs'); box.textContent = '';
     var acct = msAccount();
+    if (!allowed('mail')) { box.appendChild(el('p', { class: 'card calm', text: 'You chose not to show your mail here. You can change that in Settings.' })); return; }
     if (!acct || !acct.ok) { box.appendChild(connectCard('email')); return; }
     var needs = server.needs || [];
     if (!needs.length) { box.appendChild(el('p', { class: 'card empty', text: 'No one is waiting on you right now.' })); return; }
@@ -297,12 +323,12 @@
   /* ---------- Today: Bloomington-Normal this week ---------- */
   var local = null;
   function loadLocal() {
-    if (!T.nearNormal(setup.town)) { local = null; return Promise.resolve(); }
+    if (!T.nearNormal(setup.town) || !allowed('events')) { local = null; return Promise.resolve(); }
     return getJson('/api/local').then(function (j) { local = j; }).catch(function () { local = null; });
   }
   function renderLocal() {
     var events = local && local.events || [];
-    var show = T.nearNormal(setup.town) && events.length > 0;
+    var show = allowed('events') && T.nearNormal(setup.town) && events.length > 0;
     $('local-box').hidden = !show;
     if (!show) return;
     var ol = $('local'); ol.textContent = '';
@@ -325,7 +351,7 @@
   function refresh() {
     return Promise.all([loadServer(), loadWeather(), loadLocal()]).then(function () {
       if (current === 'today') renderToday();
-      if (current === 'step3' || current === 'step4') renderConnect();
+      if (current === 'step3') renderConnect();
       if (current === 'settings') renderSettings();
     });
   }
@@ -687,6 +713,7 @@
 
   /* ---------- Settings ---------- */
   function renderSettings() {
+    renderAllow('allow-settings');
     var ul = $('accounts'); ul.textContent = '';
     var acct = msAccount();
     if (!acct) {

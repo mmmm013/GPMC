@@ -168,3 +168,11 @@ html.bigtext body{zoom:1.22}
 .month .day button{all:unset;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;min-height:44px;cursor:pointer;border-radius:12px}
 .month .day button:focus-visible{outline:3px solid var(--accent,#1d4f91)}
 .item a.more{font-weight:800;font-size:19px;padding:8px 0;display:inline-block}
+.promises{margin:8px 0 0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px;font-size:20px;line-height:1.4}
+.promises.big-list{font-size:22px;gap:12px}
+.allow{display:flex;flex-direction:column;gap:10px;margin:8px 0}
+.allow label{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;font-size:20px;line-height:1.35;cursor:pointer;min-height:56px}
+.allow input{width:30px;height:30px;flex:none;margin-top:2px;accent-color:var(--accent,#1d4f91)}
+.allow b{display:block;font-size:21px}
+.allow .why{display:block;color:var(--dim);font-size:18px}
+.allow label.off{opacity:.65}

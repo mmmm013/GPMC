@@ -80,7 +80,7 @@ test('A5 in a real browser, marking the body sends nothing that carries a mark',
     await page.click('#s-body >> text=History');
     assert.match(await page.textContent('#counts'), new RegExp(OWN + '1 day'));
     await page.reload();
-    await page.click('#s-today >> text=Settings');
+    await page.click('#s-today [data-go="settings"]');
     await page.click('#ask-body-delete');
     await page.click('#body-delete');
     assert.equal(await page.evaluate(() => localStorage.getItem('tdz-body')), null);

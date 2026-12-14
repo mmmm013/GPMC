@@ -247,7 +247,7 @@ test('Bloomington-Normal events show only for a town nearby', () => {
   assert.equal(T.nearNormal(T.NORMAL), true);
   assert.equal(T.nearNormal({ lat: 40.48, lon: -88.99 }), true);   /* Bloomington */
   assert.equal(T.nearNormal({ lat: 41.88, lon: -87.63 }), false);  /* Chicago */
-  assert.match(APP_JS, /if \(!T\.nearNormal\(setup\.town\)\) \{ local = null;/);
+  assert.match(APP_JS, /if \(!T\.nearNormal\(setup\.town\) \|\| !allowed\('events'\)\) \{ local = null;/);
 });
 
 const ICS = ['BEGIN:VCALENDAR', 'BEGIN:VEVENT', 'DESCRIPTION:Visit Santa\\, with music. https://www.normalil.gov/calendar.aspx?EID=9213', 'DTSTART;TZID=America/Chicago:20261214T170000',
@@ -288,7 +288,7 @@ test('setup: five steps, each with its progress line and a Back button, typed an
   }
   assert.match(APP_HTML, /Use where I am/);
   assert.match(APP_HTML, /Or type a town/);
-  assert.match(APP_JS, /'Skip for now'/);
+  assert.match(APP_HTML, /id="allow-save">Allow what I ticked</, 'one approval: he ticks what he wants, taps once');
   assert.match(APP_HTML, /id="again"[^>]*>Set up again</);
   assert.equal(T.progress(2), 'Step 2 of 5');
   const s = memStore();
@@ -300,7 +300,7 @@ test('setup: five steps, each with its progress line and a Back button, typed an
   assert.equal(T.takeResume(s), 4);
   assert.equal(T.takeResume(s), 0, 'used once');
   s.setItem('tdz-setup', '{"name":123,"town":{"label":"x"},"done":"yes"}');
-  assert.deepEqual({ ...T.loadSetup(s), town: { ...T.loadSetup(s).town } }, { name: '', town: { ...T.NORMAL }, calendar: '', email: '', done: false });
+  assert.deepEqual({ ...T.loadSetup(s), town: { ...T.loadSetup(s).town }, allow: { ...T.loadSetup(s).allow } }, { name: '', town: { ...T.NORMAL }, calendar: '', email: '', done: false, allow: { ...T.blankSetup().allow } });
   assert.doesNotMatch(APP_JS, /innerHTML|insertAdjacentHTML|document\.write/);
 });
 
@@ -636,4 +636,15 @@ test('Round 2: read my day aloud, bigger text, past days, dated weather, event l
   assert.match(APP_JS, /if \(name !== 'body' && name !== 'own-remove'\) markDay = null;/, 'leaving Mark where always goes back to today');
   assert.match(APP_JS, /if \(B\.dayKey\(atD\) !== today\(\)\) at = /, 'an old forecast shows its date');
   assert.match(APP_JS, /normalil\\\.gov/, 'only the Town of Normal\'s own links open');
+});
+
+test('Round 3: TruDaze introduces itself, one approval, choices honored and changeable in Settings', () => {
+  assert.match(APP_HTML, /I work with your processes, not your data\./);
+  assert.match(APP_HTML, /I don&rsquo;t decide anything for you\./);
+  for (const id of ['events', 'calendar', 'mail']) assert.match(APP_JS, new RegExp("id: '" + id + "'"));
+  assert.match(APP_HTML, /id="allow-settings"/); assert.match(APP_HTML, /id="allow-settings-save">Save my choices</);
+  assert.match(APP_JS, /if \(!allowed\('calendar'\)\)/); assert.match(APP_JS, /if \(!allowed\('mail'\)\)/);
+  const s = T.loadSetup({ getItem: () => JSON.stringify({ name: 'A', allow: { events: false, calendar: true, mail: 'yes' } }) });
+  assert.equal(JSON.stringify(s.allow), JSON.stringify({ events: false, calendar: true, mail: false }), 'only a real yes counts');
+  assert.equal(JSON.stringify(T.blankSetup().allow), JSON.stringify({ events: true, calendar: false, mail: false }));
 });
