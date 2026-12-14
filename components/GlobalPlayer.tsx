@@ -29,8 +29,16 @@ export default function GlobalPlayer() {
     moodColor: "#8B4513"
   });
   const [pendingPlay, setPendingPlay] = useState(false);
+  /* RANDOM PLAY (GD, 2026-12-14: "WE NEED RNDOM PLAY OPTION"). On a page with no song list, nothing ever
+     dispatched 'play-track', so Play sat dead under the words "Tap Play to hear every song". One random
+     song is fetched and armed on the quiet while the page loads, so the first tap plays it at once --
+     inside the tap itself, which is the only moment a phone lets audio start. */
+  const [armed, setArmed] = useState<{ title: string; artist: string; src: string } | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const playStartRef = useRef<number>(0);
+  /* Set for the one state change where the armed song is already playing from the tap: the loader below
+     must not re-set the same address and start it over. */
+  const skipReloadRef = useRef(false);
 
   // Keep volume in sync with audio element
   useEffect(() => {
@@ -38,6 +46,34 @@ export default function GlobalPlayer() {
     if (!audio) return;
     audio.volume = isMuted ? 0 : volume;
   }, [volume, isMuted]);
+
+  // RANDOM PLAY: fetch one random song, and arm the audio element with it, while nothing is chosen
+  useEffect(() => {
+    if (track.url) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch('/api/random-song', { cache: 'no-store' });
+        if (!res.ok) return;
+        const song = (await res.json()) as { title?: string; artist?: string; src?: string };
+        if (!cancelled && song?.src) {
+          setArmed({ title: song.title || 'G Putnam Music', artist: song.artist || 'G Putnam Music', src: song.src });
+        }
+      } catch {
+        /* No song armed: Play still goes to /listen, where every song plays. */
+      }
+    })();
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // RANDOM PLAY: the armed address sits on the element, unfetched (preload="none"), ready for the tap
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio || track.url || !armed) return;
+    const resolved = resolveAudioUrl(armed.src);
+    if (audio.src !== resolved) audio.src = resolved;
+  }, [armed, track.url]);
 
   // Listen for track selection events from other components
   useEffect(() => {
@@ -194,8 +230,13 @@ export default function GlobalPlayer() {
     audio.addEventListener('ended', handleEnded);
 
     // DEPENDABILITY: Set resolved URL and load
-    audio.src = resolvedUrl;
-    audio.load();
+    if (skipReloadRef.current) {
+      // Already playing this address from the tap that started it: starting it over would cut it off.
+      skipReloadRef.current = false;
+    } else {
+      audio.src = resolvedUrl;
+      audio.load();
+    }
 
     return () => {
       audio.removeEventListener('canplay', handleCanPlay);
@@ -240,10 +281,36 @@ export default function GlobalPlayer() {
   }, []);
 
   const togglePlay = () => {
-    /* Nothing chosen on this page: Play goes where every song plays
-       (GD, 2026-10-11, "do A" -- no dead Play buttons). */
+    /* Nothing chosen on this page: Play starts a random song, so "Tap Play to hear every song" is true
+       (GD, 2026-12-14, "WE NEED RNDOM PLAY OPTION"). No song armed, so none can start here: Play still
+       goes where every song plays (GD, 2026-10-11, "do A" -- no dead Play buttons). */
     if (!track.url) {
-      window.location.href = '/listen';
+      const audio = audioRef.current;
+      if (!armed || !audio) {
+        window.location.href = '/listen';
+        return;
+      }
+      setError('');
+      // SINGLE-SONG: Stop all other audio before we play
+      window.dispatchEvent(new CustomEvent('stop-all-audio', { detail: { source: 'global' } }));
+      const resolved = resolveAudioUrl(armed.src);
+      if (audio.src !== resolved) audio.src = resolved;
+      playStartRef.current = Date.now();
+      gpmET.play({
+        title: armed.title,
+        vocalist: armed.artist,
+        source: 'GlobalPlayer',
+      });
+      skipReloadRef.current = true;
+      setTrack({ title: armed.title, vocalist: armed.artist, url: armed.src, moodColor: '#8B4513' });
+      setIsPlaying(true);
+      // Started inside the tap itself: a phone allows audio only here.
+      safePlay(audio, 'GlobalPlayer', { track: armed.title, url: resolved }).then((result) => {
+        if (!result.ok) {
+          setError(AUDIO_UI_MESSAGES.playbackBlocked);
+          setIsPlaying(false);
+        }
+      });
       return;
     }
     setError('');
@@ -359,10 +426,12 @@ export default function GlobalPlayer() {
         {/* Play/Pause Button */}
         <button
           onClick={togglePlay}
-          disabled={!hasTrack || isLoading}
+          disabled={isLoading}
           className="p-2 rounded-full transition-all min-h-[44px] min-w-[44px] flex items-center justify-center"
+          /* The button looks the way it works: grey only while a song is loading, never while it can be
+             tapped. It was grey and dead on every page with no song list (GD, 2026-12-14). */
           style={{
-            background: hasTrack ? activeColor : '#555',
+            background: isLoading ? '#555' : activeColor,
             opacity: isLoading ? 0.5 : 1
           }}
           aria-label={isPlaying ? 'Pause' : 'Play'}
