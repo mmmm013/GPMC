@@ -648,3 +648,13 @@ test('Round 3: TruDaze introduces itself, one approval, choices honored and chan
   assert.equal(JSON.stringify(s.allow), JSON.stringify({ events: false, calendar: true, mail: false }), 'only a real yes counts');
   assert.equal(JSON.stringify(T.blankSetup().allow), JSON.stringify({ events: true, calendar: false, mail: false }));
 });
+
+test('Round 4: lock with your face or fingerprint; nothing sent, no password', () => {
+  assert.match(APP_HTML, /id="s-lock"/); assert.match(APP_HTML, />Lock TruDaze with Face ID</);
+  assert.match(APP_JS, /authenticatorAttachment: 'platform', userVerification: 'required'/);
+  assert.match(APP_JS, /userVerification: 'required', timeout: 60000/);
+  const lock = APP_JS.slice(APP_JS.indexOf('Lock with your face or fingerprint'), APP_JS.indexOf('---------- start ----------'));
+  assert.doesNotMatch(lock, /fetch\(|getJson\(|post\(/, 'the lock talks to no server');
+  assert.match(APP_JS, /if \(lockId\(\) && setup\.done\) \{ lockedNext = T\.firstScreen\(setup, resume\); show\('lock'\); \}/);
+  assert.match(APP_JS, /Date\.now\(\) - hiddenAt > 5 \* 60e3/, 'locks again after 5 minutes away');
+});

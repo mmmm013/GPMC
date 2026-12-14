@@ -713,6 +713,7 @@
 
   /* ---------- Settings ---------- */
   function renderSettings() {
+    renderLock();
     renderAllow('allow-settings');
     var ul = $('accounts'); ul.textContent = '';
     var acct = msAccount();
@@ -757,16 +758,69 @@
   });
 
   /* Opening the app again later: fresh data, quietly. */
+  /* Locked again after 5 minutes away, so a phone left on a table does not stay open. */
+  var hiddenAt = 0;
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') hiddenAt = Date.now();
+    if (document.visibilityState === 'visible' && lockId() && setup.done && current !== 'lock' && hiddenAt && Date.now() - hiddenAt > 5 * 60e3) { lockedNext = current; show('lock'); }
+  });
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible') dayCheck();
     if (document.visibilityState === 'visible' && Date.now() - loadedAt > 10 * 60e3) refresh();
   });
   setInterval(function () { tick(); dayCheck(); }, 30000);
 
+
+  /* ---------- Lock with your face or fingerprint (GD, 2026-12-14: "we use only bio") ----------
+     A passkey made on this phone (WebAuthn, platform authenticator, user verification required). The phone checks the
+     face or fingerprint; TruDaze only learns "yes". Nothing is sent anywhere: the passkey's id stays on this phone, and
+     unlocking is checked here. It locks the screen; the marks themselves are in the phone's own storage. */
+  var LOCK_KEY = 'tdz-lock';
+  function lockId() { try { return store.getItem(LOCK_KEY) || ''; } catch (e) { return ''; } }
+  function b64(buf) { var s = ''; new Uint8Array(buf).forEach(function (x) { s += String.fromCharCode(x); }); return btoa(s); }
+  function unb64(t) { var s = atob(t), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+  function rand(n) { var u = new Uint8Array(n); crypto.getRandomValues(u); return u; }
+  function canLock() {
+    if (!window.PublicKeyCredential || !PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) return Promise.resolve(false);
+    return PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(function () { return false; });
+  }
+  function askFace() {
+    return navigator.credentials.get({ publicKey: { challenge: rand(32), allowCredentials: [{ type: 'public-key', id: unb64(lockId()) }], userVerification: 'required', timeout: 60000 } });
+  }
+  function renderLock() {
+    canLock().then(function (ok) {
+      $('lock-box').hidden = !ok && !lockId();
+      var on = !!lockId();
+      $('lock-state').textContent = on ? 'On. TruDaze opens only with your face or fingerprint.' : 'Off. Turn it on, and TruDaze opens only with your face or fingerprint. No password, ever.';
+      $('lock-on').hidden = on; $('lock-off').hidden = !on;
+    });
+  }
+  $('lock-on').addEventListener('click', function () {
+    navigator.credentials.create({ publicKey: {
+      challenge: rand(32), rp: { name: 'TruDaze', id: location.hostname },
+      user: { id: rand(16), name: 'TruDaze on this phone', displayName: 'TruDaze' },
+      pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+      authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'preferred' }, timeout: 60000
+    } }).then(function (c) {
+      try { store.setItem(LOCK_KEY, b64(c.rawId)); } catch (e) { /* ignore */ }
+      renderLock(); note('Locked. From now on, TruDaze opens with your face or fingerprint.');
+    }).catch(function () { note('The lock was not turned on. Nothing changed.', true); });
+  });
+  $('lock-off').addEventListener('click', function () {
+    askFace().then(function () { try { store.removeItem(LOCK_KEY); } catch (e) { /* ignore */ } renderLock(); note('The lock is off.'); })
+      .catch(function () { note('Not changed. The lock stays on.', true); });
+  });
+  var lockedNext = null;
+  $('unlock').addEventListener('click', function () {
+    askFace().then(function () { var n = lockedNext; lockedNext = null; show(n || 'today'); if (n === 'today') refresh(); })
+      .catch(function () { note('Not opened. Tap Open TruDaze to try again.', true); });
+  });
+
   /* ---------- start ---------- */
   var resume = T.takeResume(store);
   tick();
-  show(T.firstScreen(setup, resume));
+  if (lockId() && setup.done) { lockedNext = T.firstScreen(setup, resume); show('lock'); }
+  else show(T.firstScreen(setup, resume));
   if (pending) note(pending[0], pending[1]);
   refresh().then(function () {
     if (justConnected && msAccount()) { setup.calendar = 'connected'; setup.email = 'connected'; save(); }
