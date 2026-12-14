@@ -1,7 +1,7 @@
 {
   "name": "TruDaze",
   "short_name": "TruDaze",
-  "description": "Your day on one calm screen: the weather, your calendar, and who needs you.",
+  "description": "Your day on one calm screen: the weather, what's on in town, and Body check.",
   "id": "/",
   "start_url": "/app/",
   "scope": "/",
