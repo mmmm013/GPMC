@@ -31,6 +31,10 @@ export default function GlobalPlayer() {
   });
   const [pendingPlay, setPendingPlay] = useState(false);
   const [isPickingRandom, setIsPickingRandom] = useState(false);
+  /* True while the song now loaded was chosen BY the random pick, not by the
+     person. If such a song will not load, Play must not look broken: it falls
+     back to /listen, which is where Play went before random play existed. */
+  const cameFromRandomRef = useRef(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const playStartRef = useRef<number>(0);
 
@@ -67,6 +71,8 @@ export default function GlobalPlayer() {
       if (audioRef.current) {
         audioRef.current.pause();
       }
+
+      cameFromRandomRef.current = false;
 
       let safeArtist = e.detail.vocalist || "G Putnam Music";
       if (safeArtist.toLowerCase().includes("mayker")) {
@@ -154,6 +160,14 @@ export default function GlobalPlayer() {
       setIsLoading(false);
       setIsPlaying(false);
       setPendingPlay(false);
+      if (cameFromRandomRef.current) {
+        /* Nobody asked for THIS song -- the pick did. A song that will not
+           load must not leave Play looking dead, so go where every song
+           plays, exactly as Play did before random play existed. */
+        cameFromRandomRef.current = false;
+        window.location.href = '/listen';
+        return;
+      }
       const mediaErr = audio.error;
       let errMsg = 'Playback error';
       if (mediaErr) {
@@ -257,6 +271,7 @@ export default function GlobalPlayer() {
         window.location.href = '/listen';
         return;
       }
+      cameFromRandomRef.current = true;
       setPendingPlay(true);
       setIsPlaying(false);
       window.dispatchEvent(new CustomEvent('stop-all-audio', { detail: { source: 'global' } }));
