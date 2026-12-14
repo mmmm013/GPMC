@@ -60,6 +60,10 @@
     if (name === 'body') renderBody();
     if (name === 'history') renderHistory();
     if (name === 'doctor') renderDoctor();
+    if (name === 'meds') renderMeds();
+    if (name === 'bills') renderBills();
+    if (name === 'phonehelp') renderHelp();
+    if (name === 'share') $('share-words').textContent = SHARE_WORDS;
     window.scrollTo(0, 0);
     var h = document.querySelector('#s-' + name + ' h1'); if (h) h.focus({ preventScroll: true });
   }
@@ -324,7 +328,13 @@
   var local = null;
   function loadLocal() {
     if (!T.nearNormal(setup.town) || !allowed('events')) { local = null; return Promise.resolve(); }
-    return getJson('/api/local').then(function (j) { local = j; }).catch(function () { local = null; });
+    return getJson('/api/local').then(function (j) {
+      local = j; try { store.setItem('tdz-local', JSON.stringify({ at: Date.now(), j: j })); } catch (e) { /* ignore */ }
+    }).catch(function () {
+      /* No signal: the last events, marked with when they were fetched. */
+      var c = null; try { c = JSON.parse(store.getItem('tdz-local') || 'null'); } catch (e) { c = null; }
+      local = c && c.j ? Object.assign({}, c.j, { asOf: c.at }) : null;
+    });
   }
   function renderLocal() {
     var events = local && local.events || [];
@@ -340,7 +350,7 @@
         /^https:\/\/(www\.)?normalil\.gov\//.test(String(e.link || '')) ? el('a', { class: 'more', href: e.link, rel: 'noopener', target: '_blank', text: 'More about this' }) : null
       ]));
     });
-    $('local-src').textContent = 'From ' + (local.source || 'the Town of Normal’s public calendar') + '.';
+    $('local-src').textContent = 'From ' + (local.source || 'the Town of Normal’s public calendar') + '.' + (local.asOf ? ' No signal: as of ' + new Date(local.asOf).toLocaleString('en-US', { weekday: 'long', hour: 'numeric', minute: '2-digit' }) + '.' : '');
   }
 
   function renderToday() {
@@ -589,6 +599,12 @@
     ['front', 'back'].forEach(function (side) {
       figs.appendChild(el('figure', { class: 'doc-fig' }, [drawFigure(side, { tap: false, counts: tl.spotCounts, max: tl.max }), el('figcaption', { text: side === 'front' ? 'Front' : 'Back' })]));
     });
+    var dm = $('doc-meds'); dm.textContent = '';
+    if (meds.length) {
+      var ml = el('ul', { class: 'doc-list' });
+      meds.forEach(function (m) { ml.appendChild(el('li', { text: m.name + ([m.dose, m.when].filter(Boolean).length ? ': ' + [m.dose, m.when].filter(Boolean).join(', ') : '') })); });
+      dm.appendChild(el('div', { class: 'doc-sec' }, [el('h2', { text: 'Medicines I take' }), ml]));
+    }
     var lists = $('doc-lists'); lists.textContent = '';
     lists.appendChild(el('div', { class: 'doc-sec' }, [el('h2', { text: 'Rough days' }), el('p', { class: 'doc-big', text: tl.rough + ' of ' + histRange + ' days' })]));
     lists.appendChild(docTable('Symptoms', tl.sym));
@@ -636,7 +652,7 @@
   $('nudge-save').addEventListener('click', function () { show('history'); var c = $('copy-box'); if (c && c.scrollIntoView) c.scrollIntoView(); });
   $('nudge-later').addEventListener('click', function () { try { store.setItem(NUDGE_AT, B.dayKey()); } catch (e) { /* ignore */ } renderNudge(); });
   $('copy-save').addEventListener('click', function () {
-    var k = B.dayKey(), text = B.copyText(bodyMarks, k), name = B.copyName(k), file = null;
+    var k = B.dayKey(), text = B.copyText(bodyMarks, k, { meds: meds, bills: bills }), name = B.copyName(k), file = null;
     function download() {
       var url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
       var a = el('a', { href: url, download: name }); document.body.appendChild(a); a.click();
@@ -658,6 +674,9 @@
     f.text().then(function (text) {
       var n = B.mergeCopy(bodyMarks, text);
       if (n < 0) { note('That file is not a TruDaze copy. Nothing was changed.', true); return; }
+      var x = B.copyExtras(text), have = function (list, it) { return list.some(function (z) { return z.name.toLowerCase() === String(it.name).toLowerCase(); }); };
+      x.meds.forEach(function (m) { if (!have(meds, m)) meds.push(m); }); x.bills.forEach(function (b) { if (!have(bills, b)) bills.push(b); });
+      saveList('tdz-meds', meds); saveList('tdz-bills', bills);
       B.save(store, bodyMarks); renderHistory();
       note('Brought back ' + n + (n === 1 ? ' day' : ' days') + '. Nothing already on this phone was changed.');
     }).catch(function () { note('That file could not be read. Nothing was changed.', true); });
@@ -704,6 +723,83 @@
   });
 
   $('body-rough').addEventListener('click', function () { if (!markDay) return; B.toggleRough(bodyMarks, markDay); keep(); renderBody(); });
+
+
+  /* ---------- Round 5 (GD, 2026-12-14): medicines, what I pay, phone help, set it up for someone ----------
+     Medicines and the monthly list are kept on this phone only (like the body marks) and go into "Keep a copy". */
+  function loadList(key) { try { var a = JSON.parse(store.getItem(key) || '[]'); return Array.isArray(a) ? a.filter(function (x) { return x && x.name; }).slice(0, 60) : []; } catch (e) { return []; } }
+  function saveList(key, a) { try { store.setItem(key, JSON.stringify(a)); } catch (e) { /* ignore */ } }
+  function clean(v, n) { return String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); }
+  var meds = loadList('tdz-meds'), bills = loadList('tdz-bills');
+  function delButton(onDel) { var b = el('button', { type: 'button', class: 'btn s row-del', text: 'Remove' }); b.addEventListener('click', onDel); return b; }
+  function renderMeds() {
+    var ol = $('med-list'); ol.textContent = '';
+    if (!meds.length) ol.appendChild(el('li', { class: 'item' }, [el('p', { class: 'dim', text: 'No medicines yet. Add them below.' })]));
+    meds.forEach(function (m, i) {
+      ol.appendChild(el('li', { class: 'item' }, [el('div', { class: 'rowline' }, [
+        el('p', { class: 'what', text: m.name }),
+        delButton(function () { meds.splice(i, 1); saveList('tdz-meds', meds); renderMeds(); note('Removed.'); })
+      ]), el('p', { class: 'where', text: [m.dose, m.when].filter(Boolean).join(', ') })]));
+    });
+  }
+  $('med-add').addEventListener('click', function () {
+    var m = { name: clean($('med-name').value, 60), dose: clean($('med-dose').value, 40), when: clean($('med-when').value, 40) };
+    if (!m.name) { note('Type the medicine first.', true); $('med-name').focus(); return; }
+    meds.push(m); saveList('tdz-meds', meds); ['med-name', 'med-dose', 'med-when'].forEach(function (id) { $(id).value = ''; });
+    renderMeds(); note('Added. It will print on your doctor page.');
+  });
+  function money(n) { return '$' + (Math.round(n * 100) / 100).toFixed(2); }
+  function monthKey() { var d = new Date(); return d.getFullYear() + '-' + (d.getMonth() + 1); }
+  function renderBills() {
+    var ol = $('bill-list'); ol.textContent = '';
+    var total = bills.reduce(function (t, b) { return t + (Number(b.amount) || 0); }, 0);
+    $('bill-total').textContent = bills.length ? 'About ' + money(total) + ' a month, ' + money(total * 12) + ' a year' : 'Nothing listed yet.';
+    var checked = ''; try { checked = store.getItem('tdz-bills-checked') || ''; } catch (e) { /* ignore */ }
+    $('bill-check').hidden = !bills.length || checked === monthKey();
+    bills.slice().sort(function (a, b) { return (a.day || 99) - (b.day || 99); }).forEach(function (b) {
+      var i = bills.indexOf(b);
+      ol.appendChild(el('li', { class: 'item' }, [el('div', { class: 'rowline' }, [
+        el('p', { class: 'what', text: b.name + ': ' + money(Number(b.amount) || 0) }),
+        delButton(function () { bills.splice(i, 1); saveList('tdz-bills', bills); renderBills(); note('Removed from your list. Remember to cancel it with the company.'); })
+      ]), b.day ? el('p', { class: 'where', text: 'Paid on the ' + b.day + (b.day % 10 === 1 && b.day !== 11 ? 'st' : b.day % 10 === 2 && b.day !== 12 ? 'nd' : b.day % 10 === 3 && b.day !== 13 ? 'rd' : 'th') }) : null]));
+    });
+  }
+  $('bill-add').addEventListener('click', function () {
+    var amt = parseFloat(String($('bill-amt').value).replace(/[^0-9.]/g, '')), day = parseInt($('bill-day').value, 10);
+    var b = { name: clean($('bill-name').value, 60), amount: isFinite(amt) ? amt : 0, day: day >= 1 && day <= 31 ? day : 0 };
+    if (!b.name) { note('Type what it is first.', true); $('bill-name').focus(); return; }
+    bills.push(b); saveList('tdz-bills', bills); ['bill-name', 'bill-amt', 'bill-day'].forEach(function (id) { $(id).value = ''; });
+    renderBills(); note('Added.');
+  });
+  $('bill-checked').addEventListener('click', function () { try { store.setItem('tdz-bills-checked', monthKey()); } catch (e) { /* ignore */ } renderBills(); note('Thank you. I will ask again next month.'); });
+
+  /* Phone help: plain steps to the phone's own settings. TruDaze changes nothing on the phone. */
+  var HELP = [
+    { t: 'Make all text bigger', i: ['Settings', 'Display & Brightness', 'Text Size', 'drag the slider right'], a: ['Settings', 'Display', 'Font size', 'drag the slider right'] },
+    { t: 'Make things easier to see', i: ['Settings', 'Accessibility', 'Display & Text Size', 'turn on Bold Text, Increase Contrast and Reduce Transparency'], a: ['Settings', 'Accessibility', 'turn on High contrast text'] },
+    { t: 'Quiet a noisy app', i: ['Settings', 'Notifications', 'tap the app', 'turn off Allow Notifications'], a: ['Settings', 'Notifications', 'App notifications', 'turn the app off'] },
+    { t: 'Block a caller', i: ['Phone', 'Recents', 'tap the (i) next to the number', 'Block this Caller'], a: ['Phone', 'Recents', 'press and hold the number', 'Block'] },
+    { t: 'Silence unknown callers', i: ['Settings', 'Apps', 'Phone', 'turn on Silence Unknown Callers'], a: ['Phone', 'the three dots', 'Settings', 'Blocked numbers', 'turn on Unknown'] },
+    { t: 'Find a lost phone', i: ['On another device, go to icloud.com/find', 'sign in', 'choose your phone'], a: ['On another device, go to google.com/android/find', 'sign in', 'choose your phone'] }
+  ];
+  function renderHelp() {
+    var box = $('help-cards'); if (box.childNodes.length) return;
+    HELP.forEach(function (h) {
+      box.appendChild(el('div', { class: 'card calm' }, [
+        el('p', { class: 'cardtitle', text: h.t }),
+        el('p', { class: 'small', text: 'iPhone: ' + h.i.join(' → ') + '.' }),
+        el('p', { class: 'small', text: 'Android: ' + h.a.join(' → ') + '. (Names can differ a little by phone.)' })
+      ]));
+    });
+  }
+
+  /* Set it up for someone: words to send, copied only when tapped. */
+  var SHARE_WORDS = 'Here is TruDaze: one calm screen for your day. On your phone, open trudaze.com in Safari (iPhone) or Chrome (Android) and tap "Put TruDaze on your phone". It shows every step. Then open it and answer five short questions. Nothing to buy from an app store, and your information stays on your phone.';
+  $('share-copy').addEventListener('click', function () {
+    var done = function () { note('Copied. Paste it into a text or an email.'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(SHARE_WORDS).then(done).catch(function () { note('Copy did not work here. Press and hold the words above to copy them.', true); });
+    else note('Press and hold the words above to copy them.', true);
+  });
 
   /* Settings: delete the body history. */
   $('ask-body-delete').addEventListener('click', function () { note(''); show('body-confirm'); });

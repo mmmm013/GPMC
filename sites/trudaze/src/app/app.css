@@ -176,3 +176,9 @@ html.bigtext body{zoom:1.22}
 .allow b{display:block;font-size:21px}
 .allow .why{display:block;color:var(--dim);font-size:18px}
 .allow label.off{opacity:.65}
+.more{gap:10px}
+.steps{margin:8px 0;padding-left:1.3em;display:flex;flex-direction:column;gap:8px;font-size:19px;line-height:1.4}
+.scam{border-color:#c62828}
+.row-del{margin-left:auto}
+.item .rowline{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+@media print{#doc-meds h2{margin-top:10px}}

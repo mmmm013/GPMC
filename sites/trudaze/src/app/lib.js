@@ -383,8 +383,18 @@
      what the app kept, so he can save a copy as a file (Files, AirDrop, mail to himself) and bring it back later.
      The copy goes only where he sends it; TruDaze never sees it. */
   var COPY_KIND = 'trudaze-body-marks';
-  function copyText(b, todayK) {
-    return JSON.stringify({ kind: COPY_KIND, v: 1, saved: todayK || dayKey(), body: { v: b.v, days: b.days, custom: b.custom } }, null, 1);
+  function copyText(b, todayK, extra) {
+    var o = { kind: COPY_KIND, v: 1, saved: todayK || dayKey(), body: { v: b.v, days: b.days, custom: b.custom } };
+    if (extra) { o.meds = extra.meds || []; o.bills = extra.bills || []; }
+    return JSON.stringify(o, null, 1);
+  }
+  /* The medicines and the monthly list in a copy (cleaned; anything odd is left out). */
+  function copyExtras(text) {
+    var o; try { o = JSON.parse(String(text)); } catch (e) { return { meds: [], bills: [] }; }
+    var str = function (v, n) { return String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); };
+    var meds = (Array.isArray(o && o.meds) ? o.meds : []).map(function (m) { return { name: str(m && m.name, 60), dose: str(m && m.dose, 40), when: str(m && m.when, 40) }; }).filter(function (m) { return m.name; }).slice(0, 60);
+    var bills = (Array.isArray(o && o.bills) ? o.bills : []).map(function (b) { var a = Number(b && b.amount), d = Number(b && b.day); return { name: str(b && b.name, 60), amount: isFinite(a) && a >= 0 ? a : 0, day: d >= 1 && d <= 31 ? Math.floor(d) : 0 }; }).filter(function (b) { return b.name; }).slice(0, 60);
+    return { meds: meds, bills: bills };
   }
   function copyName(todayK) { return 'TruDaze marks ' + (todayK || dayKey()) + '.json'; }
   /* Reads a copy and adds it to the marks on this phone. Nothing on the phone is lost: a day marked in both keeps
@@ -419,7 +429,7 @@
     dayKey: dayKey, addDays: addDays, labelOf: labelOf, chips: chips, addCustom: addCustom, removeCustom: removeCustom, customList: customList, CUSTOM_MAX: CUSTOM_MAX, blank: blankBody, load: loadBody, save: saveBody, erase: deleteBody,
     dayOf: dayOf, toggleMark: toggleMark, toggleRough: toggleRough, markCount: markCount, dotSize: dotSize, tally: tally,
     monthCells: monthCells, dateWords: dateWords, rangeWords: rangeWords, shade: shade,
-    copyText: copyText, copyName: copyName, mergeCopy: mergeCopy
+    copyText: copyText, copyName: copyName, mergeCopy: mergeCopy, copyExtras: copyExtras
   };
 
   root.TDZ = {

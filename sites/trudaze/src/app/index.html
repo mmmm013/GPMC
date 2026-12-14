@@ -131,20 +131,6 @@
       <button type="button" class="btn s" id="big-text" aria-pressed="false">Bigger text</button>
     </div>
 
-    <div class="card bodycard" id="bodycard">
-      <p class="cardtitle">Body today</p>
-      <button type="button" class="btn rough big" id="rough" aria-pressed="false">Rough day</button>
-      <p class="small dim" id="rough-hint" hidden>Marked for today. Tap again to clear.</p>
-      <button type="button" class="btn p big" data-go="body">Mark where</button>
-      <p class="marked" id="body-today" hidden></p>
-      <button type="button" class="btn s" data-go="history">History</button>
-      <div id="copy-nudge" class="nudge" hidden>
-        <p class="small">It has been a while since you saved a copy of your marks.</p>
-        <button type="button" class="btn p" id="nudge-save">Save a copy now</button>
-        <button type="button" class="btn s" id="nudge-later">Not now</button>
-      </div>
-    </div>
-
     <div class="card weather" id="weather" aria-live="polite">
       <p class="k" id="w-town">Weather</p>
       <p class="dim" id="w-wait">Getting the weather&hellip;</p>
@@ -167,6 +153,28 @@
       <h2>Around Bloomington-Normal this week</h2>
       <ol class="list" id="local"></ol>
       <p class="small dim" id="local-src"></p>
+    </div>
+
+    <div class="card bodycard" id="bodycard">
+      <p class="cardtitle">Body today</p>
+      <button type="button" class="btn rough big" id="rough" aria-pressed="false">Rough day</button>
+      <p class="small dim" id="rough-hint" hidden>Marked for today. Tap again to clear.</p>
+      <button type="button" class="btn p big" data-go="body">Mark where</button>
+      <p class="marked" id="body-today" hidden></p>
+      <button type="button" class="btn s" data-go="history">History</button>
+      <div id="copy-nudge" class="nudge" hidden>
+        <p class="small">It has been a while since you saved a copy of your marks.</p>
+        <button type="button" class="btn p" id="nudge-save">Save a copy now</button>
+        <button type="button" class="btn s" id="nudge-later">Not now</button>
+      </div>
+    </div>
+
+    <div class="card calm more" id="more">
+      <p class="cardtitle">More for you</p>
+      <button type="button" class="btn s big" data-go="meds">My medicines</button>
+      <button type="button" class="btn s big" data-go="bills">What I pay each month</button>
+      <button type="button" class="btn s big" data-go="phonehelp">Phone help and scam safety</button>
+      <button type="button" class="btn s big" data-go="share">Set it up for someone</button>
     </div>
 
     <div class="foot">
@@ -261,11 +269,80 @@
     <p class="doc-line small">Each number is how many days it was marked. Marked by tapping, on the phone.</p>
     <div class="doc-figs" id="doc-figs"></div>
     <p class="small doc-scale"><span class="sw s1"></span><span class="sw s3"></span><span class="sw s5"></span> lighter: fewer days, darker: more days</p>
+    <div id="doc-meds"></div>
     <div id="doc-lists"></div>
     <p class="small doc-made" id="doc-made"></p>
   </section>
 
   <!-- ============ SETTINGS ============ -->
+  <!-- ============ MY MEDICINES (on this phone only) ============ -->
+  <section id="s-meds" class="screen" hidden>
+    <h1 tabindex="-1">My medicines</h1>
+    <p class="lede">Kept on this phone only. They print on your doctor page.</p>
+    <ol class="list" id="med-list"></ol>
+    <div class="card calm">
+      <label for="med-name" class="label">Medicine</label>
+      <input id="med-name" type="text" maxlength="60" autocomplete="off" enterkeyhint="next">
+      <label for="med-dose" class="label">How much</label>
+      <input id="med-dose" type="text" maxlength="40" autocomplete="off" placeholder="For example: 1 pill, 10 mg" enterkeyhint="next">
+      <label for="med-when" class="label">When</label>
+      <input id="med-when" type="text" maxlength="40" autocomplete="off" placeholder="For example: morning and night" enterkeyhint="done">
+      <button type="button" class="btn p big" id="med-add">Add this medicine</button>
+    </div>
+    <button type="button" class="btn s" data-go="today">Back to my day</button>
+  </section>
+
+  <!-- ============ WHAT I PAY EACH MONTH (on this phone only) ============ -->
+  <section id="s-bills" class="screen" hidden>
+    <h1 tabindex="-1">What I pay each month</h1>
+    <p class="lede">Your own list, kept on this phone only. Once a month TruDaze asks: still using these?</p>
+    <p class="card big-count" id="bill-total"></p>
+    <div class="nudge" id="bill-check" hidden>
+      <p class="small">It&rsquo;s a new month. Still using all of these? Remove any you don&rsquo;t use, then cancel them with the company.</p>
+      <button type="button" class="btn s" id="bill-checked">Yes, I checked</button>
+    </div>
+    <ol class="list" id="bill-list"></ol>
+    <div class="card calm">
+      <label for="bill-name" class="label">What it is</label>
+      <input id="bill-name" type="text" maxlength="60" autocomplete="off" placeholder="For example: phone, streaming" enterkeyhint="next">
+      <label for="bill-amt" class="label">How much a month (dollars)</label>
+      <input id="bill-amt" type="text" inputmode="decimal" maxlength="10" autocomplete="off" enterkeyhint="next">
+      <label for="bill-day" class="label">Day of the month it&rsquo;s paid</label>
+      <input id="bill-day" type="text" inputmode="numeric" maxlength="2" autocomplete="off" enterkeyhint="done">
+      <button type="button" class="btn p big" id="bill-add">Add it</button>
+    </div>
+    <button type="button" class="btn s" data-go="today">Back to my day</button>
+  </section>
+
+  <!-- ============ PHONE HELP AND SCAM SAFETY ============ -->
+  <section id="s-phonehelp" class="screen" hidden>
+    <h1 tabindex="-1">Phone help</h1>
+    <p class="lede">TruDaze can&rsquo;t change your phone&rsquo;s settings, but here is exactly where they are.</p>
+    <div class="card calm scam">
+      <p class="cardtitle">Scam safety: five signs</p>
+      <ol class="steps">
+        <li>They say you must act <b>right now</b>, or something bad will happen.</li>
+        <li>They want payment by <b>gift card, wire, crypto or a payment app</b>.</li>
+        <li>They ask for a <b>code</b> that was just texted to you. Never share it.</li>
+        <li>They say they are your <b>bank, the government, a grandchild or tech support</b>, and you didn&rsquo;t call them.</li>
+        <li>A text has a <b>link</b> about a package, a toll, or your account.</li>
+      </ol>
+      <p><b>What to do:</b> hang up or don&rsquo;t reply. Call the company back at the number on your card or bill. Tell someone you trust. Report it at <b>reportfraud.ftc.gov</b>.</p>
+    </div>
+    <div id="help-cards"></div>
+    <button type="button" class="btn s" data-go="today">Back to my day</button>
+  </section>
+
+  <!-- ============ SET IT UP FOR SOMEONE ============ -->
+  <section id="s-share" class="screen" hidden>
+    <h1 tabindex="-1">Set it up for someone</h1>
+    <p class="lede">Helping a parent or a friend? Send them these words, then sit with them for the five short steps.</p>
+    <div class="card calm"><p id="share-words"></p></div>
+    <button type="button" class="btn p big" id="share-copy">Copy these words</button>
+    <a class="btn s big" href="/help/guide.html" target="_blank" rel="noopener">Open the one-page guide to print</a>
+    <button type="button" class="btn s" data-go="today">Back to my day</button>
+  </section>
+
   <section id="s-settings" class="screen" hidden>
     <h1 tabindex="-1">Settings</h1>
     <h2>Your accounts</h2>
