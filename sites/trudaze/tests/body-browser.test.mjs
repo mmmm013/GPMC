@@ -43,7 +43,12 @@ test('A5 in a real browser, marking the body sends nothing that carries a mark',
     page.on('pageerror', (e) => errors.push(e.message));
     await ctx.route((u) => !u.href.startsWith(`http://localhost:${port}/`), (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(/open-meteo/.test(r.request().url()) ? WEATHER : {}) }));
     await page.addInitScript(() => { if (!localStorage.getItem('tdz-setup')) localStorage.setItem('tdz-setup', JSON.stringify({ name: 'Test', town: { label: 'Normal, Illinois', lat: 40.5142, lon: -88.9906 }, calendar: 'skipped', email: 'skipped', done: true })); });
+    /* The lock is always on (GD, 2026-12-15): a pretend face-or-fingerprint reader stands in for the phone's own. */
+    const cdp = await ctx.newCDPSession(page);
+    await cdp.send('WebAuthn.enable');
+    await cdp.send('WebAuthn.addVirtualAuthenticator', { options: { protocol: 'ctap2', transport: 'internal', hasResidentKey: true, hasUserVerification: true, isUserVerified: true } });
     await page.goto(`http://localhost:${port}/app/`);
+    await page.click('#must-lock');
     await page.click('#rough');
     assert.equal(await page.getAttribute('#rough', 'aria-pressed'), 'true');
     await page.click('#bodycard >> text=Mark where');
@@ -80,6 +85,7 @@ test('A5 in a real browser, marking the body sends nothing that carries a mark',
     await page.click('#s-body >> text=History');
     assert.match(await page.textContent('#counts'), new RegExp(OWN + '1 day'));
     await page.reload();
+    await page.click('#unlock');  /* locked again on reopening: only the face or fingerprint opens it */
     await page.click('#s-today [data-go="settings"]');
     await page.click('#ask-body-delete');
     await page.click('#body-delete');

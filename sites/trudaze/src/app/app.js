@@ -40,6 +40,8 @@
   /* Each screen is a step in the phone's own history, so Android's Back button and a browser's Back stay inside
      TruDaze (GD, 2026-12-14, Round 1). */
   function show(name, fromHistory) {
+    /* The lock is always on (GD, 2026-12-15): once set up, nothing opens until a face or fingerprint is set. */
+    if (setup.done && !lockId() && name !== 'mustlock') { mustLockNext = name; name = 'mustlock'; }
     if (name !== 'body' && name !== 'own-remove') markDay = null;
     if (window.speechSynthesis && speaking) { window.speechSynthesis.cancel(); speaking = false; $('read-day').textContent = 'Read my day to me'; }
     if (!fromHistory) {
@@ -58,6 +60,7 @@
     if (name === 'today') renderToday();
     if (name === 'settings') renderSettings();
     if (name === 'body') renderBody();
+    if (name === 'mustlock') renderMustLock();
     if (name === 'history') renderHistory();
     if (name === 'doctor') renderDoctor();
     if (name === 'meds') renderMeds();
@@ -909,7 +912,7 @@
       var list = locks();
       $('lock-box').hidden = !ok && !list.length;
       $('lock-state').textContent = list.length ? 'On. TruDaze opens only with your face or fingerprint.' + (list.length < 2 ? ' Add a backup below.' : '') : 'Off. Turn it on, and TruDaze opens only with your face or fingerprint. No password, ever.';
-      $('lock-on').hidden = list.length > 0; $('lock-off').hidden = !list.length;
+      $('lock-on').hidden = list.length > 0;
       $('lock-add-backup').hidden = list.length !== 1;
       /* This device already holds the first passkey: a second one here would be the same lock, so offer only another device. */
       $('backup-here').hidden = list.some(function (k) { return k.kind !== 'cross-platform'; });
@@ -942,9 +945,20 @@
   $('lock-on').addEventListener('click', function () { addKey('platform', 'primary', 'Face or fingerprint on this device'); });
   $('backup-here').addEventListener('click', function () { addKey('platform', 'backup', 'This device (face or fingerprint)'); });
   $('backup-key').addEventListener('click', function () { addKey('cross-platform', 'backup', 'Security key or another phone'); });
-  $('lock-off').addEventListener('click', function () {
-    askFace().then(function () { saveLocks([]); renderLock(); note('The lock is off.'); })
-      .catch(function () { note('Not changed. The lock stays on.', true); });
+  /* No "turn off the lock": GD, 2026-12-15, the lock is always on and is the only way in. */
+  var mustLockNext = null;
+  function renderMustLock() {
+    canLock().then(function (ok) {
+      $('must-lock').hidden = !ok;
+      $('must-lock-why').textContent = ok ? 'Your phone checks your face or fingerprint. TruDaze never sees it.'
+        : 'This phone has no face or fingerprint set up yet. Turn on Face ID or fingerprint in your phone\u2019s Settings, then open TruDaze again.';
+    });
+  }
+  $('must-lock').addEventListener('click', function () {
+    makeKey('platform').then(function (c) {
+      saveLocks([{ id: b64(c.rawId), name: 'Face or fingerprint on this device', role: 'primary', kind: 'platform' }]);
+      var n = mustLockNext || 'today'; mustLockNext = null; note('Locked. From now on, only your face or fingerprint opens TruDaze.'); show(n); if (n === 'today') refresh();
+    }).catch(function () { note('Not locked yet. Tap the button to try again.', true); });
   });
   var lockedNext = null;
   $('unlock').addEventListener('click', function () {

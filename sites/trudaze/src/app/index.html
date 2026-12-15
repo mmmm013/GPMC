@@ -35,6 +35,14 @@
     <p class="small dim">Your phone checks your face or fingerprint. TruDaze never sees it.</p>
   </section>
 
+  <!-- ============ MUST LOCK (GD, 2026-12-15: "make the lock always on") ============ -->
+  <section id="s-mustlock" class="screen" hidden>
+    <h1 tabindex="-1">One last step: lock TruDaze.</h1>
+    <p class="lede">The only way into TruDaze is your face or your fingerprint. No login. No password. Not ever.</p>
+    <button type="button" class="btn p big" id="must-lock">Lock TruDaze with my face or fingerprint</button>
+    <p class="small dim" id="must-lock-why">Your phone checks your face or fingerprint. TruDaze never sees it.</p>
+  </section>
+
   <!-- ============ SETUP ============ -->
   <section id="s-welcome" class="screen" hidden>
     <h1 tabindex="-1">Hi. I&rsquo;m TruDaze.</h1>
@@ -46,7 +54,7 @@
         <li>I don&rsquo;t copy your information, and I never sell or share it.</li>
         <li>I don&rsquo;t decide anything for you. You choose. I only show and remind.</li>
         <li>I use only what you allow, the way you want it done.</li>
-        <li>No password, ever. You can lock me with your face or fingerprint.</li>
+        <li>No login and no password, ever. The only way in is your face or your fingerprint.</li>
       </ul>
     </div>
     <p class="lede">Let&rsquo;s set it up. Five short steps, one at a time.</p>
@@ -363,7 +371,6 @@
         <button type="button" class="btn s" id="backup-here">Backup: this device (face or fingerprint)</button>
         <button type="button" class="btn s" id="backup-key">Backup: a security key or another phone</button>
       </div>
-      <button type="button" class="btn s" id="lock-off" hidden>Turn off the lock</button>
     </div>
     <h2>What TruDaze may use</h2>
     <div class="allow" id="allow-settings"></div>
