@@ -219,7 +219,7 @@
   $('town-words').addEventListener('keydown', function (e) { if (e.key === 'Enter') findTown(); });
 
   $('finish').addEventListener('click', function () {
-    setup.done = true; save(); note(''); show('today'); refresh();
+    setup.done = true; setup.doneAt = Date.now(); save(); note(''); show('today'); refresh();
   });
   $('again').addEventListener('click', function () { note(''); show('step1'); });
 
@@ -358,8 +358,16 @@
 
   function renderToday() {
     $('read-day').hidden = !('speechSynthesis' in window);
-    tick(); renderBodyCard(); renderNudge(); renderWeather(); renderCalendar(); renderNeeds(); renderLocal();
+    tick(); renderBodyCard(); renderNudge(); renderWeather(); renderCalendar(); renderNeeds(); renderLocal(); renderWeekAsk();
   }
+  /* One week after setup, ask once: keep it or not (GD, 2026-12-15). The answer stays on this phone. */
+  function renderWeekAsk() {
+    if (!setup.doneAt) { setup.doneAt = Date.now(); save(); }
+    $('week-ask').hidden = !!setup.weekAnswer || Date.now() - setup.doneAt < 7 * 864e5;
+  }
+  $('week-keep').addEventListener('click', function () { setup.weekAnswer = 'keep'; save(); $('week-ask').hidden = true; note('Glad you\u2019re staying.'); });
+  $('week-no').addEventListener('click', function () { $('week-remove').hidden = false; });
+  $('week-stay').addEventListener('click', function () { setup.weekAnswer = 'keep'; save(); $('week-ask').hidden = true; note('Glad you\u2019re staying.'); });
 
   function refresh() {
     return Promise.all([loadServer(), loadWeather(), loadLocal()]).then(function () {

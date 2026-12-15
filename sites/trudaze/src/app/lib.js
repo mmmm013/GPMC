@@ -146,6 +146,8 @@
         calendar: s.calendar === 'connected' || s.calendar === 'skipped' ? s.calendar : '',
         email: s.email === 'connected' || s.email === 'skipped' ? s.email : '',
         done: s.done === true,
+        doneAt: isFinite(s.doneAt) && s.doneAt > 0 ? Number(s.doneAt) : 0,
+        weekAnswer: s.weekAnswer === 'keep' ? 'keep' : '',
         allow: s.allow && typeof s.allow === 'object' ? { events: s.allow.events !== false, calendar: s.allow.calendar === true, mail: s.allow.mail === true } : blankAllow()
       };
     } catch (e) { return blankSetup(); }

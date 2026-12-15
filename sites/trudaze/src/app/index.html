@@ -139,6 +139,18 @@
       <button type="button" class="btn s" id="big-text" aria-pressed="false">Bigger text</button>
     </div>
 
+    <!-- GD, 2026-12-15: "after 1 week ... ask them, do they want to keep it or not?" -->
+    <div class="card calm" id="week-ask" hidden>
+      <p class="cardtitle">You&rsquo;ve had TruDaze for a week. Do you want to keep it?</p>
+      <p class="small">Either answer is fine. Nothing is sent anywhere.</p>
+      <button type="button" class="btn p" id="week-keep">Yes, keep it</button>
+      <button type="button" class="btn s" id="week-no">No, show me how to remove it</button>
+      <div id="week-remove" hidden>
+        <p class="small"><b>First, save a copy of your marks</b> from History if you want them. Then press and hold the TruDaze icon, and tap <b>Remove App</b> (iPhone) or <b>Uninstall</b> (Android). No questions asked, and you&rsquo;re always welcome back.</p>
+        <button type="button" class="btn s" id="week-stay">Never mind, keep it</button>
+      </div>
+    </div>
+
     <div class="card weather" id="weather" aria-live="polite">
       <p class="k" id="w-town">Weather</p>
       <p class="dim" id="w-wait">Getting the weather&hellip;</p>

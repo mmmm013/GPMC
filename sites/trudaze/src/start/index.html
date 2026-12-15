@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start here · TruDaze</title>
+<meta name="description" content="TruDaze, step by step: where you are, where you're going, and what to expect. Leave any time.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#1d4f91">
+<link rel="canonical" href="https://trudaze.com/start">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap">
+<!-- GD, 2026-12-15: "When a person uses that QR code ... I want there to be step by step. I don't want there to be any
+     confusion. I want them to know where they are, where they're going, and what to expect. And they need to back out
+     if they want." The printed QR opens this page. Every step says where you are, what comes next, and has Back and Leave. -->
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--fg:#16181d;--dim:#4b515c;--line:#e1e5eb;--accent:#1d4f91;--accent-fg:#fff;--soft:#e7eef8}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1218;--card:#1a1f27;--fg:#eef0f3;--dim:#a9afba;--line:#2b313b;--accent:#7fb0ee;--accent-fg:#0f1218;--soft:#22324a}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:21px/1.5 Inter,system-ui,-apple-system,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+.brand{font-weight:900;font-size:20px;letter-spacing:.04em;color:var(--accent)}
+.bar{display:flex;gap:8px;margin:14px 0 6px}.bar i{flex:1;height:10px;border-radius:99px;background:var(--line)}.bar i.on{background:var(--accent)}
+.where{font-weight:800;color:var(--accent);margin:0 0 4px;font-size:19px}
+h1{font-size:clamp(32px,8vw,44px);line-height:1.1;margin:6px 0 12px;font-weight:900}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:14px 0}
+.card ul{margin:0;padding-left:22px}.card li{margin:0 0 8px}
+.next{background:var(--soft);border-radius:14px;padding:12px 16px;margin:16px 0;font-weight:700}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;padding:0 20px;border-radius:18px;border:none;font:800 22px Inter,system-ui,sans-serif;cursor:pointer;text-decoration:none;margin:10px 0}
+.btn.p{background:var(--accent);color:var(--accent-fg)}.btn.s{background:var(--soft);color:var(--accent)}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.leave{display:block;text-align:center;margin-top:18px;color:var(--dim);font-weight:700;padding:12px;min-height:48px}
+.btn:focus-visible,a:focus-visible{outline:3px solid #8a3b00;outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">TruDaze</div>
+
+  <section class="step" data-n="1">
+    <div class="bar" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <p class="where">Step 1 of 3 · You are here: trudaze.com</p>
+    <h1>Welcome. Here&rsquo;s what TruDaze is.</h1>
+    <div class="card"><ul>
+      <li>One calm screen for your day: the weather, what&rsquo;s on in town, and Body check to show your doctor.</li>
+      <li><b>Private. Only you get in.</b> No login and no password, not ever. The only way in is your face or your fingerprint.</li>
+      <li>Your name, your marks and your choices stay on your phone.</li>
+      <li>Nothing from an app store. Nothing to pay today.</li>
+    </ul></div>
+    <p class="next">Next: Step 2, put TruDaze on your phone. It takes about a minute.</p>
+    <button class="btn p" type="button" data-go="2">Next: put it on my phone</button>
+    <a class="leave" href="/">No thanks, leave</a>
+  </section>
+
+  <section class="step" data-n="2" hidden>
+    <div class="bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></div>
+    <p class="where">Step 2 of 3 · Put TruDaze on your phone</p>
+    <h1>Add the TruDaze icon to your home screen.</h1>
+    <div class="card"><ul>
+      <li>Tap the big button below. It shows you every tap, one screen at a time, with an arrow at the spot.</li>
+      <li>It asks for no permissions. You can remove it any time: press and hold the icon, then Remove.</li>
+    </ul></div>
+    <button class="btn p" type="button" id="install">Show me, step by step</button>
+    <p class="next">When the icon is on your home screen, come back here and tap &ldquo;I added it.&rdquo;</p>
+    <div class="row"><button class="btn s" type="button" data-go="1">&#8592; Back</button><button class="btn s" type="button" data-go="3">I added it</button></div>
+    <a class="leave" href="/">No thanks, leave</a>
+  </section>
+
+  <section class="step" data-n="3" hidden>
+    <div class="bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <p class="where">Step 3 of 3 · Open TruDaze and set it up</p>
+    <h1>Tap the new TruDaze icon.</h1>
+    <div class="card"><p style="margin:0 0 8px"><b>What to expect,</b> one question at a time:</p><ul>
+      <li>Your first name.</li>
+      <li>Your town, for the weather.</li>
+      <li>What TruDaze may use. You choose.</li>
+      <li>How TruDaze treats your information.</li>
+      <li>Lock it with your face or fingerprint. That&rsquo;s the only way in from then on.</li>
+    </ul></div>
+    <p class="next">Then you&rsquo;ll see your day. You can go back a step any time.</p>
+    <a class="btn p" href="/app/">Open TruDaze now</a>
+    <button class="btn s" type="button" data-go="2">&#8592; Back</button>
+    <a class="leave" href="/">No thanks, leave</a>
+  </section>
+</div>
+<script>
+(function () {
+  var steps = [].slice.call(document.querySelectorAll('.step'));
+  function go(n, push) {
+    steps.forEach(function (s) { s.hidden = s.getAttribute('data-n') !== String(n); });
+    window.scrollTo(0, 0);
+    if (push) { try { history.pushState({ n: n }, '', location.pathname); } catch (e) {} }
+  }
+  [].forEach.call(document.querySelectorAll('[data-go]'), function (b) { b.addEventListener('click', function () { go(b.getAttribute('data-go'), true); }); });
+  /* The phone's own Back button steps back too, so no one is ever stuck. */
+  window.addEventListener('popstate', function (e) { go((e.state && e.state.n) || 1, false); });
+  try { history.replaceState({ n: 1 }, '', location.pathname); } catch (e) {}
+})();
+</script>
+<script src="/install.js" defer></script>
+</body>
+</html>

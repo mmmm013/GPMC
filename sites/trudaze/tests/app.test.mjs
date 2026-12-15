@@ -300,7 +300,7 @@ test('setup: five steps, each with its progress line and a Back button, typed an
   assert.equal(T.takeResume(s), 4);
   assert.equal(T.takeResume(s), 0, 'used once');
   s.setItem('tdz-setup', '{"name":123,"town":{"label":"x"},"done":"yes"}');
-  assert.deepEqual({ ...T.loadSetup(s), town: { ...T.loadSetup(s).town }, allow: { ...T.loadSetup(s).allow } }, { name: '', town: { ...T.NORMAL }, calendar: '', email: '', done: false, allow: { ...T.blankSetup().allow } });
+  assert.deepEqual({ ...T.loadSetup(s), town: { ...T.loadSetup(s).town }, allow: { ...T.loadSetup(s).allow } }, { name: '', town: { ...T.NORMAL }, calendar: '', email: '', done: false, doneAt: 0, weekAnswer: '', allow: { ...T.blankSetup().allow } });
   assert.doesNotMatch(APP_JS, /innerHTML|insertAdjacentHTML|document\.write/);
 });
 
