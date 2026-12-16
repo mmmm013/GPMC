@@ -133,7 +133,9 @@
 
   /* What he allows TruDaze to use (GD, 2026-12-14, Round 3: one approval, he picks which). Town events are public and on by default. */
   function blankAllow() { return { events: true, calendar: false, mail: false }; }
-  function blankSetup() { return { name: '', town: NORMAL, calendar: '', email: '', done: false, allow: blankAllow() }; }
+  /* GD, 2026-12-15: the town starts blank; each person picks their own. NORMAL stays only as the fallback for the
+     weather call, and townSet says whether this person has picked one. */
+  function blankSetup() { return { name: '', town: NORMAL, townSet: false, calendar: '', email: '', done: false, allow: blankAllow() }; }
 
   function loadSetup(store) {
     try {
@@ -143,6 +145,7 @@
       return {
         name: typeof s.name === 'string' ? s.name.slice(0, 40) : b.name,
         town: s.town && isFinite(s.town.lat) && isFinite(s.town.lon) && s.town.label ? { label: String(s.town.label).slice(0, 80), lat: Number(s.town.lat), lon: Number(s.town.lon) } : b.town,
+        townSet: s.townSet === true || s.done === true,
         calendar: s.calendar === 'connected' || s.calendar === 'skipped' ? s.calendar : '',
         email: s.email === 'connected' || s.email === 'skipped' ? s.email : '',
         done: s.done === true,

@@ -293,14 +293,17 @@ test('setup: five steps, each with its progress line and a Back button, typed an
   assert.equal(T.progress(2), 'Step 2 of 5');
   const s = memStore();
   assert.equal(T.firstScreen(T.loadSetup(s), 0), 'welcome');
-  assert.equal(T.loadSetup(s).town.label, 'Normal, Illinois');
+  assert.equal(T.loadSetup(s).townSet, false, 'GD 2026-12-15: the town starts blank; each person picks their own');
+  assert.match(APP_HTML, /<section id="s-step1"[\s\S]*?Lock TruDaze with your face or fingerprint/, 'GD 2026-12-15: the lock is Step 1 of 5');
+  assert.match(APP_HTML, /Calendar and mail work with Outlook only/);
+  assert.match(APP_HTML, /id="setup-lock-again">Try again</, 'a phone with no face or fingerprint gets a way through');
   T.saveSetup(s, { ...T.blankSetup(), name: 'Greg', done: true });
   assert.equal(T.firstScreen(T.loadSetup(s), 0), 'today');
   T.setResume(s, 4);
   assert.equal(T.takeResume(s), 4);
   assert.equal(T.takeResume(s), 0, 'used once');
   s.setItem('tdz-setup', '{"name":123,"town":{"label":"x"},"done":"yes"}');
-  assert.deepEqual({ ...T.loadSetup(s), town: { ...T.loadSetup(s).town }, allow: { ...T.loadSetup(s).allow } }, { name: '', town: { ...T.NORMAL }, calendar: '', email: '', done: false, doneAt: 0, weekAnswer: '', allow: { ...T.blankSetup().allow } });
+  assert.deepEqual({ ...T.loadSetup(s), town: { ...T.loadSetup(s).town }, allow: { ...T.loadSetup(s).allow } }, { name: '', town: { ...T.NORMAL }, townSet: false, calendar: '', email: '', done: false, doneAt: 0, weekAnswer: '', allow: { ...T.blankSetup().allow } });
   assert.doesNotMatch(APP_JS, /innerHTML|insertAdjacentHTML|document\.write/);
 });
 

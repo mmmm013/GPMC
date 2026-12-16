@@ -52,10 +52,10 @@
     var screens = document.querySelectorAll('.screen');
     for (var i = 0; i < screens.length; i++) screens[i].hidden = screens[i].id !== 's-' + name;
     current = name;
-    if (name === 'step1') $('name').value = setup.name;
-    if (name === 'step2') $('town-now').textContent = setup.town.label;
-    if (name === 'step3') renderConnect();
-    if (name === 'step4') $('allowed-now').textContent = allowedWords();
+    if (name === 'step1') renderSetupLock();
+    if (name === 'step2') $('name').value = setup.name;
+    if (name === 'step3') $('town-now').textContent = setup.townSet ? setup.town.label : 'Not picked yet';
+    if (name === 'step4') renderConnect();
     if (name === 'step5') $('set-title').textContent = setup.name ? 'You’re set, ' + setup.name + '.' : 'You’re set.';
     if (name === 'today') renderToday();
     if (name === 'settings') renderSettings();
@@ -111,8 +111,7 @@
     var a = el('a', { class: 'btn p big', href: '/api/auth/start?provider=microsoft', text: label });
     a.addEventListener('click', function () {
       /* Carry on at the next setup step when Microsoft sends him back. */
-      if (current === 'step3') T.setResume(store, 4);
-      else if (current === 'step4') T.setResume(store, 5);
+      if (current === 'step4') T.setResume(store, 5);
       else T.setResume(store, 0);
     });
     return a;
@@ -149,15 +148,15 @@
   /* Step 3: the list, and the Outlook status underneath. */
   function renderConnect() {
     renderAllow('allow-step');
-    var box = document.querySelector('#s-step3 .connect'); box.textContent = '';
+    var box = document.querySelector('#s-step4 .connect'); box.textContent = '';
     var acct = msAccount();
     if (acct && acct.ok) { setup.calendar = setup.email = 'connected'; save(); box.appendChild(el('p', { class: 'good', text: 'Your Outlook is connected. One sign-in covers your calendar and your mail.' })); }
   }
   $('allow-save').addEventListener('click', function () {
     setup.allow = readAllow('allow-step'); save(); note('');
     var wantsOutlook = setup.allow.calendar || setup.allow.mail, acct = msAccount();
-    if (wantsOutlook && ready() && !(acct && acct.ok)) { T.setResume(store, 4); location.href = '/api/auth/start?provider=microsoft'; return; }
-    show('step4');
+    if (wantsOutlook && ready() && !(acct && acct.ok)) { T.setResume(store, 5); location.href = '/api/auth/start?provider=microsoft'; return; }
+    show('step5');
   });
   $('allow-settings-save').addEventListener('click', function () {
     setup.allow = readAllow('allow-settings'); save();
@@ -168,12 +167,12 @@
 
   /* ---------- setup steps ---------- */
   $('name-next').addEventListener('click', function () {
-    setup.name = $('name').value.trim().slice(0, 40); save(); show('step2');
+    setup.name = $('name').value.trim().slice(0, 40); save(); show('step3');
   });
   $('name').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('name-next').click(); });
 
   function setTown(t) {
-    setup.town = t; save();
+    setup.town = t; setup.townSet = true; save();
     $('town-now').textContent = t.label;
     $('town-choices').textContent = '';
     weather = null; try { store.removeItem('tdz-weather'); } catch (e) { /* ignore */ }
@@ -216,6 +215,10 @@
     }).catch(function () { note('No connection right now. ' + setup.town.label + ' is still set.', true); });
   }
   $('town-find').addEventListener('click', findTown);
+  $('town-next').addEventListener('click', function () {
+    if (!setup.townSet) { note('Pick your town first: tap Use where I am, or type a town and tap Find it.', true); return; }
+    note(''); show('step4');
+  });
   $('town-words').addEventListener('keydown', function (e) { if (e.key === 'Enter') findTown(); });
 
   $('finish').addEventListener('click', function () {
@@ -957,11 +960,12 @@
   var mustLockNext = null;
   function renderMustLock() {
     canLock().then(function (ok) {
-      $('must-lock').hidden = !ok;
+      $('must-lock').hidden = !ok; $('must-nolock').hidden = ok;
       $('must-lock-why').textContent = ok ? 'Your phone checks your face or fingerprint. TruDaze never sees it.'
         : 'This phone has no face or fingerprint set up yet. Turn on Face ID or fingerprint in your phone\u2019s Settings, then open TruDaze again.';
     });
   }
+  $('must-lock-again').addEventListener('click', function () { renderMustLock(); });
   $('must-lock').addEventListener('click', function () {
     makeKey('platform').then(function (c) {
       saveLocks([{ id: b64(c.rawId), name: 'Face or fingerprint on this device', role: 'primary', kind: 'platform' }]);
@@ -973,6 +977,25 @@
     askFace().then(function () { var n = lockedNext; lockedNext = null; show(n || 'today'); if (n === 'today') refresh(); })
       .catch(function () { note('Not opened. Tap Open TruDaze to try again.', true); });
   });
+
+  /* ---------- Step 1 of setup: the lock first (GD, 2026-12-15). A phone with no face or fingerprint set up is
+     told how to turn it on, then Try again; the lock stays required, so there is a way through without a way around. */
+  function renderSetupLock() {
+    var on = !!lockId();
+    $('setup-locked').hidden = !on; $('lock-next').hidden = !on; $('setup-lock').hidden = on; $('setup-nolock').hidden = true;
+    if (on) return;
+    canLock().then(function (ok) { $('setup-lock').hidden = !ok; $('setup-nolock').hidden = ok; });
+  }
+  $('setup-lock').addEventListener('click', function () {
+    makeKey('platform').then(function (c) {
+      saveLocks([{ id: b64(c.rawId), name: 'Face or fingerprint on this device', role: 'primary', kind: 'platform' }]);
+      note('Locked. From now on, only your face or fingerprint opens TruDaze.'); show('step2');
+    }).catch(function () { note('Not locked yet. Tap the button to try again.', true); });
+  });
+  $('setup-lock-again').addEventListener('click', function () {
+    canLock().then(function (ok) { if (!ok) note('Still no face or fingerprint on this phone. Turn one on in Settings, then tap Try again.', true); else { note(''); renderSetupLock(); } });
+  });
+  $('lock-next').addEventListener('click', function () { note(''); show('step2'); });
 
   /* ---------- start ---------- */
   var resume = T.takeResume(store);

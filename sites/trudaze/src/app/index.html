@@ -41,6 +41,11 @@
     <p class="lede">The only way into TruDaze is your face or your fingerprint. No login. No password. Not ever.</p>
     <button type="button" class="btn p big" id="must-lock">Lock TruDaze with my face or fingerprint</button>
     <p class="small dim" id="must-lock-why">Your phone checks your face or fingerprint. TruDaze never sees it.</p>
+    <div class="card calm" id="must-nolock" hidden>
+      <p class="small"><b>iPhone:</b> open Settings, tap Face ID &amp; Passcode (or Touch ID &amp; Passcode), and turn it on.</p>
+      <p class="small"><b>Android:</b> open Settings, tap Security (or Security &amp; privacy), then Face unlock or Fingerprint unlock, and turn it on.</p>
+      <button type="button" class="btn p big" id="must-lock-again">Try again</button>
+    </div>
   </section>
 
   <!-- ============ SETUP ============ -->
@@ -55,19 +60,30 @@
         <li>I don&rsquo;t decide anything for you. You choose. I only show and remind.</li>
         <li>I use only what you allow, the way you want it done.</li>
         <li>No login and no password, ever. The only way in is your face or your fingerprint.</li>
+        <li>If you allow your calendar or mail, I keep only the key that lets me read them. Two taps in Settings delete it.</li>
       </ul>
     </div>
     <p class="lede">Let&rsquo;s set it up. Five short steps, one at a time.</p>
     <button type="button" class="btn p big" data-go="step1">Start</button>
   </section>
 
+  <!-- GD, 2026-12-15: the face-or-fingerprint lock comes first, as Step 1 of 5. -->
   <section id="s-step1" class="screen" hidden>
     <p class="step">Step 1 of 5</p>
     <div class="progress" aria-hidden="true"><span style="width:20%"></span></div>
-    <h1 tabindex="-1"><label for="name">What is your first name?</label></h1>
-    <input id="name" type="text" autocomplete="given-name" autocapitalize="words" spellcheck="false" maxlength="40" enterkeyhint="next">
-    <p class="fact" data-promise>Your name stays on this phone. It is never sent anywhere.</p>
-    <button type="button" class="btn p big" id="name-next">Next</button>
+    <h1 tabindex="-1">Lock TruDaze with your face or fingerprint.</h1>
+    <p class="lede">The only way into TruDaze is your face or your fingerprint. No login. No password. Not ever.</p>
+    <button type="button" class="btn p big" id="setup-lock">Lock TruDaze with my face or fingerprint</button>
+    <p class="good" id="setup-locked" hidden>Locked. Only your face or fingerprint opens TruDaze.</p>
+    <div class="card calm" id="setup-nolock" hidden>
+      <p class="cardtitle">This phone has no face or fingerprint set up yet.</p>
+      <p class="small"><b>iPhone:</b> open Settings, tap Face ID &amp; Passcode (or Touch ID &amp; Passcode), and turn it on.</p>
+      <p class="small"><b>Android:</b> open Settings, tap Security (or Security &amp; privacy), then Face unlock or Fingerprint unlock, and turn it on.</p>
+      <p class="small">Then come back here and tap Try again. Your place is kept.</p>
+      <button type="button" class="btn p big" id="setup-lock-again">Try again</button>
+    </div>
+    <p class="small dim">Your phone checks your face or fingerprint. TruDaze never sees it.</p>
+    <button type="button" class="btn p big" id="lock-next" hidden>Next</button>
     <button type="button" class="btn s" data-go="welcome">Back</button>
     <button type="button" class="btn s backday" data-go="today" hidden>Back to my day</button>
   </section>
@@ -75,8 +91,19 @@
   <section id="s-step2" class="screen" hidden>
     <p class="step">Step 2 of 5</p>
     <div class="progress" aria-hidden="true"><span style="width:40%"></span></div>
+    <h1 tabindex="-1"><label for="name">What is your first name?</label></h1>
+    <input id="name" type="text" autocomplete="given-name" autocapitalize="words" spellcheck="false" maxlength="40" enterkeyhint="next">
+    <p class="fact" data-promise>Your name stays on this phone. It is never sent anywhere.</p>
+    <button type="button" class="btn p big" id="name-next">Next</button>
+    <button type="button" class="btn s" data-go="step1">Back</button>
+    <button type="button" class="btn s backday" data-go="today" hidden>Back to my day</button>
+  </section>
+
+  <section id="s-step3" class="screen" hidden>
+    <p class="step">Step 3 of 5</p>
+    <div class="progress" aria-hidden="true"><span style="width:60%"></span></div>
     <h1 tabindex="-1">Your town, for the weather.</h1>
-    <div class="card chosen"><span class="k">Weather for</span><b id="town-now">Normal, Illinois</b></div>
+    <div class="card chosen"><span class="k">Weather for</span><b id="town-now">Not picked yet</b></div>
     <button type="button" class="btn p big" id="town-here">Use where I am</button>
     <label for="town-words" class="label">Or type a town</label>
     <div class="row">
@@ -85,20 +112,7 @@
     </div>
     <div id="town-choices" class="choices"></div>
     <p class="fact" data-promise>For the weather, TruDaze asks Open-Meteo, a free weather service, about the town you choose. Nothing else goes with it.</p>
-    <button type="button" class="btn p big" data-go="step3">Next</button>
-    <button type="button" class="btn s" data-go="step1">Back</button>
-    <button type="button" class="btn s backday" data-go="today" hidden>Back to my day</button>
-  </section>
-
-  <section id="s-step3" class="screen" hidden>
-    <p class="step">Step 3 of 5</p>
-    <div class="progress" aria-hidden="true"><span style="width:60%"></span></div>
-    <h1 tabindex="-1">What may TruDaze use?</h1>
-    <p class="lede">Tick what you want. Only what you tick is used. You can change it any time in Settings.</p>
-    <div class="allow" id="allow-step"></div>
-    <div class="connect" data-what="calendar"></div>
-    <p class="fact" data-promise>TruDaze only reads. It cannot send, change or delete your email or calendar.</p>
-    <button type="button" class="btn p big" id="allow-save">Allow what I ticked</button>
+    <button type="button" class="btn p big" id="town-next">Next</button>
     <button type="button" class="btn s" data-go="step2">Back</button>
     <button type="button" class="btn s backday" data-go="today" hidden>Back to my day</button>
   </section>
@@ -106,16 +120,14 @@
   <section id="s-step4" class="screen" hidden>
     <p class="step">Step 4 of 5</p>
     <div class="progress" aria-hidden="true"><span style="width:80%"></span></div>
-    <h1 tabindex="-1">I work with your processes, not your data.</h1>
-    <ul class="promises big-list">
-      <li>Your name, your town, your body marks, and your choices stay on this phone only.</li>
-      <li>I don&rsquo;t copy your information, and I never sell or share it.</li>
-      <li>I don&rsquo;t decide anything for you. You choose; I only show and remind.</li>
-      <li id="allowed-now"></li>
-    </ul>
+    <h1 tabindex="-1">What may TruDaze use?</h1>
+    <p class="lede">Tick what you want. Only what you tick is used. You can change it any time in Settings.</p>
+    <p class="card calm small" id="outlook-only"><b>Calendar and mail work with Outlook only.</b> If you tick either one, you sign in to Microsoft once, on Microsoft&rsquo;s own page. That one sign-in covers both. Use Gmail or an iPhone calendar? Leave them unticked; everything else still works.</p>
+    <div class="allow" id="allow-step"></div>
+    <div class="connect" data-what="calendar"></div>
+    <p class="fact" data-promise>TruDaze only reads. It cannot send, change or delete your email or calendar.</p>
     <p class="fact" data-promise>Your email and calendar are read only while this screen is open. They are never saved.</p>
-    <p class="small dim">If you allow your calendar or mail, I keep only the key that lets me read them. Two taps in Settings delete it.</p>
-    <button type="button" class="btn p big" data-go="step5">Next</button>
+    <button type="button" class="btn p big" id="allow-save">Allow what I ticked</button>
     <button type="button" class="btn s" data-go="step3">Back</button>
     <button type="button" class="btn s backday" data-go="today" hidden>Back to my day</button>
   </section>
