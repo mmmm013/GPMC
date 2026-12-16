@@ -23,6 +23,7 @@ const FULL_SONG = new Set([
   'components/listen/SongPlayer.tsx',   // "Download · $1.99" on /listen (a POST to the full-song checkout)
   'components/listen/DownloadReturn.tsx', // the bought song, handed over on return from checkout
   'app/download/page.tsx',              // where a $1.99 song buyer lands after paying
+  'app/help/page.tsx',                  // names the whole-song "Download · $1.99" button in its steps; offers nothing itself
 ]);
 
 const strip = (s) => s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\{\s*\/\*[\s\S]*?\*\/\s*\}/g, '').replace(/(^|[^:'"`])\/\/.*$/gm, '$1');
