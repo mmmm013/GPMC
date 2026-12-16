@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Fragment } from 'react';
 import RiffRunsBanner from '@/components/RiffRunsBanner';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -27,6 +28,15 @@ export const metadata: Metadata = shareCard(
   '/',
 );
 
+/* The cards under the heading turn over daily (GD, 2026-12-16): the same cards, a different one first each day, by
+   the Chicago date so the whole day shows one order. */
+function dailyOrder<T>(items: T[]): T[] {
+  const ymd = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date());
+  const day = Math.floor(Date.parse(`${ymd}T00:00:00Z`) / 86_400_000);
+  const k = ((day % items.length) + items.length) % items.length;
+  return [...items.slice(k), ...items.slice(0, k)];
+}
+
 export default async function HomePage() {
   const showHalloween = Date.now() < HALLOWEEN_ENDS;
   /* GD, 2026-11-29: a listening session on arrival. Ten seconds from each proven BLK1/BLK2 start, mixed up;
@@ -54,55 +64,78 @@ export default async function HomePage() {
         {/* GD, 2026-11-30: one listen button, not two. The separate "Listen" link that sat here is gone; the
             listening session below starts on the visitor's first touch anywhere on the page. */}
         <ListeningSession pieces={pieces} />
-        {/*
-          GD, 2026-11-13: "we need to get a link, a very opulent link, on the Gputnam Music site on the
-          landing page, alerting people to the opportunity to send a sentiment ... people are going to
-          Gputnam Music and you don't even see anything about MEANTs." Wording approved; "Replace it":
-          this card takes the place of the small outlined "Send a HUG" button that used to sit beside
-          Listen. Prices are the three live tiers (k-kut config/payment-links.json). The card goes to the
-          one page that takes money.
-        */}
-        <a
-          href="https://www.k-kut.com/motivation"
-          className="mt-12 block rounded-3xl bg-[#3B1E12] px-7 py-8 text-left text-white shadow-2xl ring-1 ring-[#FFD54F]/40 hover:bg-[#4A2617]"
-        >
-          <span className="block text-sm font-black uppercase tracking-[0.25em] text-[#FFD54F]">
-            New · SentiMEANTs
-          </span>
-          <span className="mt-2 block text-3xl font-black leading-tight md:text-4xl">
-            Send a feeling, not a card.
-          </span>
-          <span className="mt-4 block text-lg leading-relaxed text-white/90">
-            A moment of a real song, chosen for exactly what you mean, sent privately to one person. They
-            tap. They hear it. No app, no sign-in, nothing to download.
-          </span>
-          <span className="mt-4 block text-base font-bold text-[#FFE082]">
-            A single sung word $1.99 · a line $4.99 · a whole verse or chorus $7.99
-          </span>
-          <span className="mt-6 inline-block rounded-full bg-[#FFD54F] px-8 py-3 text-xl font-black text-[#2A1506] shadow-lg">
-            Send one now →
-          </span>
-        </a>
-        {/* GD, 2026-11-26: a free HUG or TUG to send, use and lose. Shows only while k-kut.com says it is open. */}
-        <FreeSendStrip />
-        <RiffRunsBanner />
-        {/* GD, 2026-12-09: "The only cards I leave around are gputnammusic.com ... They can go to gputnammusic.com and
-            see a thing right off the bat for 4PE." / "Put all three live." The music lane leads to the business lane,
-            2gdp.com, where 4PE lives. */}
-        <a
-          href="https://2gdp.com"
-          className="mt-12 block rounded-3xl bg-[#14253d] px-7 py-8 text-left text-white shadow-2xl ring-1 ring-[#f2b84b]/40 hover:bg-[#1d3456]"
-        >
-          <span className="block text-sm font-black uppercase tracking-[0.25em] text-[#f2b84b]">For your business · 4PE</span>
-          <span className="mt-2 block text-3xl font-black leading-tight md:text-4xl">Own a small business?</span>
-          <span className="mt-4 block text-lg leading-relaxed text-white/90">
-            4PE takes the paperwork you dread off your plate and runs it your way, every time. The first job is free.
-            Nothing to install. Stop any day.
-          </span>
-          <span className="mt-6 inline-block rounded-full bg-[#f2b84b] px-8 py-3 text-xl font-black text-[#14253d] shadow-lg">
-            See 4PE at 2gdp.com →
-          </span>
-        </a>
+        {/* GD, 2026-12-16: "Change that feature top spot. Make that rotational daily" / "apply this to ... the flagship
+            too." His heading, his human-voice words and the listening session stay first; the cards under them take
+            turns being first, one turn a day (Chicago date). */}
+        {dailyOrder([
+          { key: "sentimeants", node: (
+            <>
+            {/*
+              GD, 2026-11-13: "we need to get a link, a very opulent link, on the Gputnam Music site on the
+              landing page, alerting people to the opportunity to send a sentiment ... people are going to
+              Gputnam Music and you don't even see anything about MEANTs." Wording approved; "Replace it":
+              this card takes the place of the small outlined "Send a HUG" button that used to sit beside
+              Listen. Prices are the three live tiers (k-kut config/payment-links.json). The card goes to the
+              one page that takes money.
+            */}
+            <a
+              href="https://www.k-kut.com/motivation"
+              className="mt-12 block rounded-3xl bg-[#3B1E12] px-7 py-8 text-left text-white shadow-2xl ring-1 ring-[#FFD54F]/40 hover:bg-[#4A2617]"
+            >
+              <span className="block text-sm font-black uppercase tracking-[0.25em] text-[#FFD54F]">
+                New · SentiMEANTs
+              </span>
+              <span className="mt-2 block text-3xl font-black leading-tight md:text-4xl">
+                Send a feeling, not a card.
+              </span>
+              <span className="mt-4 block text-lg leading-relaxed text-white/90">
+                A moment of a real song, chosen for exactly what you mean, sent privately to one person. They
+                tap. They hear it. No app, no sign-in, nothing to download.
+              </span>
+              <span className="mt-4 block text-base font-bold text-[#FFE082]">
+                A single sung word $1.99 · a line $4.99 · a whole verse or chorus $7.99
+              </span>
+              <span className="mt-6 inline-block rounded-full bg-[#FFD54F] px-8 py-3 text-xl font-black text-[#2A1506] shadow-lg">
+                Send one now →
+              </span>
+            </a>
+            </>
+          ) },
+          { key: "free-send", node: (
+            <>
+            {/* GD, 2026-11-26: a free HUG or TUG to send, use and lose. Shows only while k-kut.com says it is open. */}
+            <FreeSendStrip />
+            </>
+          ) },
+          { key: "riff-runs", node: (
+            <>
+            <RiffRunsBanner />
+            </>
+          ) },
+          { key: "four-pe", node: (
+            <>
+            {/* GD, 2026-12-09: "The only cards I leave around are gputnammusic.com ... They can go to gputnammusic.com and
+                see a thing right off the bat for 4PE." / "Put all three live." The music lane leads to the business lane,
+                2gdp.com, where 4PE lives. */}
+            <a
+              href="https://2gdp.com"
+              className="mt-12 block rounded-3xl bg-[#14253d] px-7 py-8 text-left text-white shadow-2xl ring-1 ring-[#f2b84b]/40 hover:bg-[#1d3456]"
+            >
+              <span className="block text-sm font-black uppercase tracking-[0.25em] text-[#f2b84b]">For your business · 4PE</span>
+              <span className="mt-2 block text-3xl font-black leading-tight md:text-4xl">Own a small business?</span>
+              <span className="mt-4 block text-lg leading-relaxed text-white/90">
+                4PE takes the paperwork you dread off your plate and runs it your way, every time. The first job is free.
+                Nothing to install. Stop any day.
+              </span>
+              <span className="mt-6 inline-block rounded-full bg-[#f2b84b] px-8 py-3 text-xl font-black text-[#14253d] shadow-lg">
+                See 4PE at 2gdp.com →
+              </span>
+            </a>
+            </>
+          ) },
+        ]).map((c) => (
+          <Fragment key={c.key}>{c.node}</Fragment>
+        ))}
         {/* GD, 2026-10-23: "Games must be SUB-level." The games are reached from the footer, not from home. */}
         {showHalloween && (
           <a
