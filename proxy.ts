@@ -235,6 +235,12 @@ export function proxy(req: NextRequest) {
     url.pathname = '/kleigh';
     return NextResponse.rewrite(url);
   }
+  // 2b. 2kleigh.com/help → KLEIGH's own help (GD, 2026-12-16: "2kleigh.com help next"), not the gputnammusic.com one.
+  if (hostname.includes('2kleigh.com') && req.nextUrl.pathname === '/help') {
+    const url = req.nextUrl.clone();
+    url.pathname = '/kleigh/help';
+    return NextResponse.rewrite(url);
+  }
 
   // 3. OFAC sanctions check
   const geo = (req as any).geo;
