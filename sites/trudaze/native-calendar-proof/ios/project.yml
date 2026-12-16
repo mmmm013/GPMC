@@ -1,0 +1,16 @@
+name: TruDazeCalendar
+options:
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  TruDazeCalendar:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gpex.trudaze.calendarproof
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription: "TruDaze displays the events from calendars you select. It does not change your calendar."
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        SWIFT_VERSION: "5.0"
