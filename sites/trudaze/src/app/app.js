@@ -666,7 +666,7 @@
   $('nudge-save').addEventListener('click', function () { show('history'); var c = $('copy-box'); if (c && c.scrollIntoView) c.scrollIntoView(); });
   $('nudge-later').addEventListener('click', function () { try { store.setItem(NUDGE_AT, B.dayKey()); } catch (e) { /* ignore */ } renderNudge(); });
   $('copy-save').addEventListener('click', function () {
-    var k = B.dayKey(), text = B.copyText(bodyMarks, k, { meds: meds, bills: bills }), name = B.copyName(k), file = null;
+    var k = B.dayKey(), text = B.copyText(bodyMarks, k, { meds: meds, bills: bills, income: income }), name = B.copyName(k), file = null;
     function download() {
       var url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
       var a = el('a', { href: url, download: name }); document.body.appendChild(a); a.click();
@@ -690,7 +690,8 @@
       if (n < 0) { note('That file is not a TruDaze copy. Nothing was changed.', true); return; }
       var x = B.copyExtras(text), have = function (list, it) { return list.some(function (z) { return z.name.toLowerCase() === String(it.name).toLowerCase(); }); };
       x.meds.forEach(function (m) { if (!have(meds, m)) meds.push(m); }); x.bills.forEach(function (b) { if (!have(bills, b)) bills.push(b); });
-      saveList('tdz-meds', meds); saveList('tdz-bills', bills);
+      x.income.forEach(function (v) { if (!have(income, v)) income.push(v); });
+      saveList('tdz-meds', meds); saveList('tdz-bills', bills); saveList('tdz-income', income);
       B.save(store, bodyMarks); renderHistory();
       note('Brought back ' + n + (n === 1 ? ' day' : ' days') + '. Nothing already on this phone was changed.');
     }).catch(function () { note('That file could not be read. Nothing was changed.', true); });
@@ -744,7 +745,7 @@
   function loadList(key) { try { var a = JSON.parse(store.getItem(key) || '[]'); return Array.isArray(a) ? a.filter(function (x) { return x && x.name; }).slice(0, 60) : []; } catch (e) { return []; } }
   function saveList(key, a) { try { store.setItem(key, JSON.stringify(a)); } catch (e) { /* ignore */ } }
   function clean(v, n) { return String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); }
-  var meds = loadList('tdz-meds'), bills = loadList('tdz-bills');
+  var meds = loadList('tdz-meds'), bills = loadList('tdz-bills'), income = loadList('tdz-income');
   function delButton(onDel) { var b = el('button', { type: 'button', class: 'btn s row-del', text: 'Remove' }); b.addEventListener('click', onDel); return b; }
   function renderMeds() {
     var ol = $('med-list'); ol.textContent = '';
@@ -767,7 +768,11 @@
   function renderBills() {
     var ol = $('bill-list'); ol.textContent = '';
     var total = bills.reduce(function (t, b) { return t + (Number(b.amount) || 0); }, 0);
-    $('bill-total').textContent = bills.length ? 'About ' + money(total) + ' a month, ' + money(total * 12) + ' a year' : 'Nothing listed yet.';
+    var inTotal = income.reduce(function (t, x) { return t + (Number(x.amount) || 0); }, 0);
+    $('bill-total').textContent = !bills.length && !income.length ? 'Nothing listed yet.'
+      : income.length ? 'Coming in ' + money(inTotal) + ' a month. Going out about ' + money(total) + '. Left about ' + money(inTotal - total) + ' a month.'
+      : 'About ' + money(total) + ' a month, ' + money(total * 12) + ' a year';
+    renderIncome();
     var checked = ''; try { checked = store.getItem('tdz-bills-checked') || ''; } catch (e) { /* ignore */ }
     $('bill-check').hidden = !bills.length || checked === monthKey();
     bills.slice().sort(function (a, b) { return (a.day || 99) - (b.day || 99); }).forEach(function (b) {
@@ -783,6 +788,38 @@
     var b = { name: clean($('bill-name').value, 60), amount: isFinite(amt) ? amt : 0, day: day >= 1 && day <= 31 ? day : 0 };
     if (!b.name) { note('Type what it is first.', true); $('bill-name').focus(); return; }
     bills.push(b); saveList('tdz-bills', bills); ['bill-name', 'bill-amt', 'bill-day'].forEach(function (id) { $(id).value = ''; });
+    renderBills(); note('Added.');
+  });
+  /* Money coming in (GD, 2026-12-16: "It's a month by month, and it's going to be pretty much the same each month").
+     On this phone only, like the list above, and in "Keep a copy". */
+  var WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], NTH = ['', 'first', 'second', 'third', 'fourth'];
+  function nextComing(x) {
+    var now = new Date(), y = now.getFullYear(), m = now.getMonth();
+    for (var k = 0; k < 2; k++) {
+      var mm = (m + k) % 12, yy = y + Math.floor((m + k) / 12);
+      var d = x.nth ? B.nthWeekday(yy, mm, x.nth, x.wd) : x.day;
+      if (!d) return '';
+      var when = new Date(yy, mm, d, 12);
+      if (k === 1 || when >= new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0)) return when.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+    }
+    return '';
+  }
+  function renderIncome() {
+    var ol = $('inc-list'); ol.textContent = '';
+    income.forEach(function (x, i) {
+      var how = x.nth ? 'Every ' + NTH[x.nth] + ' ' + WD[x.wd] : x.day ? 'On the ' + x.day + (x.day % 10 === 1 && x.day !== 11 ? 'st' : x.day % 10 === 2 && x.day !== 12 ? 'nd' : x.day % 10 === 3 && x.day !== 13 ? 'rd' : 'th') : '';
+      var next = nextComing(x);
+      ol.appendChild(el('li', { class: 'item' }, [el('div', { class: 'rowline' }, [
+        el('p', { class: 'what', text: x.name + ': ' + money(Number(x.amount) || 0) }),
+        delButton(function () { income.splice(i, 1); saveList('tdz-income', income); renderBills(); note('Removed.'); })
+      ]), how ? el('p', { class: 'where', text: how + (next ? '. Next: ' + next : '') }) : null]));
+    });
+  }
+  $('inc-add').addEventListener('click', function () {
+    var amt = parseFloat(String($('inc-amt').value).replace(/[^0-9.]/g, '')), day = parseInt($('inc-day').value, 10), nth = parseInt($('inc-nth').value, 10) || 0;
+    var x = { name: clean($('inc-name').value, 60), amount: isFinite(amt) ? amt : 0, day: !nth && day >= 1 && day <= 31 ? day : 0, nth: nth, wd: parseInt($('inc-wd').value, 10) || 0 };
+    if (!x.name) { note('Type what it is first.', true); $('inc-name').focus(); return; }
+    income.push(x); saveList('tdz-income', income); ['inc-name', 'inc-amt', 'inc-day'].forEach(function (id) { $(id).value = ''; }); $('inc-nth').value = '0';
     renderBills(); note('Added.');
   });
   $('bill-checked').addEventListener('click', function () { try { store.setItem('tdz-bills-checked', monthKey()); } catch (e) { /* ignore */ } renderBills(); note('Thank you. I will ask again next month.'); });

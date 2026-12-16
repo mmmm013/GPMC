@@ -679,7 +679,12 @@ test('Round 5: Body today is last on Today; medicines, monthly list, phone help,
   const round5 = APP_JS.slice(APP_JS.indexOf('Round 5 (GD, 2026-12-14)'), APP_JS.indexOf('Settings: delete the body history'));
   assert.doesNotMatch(round5, /fetch\(|getJson\(|post\(/, 'medicines and the monthly list never leave the phone');
   const x = B.copyExtras(B.copyText(B.blank(), DAY, { meds: [{ name: 'A', dose: '1', when: 'am' }], bills: [{ name: 'Phone', amount: 40, day: 3 }] }));
-  assert.equal(JSON.stringify(x), JSON.stringify({ meds: [{ name: 'A', dose: '1', when: 'am' }], bills: [{ name: 'Phone', amount: 40, day: 3 }] }), 'medicines and the monthly list go into the copy');
-  assert.equal(JSON.stringify(B.copyExtras('{"meds":[{"name":""},{"x":1}],"bills":[{"name":"B","amount":-4,"day":99}]}')), JSON.stringify({ meds: [], bills: [{ name: 'B', amount: 0, day: 0 }] }));
+  assert.equal(JSON.stringify(x), JSON.stringify({ meds: [{ name: 'A', dose: '1', when: 'am' }], bills: [{ name: 'Phone', amount: 40, day: 3 }], income: [] }), 'medicines and the monthly list go into the copy');
+  assert.equal(JSON.stringify(B.copyExtras('{"meds":[{"name":""},{"x":1}],"bills":[{"name":"B","amount":-4,"day":99}]}')), JSON.stringify({ meds: [], bills: [{ name: 'B', amount: 0, day: 0 }], income: [] }));
+  const y = B.copyExtras(B.copyText(B.blank(), DAY, { meds: [], bills: [], income: [{ name: 'Check', amount: 2000, day: 0, nth: 3, wd: 3 }] }));
+  assert.equal(JSON.stringify(y.income), JSON.stringify([{ name: 'Check', amount: 2000, day: 0, nth: 3, wd: 3 }]), 'money coming in goes into the copy');
+  assert.equal(B.nthWeekday(2026, 11, 3, 3), 16, 'the third Wednesday of December 2026 is the 16th');
+  assert.equal(B.nthWeekday(2027, 0, 3, 3), 20, 'the third Wednesday of January 2027 is the 20th');
+  assert.equal(B.nthWeekday(2027, 1, 3, 3), 17, 'the third Wednesday of February 2027 is the 17th');
   assert.match(APP_JS, /setItem\('tdz-local'/, 'town events are kept for no-signal days, with their time');
 });

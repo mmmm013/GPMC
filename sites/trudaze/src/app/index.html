@@ -333,6 +333,23 @@
       <p class="small">It&rsquo;s a new month. Still using all of these? Remove any you don&rsquo;t use, then cancel them with the company.</p>
       <button type="button" class="btn s" id="bill-checked">Yes, I checked</button>
     </div>
+    <h2>Money coming in</h2>
+    <ol class="list" id="inc-list"></ol>
+    <div class="card calm">
+      <label for="inc-name" class="label">What it is</label>
+      <input id="inc-name" type="text" maxlength="60" autocomplete="off" placeholder="For example: paycheck" enterkeyhint="next">
+      <label for="inc-amt" class="label">How much a month (dollars)</label>
+      <input id="inc-amt" type="text" inputmode="decimal" maxlength="10" autocomplete="off" enterkeyhint="next">
+      <label for="inc-day" class="label">Day of the month it comes</label>
+      <input id="inc-day" type="text" inputmode="numeric" maxlength="2" autocomplete="off" enterkeyhint="done">
+      <label for="inc-nth" class="label">Or every month on the</label>
+      <div class="rowline">
+        <select id="inc-nth"><option value="0">(not this way)</option><option value="1">first</option><option value="2">second</option><option value="3">third</option><option value="4">fourth</option></select>
+        <select id="inc-wd"><option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3" selected>Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option></select>
+      </div>
+      <button type="button" class="btn p big" id="inc-add">Add it</button>
+    </div>
+    <h2>Going out</h2>
     <ol class="list" id="bill-list"></ol>
     <div class="card calm">
       <label for="bill-name" class="label">What it is</label>

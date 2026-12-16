@@ -390,16 +390,23 @@
   var COPY_KIND = 'trudaze-body-marks';
   function copyText(b, todayK, extra) {
     var o = { kind: COPY_KIND, v: 1, saved: todayK || dayKey(), body: { v: b.v, days: b.days, custom: b.custom } };
-    if (extra) { o.meds = extra.meds || []; o.bills = extra.bills || []; }
+    if (extra) { o.meds = extra.meds || []; o.bills = extra.bills || []; o.income = extra.income || []; }
     return JSON.stringify(o, null, 1);
   }
   /* The medicines and the monthly list in a copy (cleaned; anything odd is left out). */
   function copyExtras(text) {
-    var o; try { o = JSON.parse(String(text)); } catch (e) { return { meds: [], bills: [] }; }
+    var o; try { o = JSON.parse(String(text)); } catch (e) { return { meds: [], bills: [], income: [] }; }
     var str = function (v, n) { return String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); };
     var meds = (Array.isArray(o && o.meds) ? o.meds : []).map(function (m) { return { name: str(m && m.name, 60), dose: str(m && m.dose, 40), when: str(m && m.when, 40) }; }).filter(function (m) { return m.name; }).slice(0, 60);
     var bills = (Array.isArray(o && o.bills) ? o.bills : []).map(function (b) { var a = Number(b && b.amount), d = Number(b && b.day); return { name: str(b && b.name, 60), amount: isFinite(a) && a >= 0 ? a : 0, day: d >= 1 && d <= 31 ? Math.floor(d) : 0 }; }).filter(function (b) { return b.name; }).slice(0, 60);
-    return { meds: meds, bills: bills };
+    var income = (Array.isArray(o && o.income) ? o.income : []).map(function (x) { var a = Number(x && x.amount), d = Number(x && x.day), n = Number(x && x.nth), w = Number(x && x.wd); return { name: str(x && x.name, 60), amount: isFinite(a) && a >= 0 ? a : 0, day: d >= 1 && d <= 31 ? Math.floor(d) : 0, nth: n >= 1 && n <= 4 ? Math.floor(n) : 0, wd: w >= 0 && w <= 6 ? Math.floor(w) : 0 }; }).filter(function (x) { return x.name; }).slice(0, 20);
+    return { meds: meds, bills: bills, income: income };
+  }
+  /* Money coming in on, for example, "the third Wednesday" (GD, 2026-12-16: "on the third Wednesday of every month, I
+     give a check for $2,000"). The date of the nth weekday (0 Sunday .. 6 Saturday) of a month. */
+  function nthWeekday(year, month0, nth, wd) {
+    var first = new Date(year, month0, 1, 12).getDay();
+    return 1 + ((wd - first + 7) % 7) + (nth - 1) * 7;
   }
   function copyName(todayK) { return 'TruDaze marks ' + (todayK || dayKey()) + '.json'; }
   /* Reads a copy and adds it to the marks on this phone. Nothing on the phone is lost: a day marked in both keeps
@@ -431,7 +438,7 @@
 
   var Body = {
     KEY: BODY_KEY, ZONES: ZONES, SYMPTOMS: SYMPTOMS, HELPED: HELPED, FIGURE: FIGURE,
-    dayKey: dayKey, addDays: addDays, labelOf: labelOf, chips: chips, addCustom: addCustom, removeCustom: removeCustom, customList: customList, CUSTOM_MAX: CUSTOM_MAX, blank: blankBody, load: loadBody, save: saveBody, erase: deleteBody,
+    nthWeekday: nthWeekday, dayKey: dayKey, addDays: addDays, labelOf: labelOf, chips: chips, addCustom: addCustom, removeCustom: removeCustom, customList: customList, CUSTOM_MAX: CUSTOM_MAX, blank: blankBody, load: loadBody, save: saveBody, erase: deleteBody,
     dayOf: dayOf, toggleMark: toggleMark, toggleRough: toggleRough, markCount: markCount, dotSize: dotSize, tally: tally,
     monthCells: monthCells, dateWords: dateWords, rangeWords: rangeWords, shade: shade,
     copyText: copyText, copyName: copyName, mergeCopy: mergeCopy, copyExtras: copyExtras
