@@ -399,7 +399,7 @@ export default function GlobalPlayer() {
           onClick={togglePlay}
           /* NOT disabled when nothing is chosen: with no track Play picks one at
              random. Disabling it here is what made Play dead on /who, /jazz,
-             /artists, /accolades, /ships, /song-and-chance, and /commercial. */
+             /artists, /accolades, /ships, and /commercial. */
           disabled={isLoading}
           className="p-2 rounded-full transition-all min-h-[44px] min-w-[44px] flex items-center justify-center"
           style={{

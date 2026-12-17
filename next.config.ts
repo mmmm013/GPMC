@@ -22,6 +22,10 @@ const nextConfig: NextConfig = {
       /* GD, 2026-11-30: "Take it down." kUpId is retired and its payment links are off; old links land home. */
       { source: "/kupid", destination: "/", permanent: true },
       { source: "/kupid/:path*", destination: "/", permanent: true },
+      /* GD, 2026-12-17: the duo page is retired ("we stopped that about a month ago. Erase that part of it."). The name
+         now belongs only to the party game; old links land home. */
+      { source: "/song-and-chance", destination: "/", permanent: true },
+      { source: "/song-and-chance/:path*", destination: "/", permanent: true },
       /* GD, 2026-12-12: "Can we fix this? Gosh, it's got to be perfect." The Christmas page lives on k-kut.com; a
          gputnammusic.com/christmas link (Facebook) landed on a 404. Temporary, so it can end with the season. */
       { source: "/christmas", destination: "https://www.k-kut.com/christmas", permanent: false },
