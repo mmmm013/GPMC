@@ -1,8 +1,8 @@
 /* TruDaze home-screen app. The first time: setup, one question per screen. After that: the
    Today screen. Big type, nothing moves or flashes, nothing to hunt for.
    Talks to exactly four places (tests/app.test.mjs checks this list):
-     /api/today   his own calendar and mail, only when he is signed in as the owner
-     /api/local   the Town of Normal's public events
+     /api/today   that person's own calendar and mail, only for the session on their own phone
+     /api/local   town events, from the public calendars of the towns that share one (all at once; nothing about him goes with it)
      Open-Meteo   the weather, and finding a typed town
    The body marks (Body today, Mark where, History, the doctor page) never leave the phone. */
 (function () {
@@ -56,6 +56,7 @@
     if (name === 'step2') $('name').value = setup.name;
     if (name === 'step3') $('town-now').textContent = setup.townSet ? setup.town.label : 'Not picked yet';
     if (name === 'step4') renderConnect();
+    if (name === 'step5') $('set-lede').textContent = setLede();
     if (name === 'step5') $('set-title').textContent = setup.name ? 'You’re set, ' + setup.name + '.' : 'You’re set.';
     if (name === 'today') renderToday();
     if (name === 'settings') renderSettings();
@@ -86,7 +87,6 @@
     cancelled: ['Nothing was connected. You can try again any time.', true],
     expired: ['That took too long. Please try again.', true],
     failed: ['That did not work. Please try again.', true],
-    'not-owner': ['That account is not set up for TruDaze.', true],
     'not-ready': ['Not switched on yet. Nothing for you to do.', true],
     'no-offline': ['Almost: please connect once more and tap Accept.', true]
   };
@@ -120,14 +120,21 @@
   /* ---------- One approval (GD, 2026-12-14, Round 3): he ticks what TruDaze may use, taps once ----------
      "We access processes, not data." Only what is ticked is used; it can be changed any time in Settings. */
   var ALLOW = [
-    { id: 'events', title: 'Town of Normal events', why: 'What is on in town this week, from the Town of Normal’s public calendar. Nothing about you is sent.' },
+    { id: 'events', title: 'Town events', why: '' },
     { id: 'calendar', title: 'My calendar (Outlook)', why: 'Today’s events on your Today screen. Read only, never copied, never changed.' },
     { id: 'mail', title: 'My mail (Outlook)', why: 'Who is waiting to hear from you. Read only, never copied, never sent.' }
   ];
   function allowed(id) { return !!(setup.allow && setup.allow[id]); }
+  /* Town events are offered only where the town shares its calendar; anywhere else the choice is not shown at all. */
+  function choices() {
+    var area = T.areaFor(setup.town);
+    return ALLOW.filter(function (x) { return x.id !== 'events' || area; }).map(function (x) {
+      return x.id !== 'events' ? x : { id: 'events', title: 'Events around ' + area.name, why: 'What is on around ' + area.name + ' this week, from ' + area.source + '. Nothing about you is sent.' };
+    });
+  }
   function renderAllow(boxId) {
     var box = $(boxId); box.textContent = '';
-    ALLOW.forEach(function (x) {
+    choices().forEach(function (x) {
       var off = (x.id === 'calendar' || x.id === 'mail') && !ready();
       var input = el('input', { type: 'checkbox', 'data-allow': x.id });
       input.checked = allowed(x.id);
@@ -137,13 +144,23 @@
     });
   }
   function readAllow(boxId) {
-    var a = { events: false, calendar: false, mail: false };
+    var a = { events: !!(setup.allow && setup.allow.events), calendar: false, mail: false };
+    if ($(boxId).querySelector('input[data-allow="events"]')) a.events = false;
     [].slice.call($(boxId).querySelectorAll('input[data-allow]')).forEach(function (i) { a[i.getAttribute('data-allow')] = i.checked; });
     return a;
   }
   function allowedWords() {
-    var names = ALLOW.filter(function (x) { return allowed(x.id); }).map(function (x) { return x.title; });
+    var names = choices().filter(function (x) { return allowed(x.id); }).map(function (x) { return x.title; });
     return names.length ? 'You allowed: ' + names.join(', ') + '. Nothing else is used.' : 'You allowed nothing extra. TruDaze uses only the weather for your town.';
+  }
+  /* Step 5 names only what this person will see: the weather, plus what they allowed and can have. */
+  function setLede() {
+    var area = T.areaFor(setup.town), have = ['the weather'];
+    if (allowed('calendar') && ready()) have.push('your calendar');
+    if (allowed('mail') && ready()) have.push('who needs you');
+    if (allowed('events') && area) have.push('what’s on around ' + area.name);
+    have.push('Body check');
+    return 'Every time you open TruDaze, your day is right here: ' + have.slice(0, -1).join(', ') + ', and ' + have[have.length - 1] + '.';
   }
   /* Step 3: the list, and the Outlook status underneath. */
   function renderConnect() {
@@ -330,33 +347,44 @@
     box.appendChild(ol);
   }
 
-  /* ---------- Today: Bloomington-Normal this week ---------- */
+  /* ---------- Today: around town this week (only where the town shares its calendar) ---------- */
   var local = null;
+  /* The one area's list out of /api/local's answer (which holds every area, so nothing about him is asked). */
+  function pickArea(j, area) {
+    var list = j && j.areas || (j && j.events ? [{ id: 'normal', source: j.source, events: j.events }] : []);
+    var hit = list.filter(function (a) { return a && a.id === area.id; })[0];
+    return hit ? { id: area.id, name: area.name, source: hit.source || area.source, events: hit.events || [] } : null;
+  }
   function loadLocal() {
-    if (!T.nearNormal(setup.town) || !allowed('events')) { local = null; return Promise.resolve(); }
+    var area = T.areaFor(setup.town);
+    if (!area || !allowed('events')) { local = null; return Promise.resolve(); }
+    if (!(local && local.id === area.id)) local = null;
     return getJson('/api/local').then(function (j) {
-      local = j; try { store.setItem('tdz-local', JSON.stringify({ at: Date.now(), j: j })); } catch (e) { /* ignore */ }
+      local = pickArea(j, area); try { store.setItem('tdz-local', JSON.stringify({ at: Date.now(), j: j })); } catch (e) { /* ignore */ }
     }).catch(function () {
       /* No signal: the last events, marked with when they were fetched. */
       var c = null; try { c = JSON.parse(store.getItem('tdz-local') || 'null'); } catch (e) { c = null; }
-      local = c && c.j ? Object.assign({}, c.j, { asOf: c.at }) : null;
+      var got = c && c.j ? pickArea(c.j, area) : null;
+      local = got ? Object.assign(got, { asOf: c.at }) : null;
     });
   }
   function renderLocal() {
+    var area = T.areaFor(setup.town);
     var events = local && local.events || [];
-    var show = allowed('events') && T.nearNormal(setup.town) && events.length > 0;
+    var show = !!area && allowed('events') && !!local && local.id === area.id && events.length > 0;
     $('local-box').hidden = !show;
     if (!show) return;
+    $('local-title').textContent = 'Around ' + area.name + ' this week';
     var ol = $('local'); ol.textContent = '';
     events.forEach(function (e) {
       ol.appendChild(el('li', { class: 'item' }, [
         el('p', { class: 'when', text: e.day + ', ' + e.time }),
         el('p', { class: 'what', text: e.title }),
         e.where ? el('p', { class: 'where', text: e.where }) : null,
-        /^https:\/\/(www\.)?normalil\.gov\//.test(String(e.link || '')) ? el('a', { class: 'more', href: e.link, rel: 'noopener', target: '_blank', text: 'More about this' }) : null
+        /^https:\/\/((www\.)?normalil\.gov\/|localendar\.com\/public\/cityoffairbury)/.test(String(e.link || '')) ? el('a', { class: 'more', href: e.link, rel: 'noopener', target: '_blank', text: 'More about this' }) : null
       ]));
     });
-    $('local-src').textContent = 'From ' + (local.source || 'the Town of Normal’s public calendar') + '.' + (local.asOf ? ' No signal: as of ' + new Date(local.asOf).toLocaleString('en-US', { weekday: 'long', hour: 'numeric', minute: '2-digit' }) + '.' : '');
+    $('local-src').textContent = 'From ' + local.source + '.' + (local.asOf ? ' No signal: as of ' + new Date(local.asOf).toLocaleString('en-US', { weekday: 'long', hour: 'numeric', minute: '2-digit' }) + '.' : '');
   }
 
   function renderToday() {
@@ -711,8 +739,8 @@
       if (w.today.rain >= 30) parts.push('Chance of rain or snow, ' + w.today.rain + ' percent.');
     }
     var ev = (local && local.events || []).slice(0, 3);
-    if (ev.length && T.nearNormal(setup.town)) {
-      parts.push('In town this week:');
+    if (ev.length && !$('local-box').hidden) {
+      parts.push('Around ' + local.name + ' this week:');
       ev.forEach(function (e) { parts.push(e.title + ', ' + e.day + ' at ' + e.time + '.'); });
     }
     return parts.join(' ');

@@ -13,16 +13,19 @@ delete process.env.MS_CLIENT_SECRET;
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
 const { sign, verify, seal, unseal } = await import('../api/_lib/crypto.js');
-const { ownerKeyFor, sessionCookie } = await import('../api/_lib/session.js');
+const { ownerKeyFor, sessionCookie, currentSession, newPerson } = await import('../api/_lib/session.js');
+const STORE = await import('../api/_lib/store.js');
 const { buildToday, looksLikeAPerson } = await import('../api/_lib/triage.js');
 const { demoInbox } = await import('../api/_lib/demo.js');
 const { todaysEvents } = await import('../api/_lib/today.js');
-const { MS_SCOPES, providerReady } = await import('../api/_lib/providers.js');
+const { MS_SCOPES, providerReady, PROVIDERS } = await import('../api/_lib/providers.js');
 const LOCAL = await import('../api/_lib/local.js');
 const todayHandler = (await import('../api/today.js')).default;
 const startHandler = (await import('../api/auth/start.js')).default;
 const callbackHandler = (await import('../api/auth/callback.js')).default;
 const localHandler = (await import('../api/local.js')).default;
+const disconnectHandler = (await import('../api/disconnect.js')).default;
+const signoutHandler = (await import('../api/signout.js')).default;
 
 /* The app's plain rules (src/app/lib.js), loaded the way the phone loads them. */
 const box = { self: {} };
@@ -142,9 +145,26 @@ test('A4 Microsoft is asked for read-only permission and nothing can send', () =
   for (const f of ['send.js', 'draft.js']) assert.ok(!existsSync(new URL(`../api/${f}`, import.meta.url)), `api/${f} must not exist`);
 });
 
-/* ---------------------------------------------------------------- only the owner */
+/* ---------------------------------------------------------------- each person, only their own */
 
-test('only the owner\'s sign-in opens a session, anyone else gets nothing', async () => {
+function cookieOf(res) {
+  const c = [].concat(res.headers['set-cookie'] || []).find((x) => /^tdz=[^;]+\./.test(x));
+  return c ? c.split(';')[0] : '';
+}
+async function signIn(who, cookie = '') {
+  const st = sign({ s: 'state1', p: 'microsoft', v: 'verifier', exp: Date.now() + 60000 });
+  const calls = [];
+  const res = fakeRes();
+  await withFetch(async (url, opt) => {
+    calls.push({ url: String(url), body: opt && opt.body });
+    if (String(url).includes('/token')) return { ok: true, status: 200, json: async () => ({ access_token: 'a', refresh_token: `REFRESH-${who}` }) };
+    if (String(url).includes('/me')) return { ok: true, status: 200, json: async () => ({ mail: who }) };
+    return { ok: true, status: 201, json: async () => ({}) };
+  }, () => callbackHandler({ method: 'GET', url: '/api/auth/callback?code=c&state=state1', query: { code: 'c', state: 'state1' }, headers: { cookie: `tdz_st=${encodeURIComponent(st)}${cookie ? '; ' + cookie : ''}`, host: 'trudaze.com' } }, res));
+  return { res, calls, cookie: cookieOf(res) };
+}
+
+test('anyone who signs in with Microsoft gets their own session, the owner signs in as before', async () => {
   // Signed out: no data at all.
   const r1 = fakeRes();
   await todayHandler({ method: 'GET', url: '/api/today', headers: {} }, r1);
@@ -153,33 +173,114 @@ test('only the owner\'s sign-in opens a session, anyone else gets nothing', asyn
   const r2 = fakeRes();
   await todayHandler({ method: 'GET', url: '/api/today', headers: { cookie: 'tdz=eyJvIjoieCJ9.AAAA' } }, r2);
   assert.equal(JSON.parse(r2.body).signedIn, false);
+  // A person cookie without its key is refused (it could not open anything).
+  assert.equal(currentSession({ headers: { cookie: `tdz=${encodeURIComponent(sign({ o: 'p_abc', exp: Date.now() + 60000 }))}` } }), null);
   assert.equal(ownerKeyFor('stranger@example.com'), null);
   assert.ok(ownerKeyFor('OWNER@business.example'));
 
-  // A stranger finishing Microsoft sign-in gets no session and nothing is stored.
   process.env.MS_CLIENT_ID = 'test-client'; process.env.MS_CLIENT_SECRET = 'test-secret';
-  const run = async (who) => {
-    const st = sign({ s: 'state1', p: 'microsoft', v: 'verifier', exp: Date.now() + 60000 });
-    const calls = [];
-    const res = fakeRes();
-    await withFetch(async (url) => {
-      calls.push(String(url));
-      if (String(url).includes('/token')) return { ok: true, status: 200, json: async () => ({ access_token: 'a', refresh_token: 'r' }) };
-      if (String(url).includes('/me')) return { ok: true, status: 200, json: async () => ({ mail: who }) };
-      return { ok: true, status: 201, json: async () => ({}) };
-    }, () => callbackHandler({ method: 'GET', url: '/api/auth/callback?code=c&state=state1', query: { code: 'c', state: 'state1' }, headers: { cookie: `tdz_st=${encodeURIComponent(st)}`, host: 'trudaze.com' } }, res));
-    return { res, calls };
-  };
   process.env.SUPABASE_URL = 'https://db.example'; process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-key';
-  const stranger = await run('stranger@example.com');
-  assert.equal(stranger.res.headers.location, '/app/?note=not-owner');
-  assert.ok(!String(stranger.res.headers['set-cookie']).includes('tdz=e'), 'no session for a stranger');
-  assert.ok(!stranger.calls.some((u) => u.includes('db.example')), 'nothing stored for a stranger');
-  const owner = await run('owner@business.example');
-  assert.equal(owner.res.headers.location, '/app/?note=connected');
-  assert.ok([].concat(owner.res.headers['set-cookie']).some((c) => /^tdz=[^;]+\./.test(c)), 'the owner gets a session');
-  delete process.env.MS_CLIENT_ID; delete process.env.MS_CLIENT_SECRET;
-  delete process.env.SUPABASE_URL; delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+  try {
+    // The owner: his session and his seal exactly as before (v1, his id from his address).
+    const owner = await signIn('owner@business.example');
+    assert.equal(owner.res.headers.location, '/app/?note=connected');
+    const ownerSession = verify(decodeURIComponent(owner.cookie.slice(4)));
+    assert.equal(ownerSession.o, ownerKeyFor('owner@business.example'));
+    assert.equal(ownerSession.k, undefined, 'no person key for the owner');
+    const ownerRow = JSON.parse(owner.calls.find((c) => c.url.includes('db.example') && c.body).body);
+    assert.equal(ownerRow.owner, ownerKeyFor('owner@business.example'));
+    assert.match(ownerRow.refresh_token_enc, /^v1\./);
+    assert.equal(unseal(ownerRow.refresh_token_enc), 'REFRESH-owner@business.example');
+
+    // A new person (Marty's case): signed in, their own random id and key, only in their cookie.
+    const marty = await signIn('marty@farm.example');
+    assert.equal(marty.res.headers.location, '/app/?note=connected');
+    const ms = verify(decodeURIComponent(marty.cookie.slice(4)));
+    assert.match(ms.o, /^p_[A-Za-z0-9_-]{24}$/, 'a random id, not the address');
+    assert.ok(ms.k && ms.k.length >= 43, 'a random 32-byte key');
+    assert.match(marty.res.headers['set-cookie'].join(';'), /tdz=[^;]+; Path=\/; SameSite=Lax; HttpOnly; Secure; Max-Age=7776000/);
+    const row = JSON.parse(marty.calls.find((c) => c.url.includes('db.example') && c.body).body);
+    assert.equal(row.owner, ms.o);
+    assert.doesNotMatch(JSON.stringify(row), /marty|farm\.example|REFRESH-/i, 'nothing readable is stored');
+    assert.doesNotMatch(JSON.stringify(row), new RegExp(ms.k), 'the key is never stored');
+    assert.match(row.refresh_token_enc, /^v2\./);
+    // Only that person's own cookie opens it: not the server's secret alone (the owner's seal), not another person's key.
+    assert.throws(() => unseal(row.refresh_token_enc));
+    assert.throws(() => unseal(row.refresh_token_enc, newPerson().key));
+    assert.equal(unseal(row.refresh_token_enc, ms.k), 'REFRESH-marty@farm.example');
+    assert.equal(unseal(row.label_enc, ms.k), 'marty@farm.example');
+    // Two people never share a session or a key.
+    const other = await signIn('neighbor@example.com');
+    const os = verify(decodeURIComponent(other.cookie.slice(4)));
+    assert.notEqual(os.o, ms.o); assert.notEqual(os.k, ms.k);
+  } finally {
+    delete process.env.MS_CLIENT_ID; delete process.env.MS_CLIENT_SECRET;
+    delete process.env.SUPABASE_URL; delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+  }
+});
+
+test('A7 each person sees only their own calendar and mail, and two taps delete only their own', async () => {
+  process.env.TRUDAZE_DEMO = '1'; process.env.TRUDAZE_INSECURE_COOKIES = '1';
+  process.env.MS_CLIENT_ID = 'test-client'; process.env.MS_CLIENT_SECRET = 'test-secret';
+  const mem = STORE._memory(); mem.clear();
+  try {
+    const owner = await signIn('owner@business.example');
+    const a = await signIn('marty@farm.example');
+    const b = await signIn('neighbor@example.com');
+    const todayFor = async (cookie) => { const r = fakeRes(); await todayHandler({ method: 'GET', url: '/api/today?tz=America/Chicago', query: { tz: 'America/Chicago' }, headers: { cookie } }, r); return { r, j: JSON.parse(r.body) }; };
+    const ta = await todayFor(a.cookie), tb = await todayFor(b.cookie), to = await todayFor(owner.cookie);
+    assert.deepEqual(ta.j.accounts.map((x) => x.email), ['marty@farm.example']);
+    assert.deepEqual(tb.j.accounts.map((x) => x.email), ['neighbor@example.com']);
+    assert.deepEqual(to.j.accounts.map((x) => x.email), ['owner@business.example'], 'the owner sees only his own, never anyone else\'s');
+    assert.ok(ta.j.needs.length > 0, 'mail triage works the same for each person');
+    assert.ok([].concat(ta.r.headers['set-cookie'] || []).some((c) => /^tdz=/.test(c)), 'a person\'s session is renewed while they use it');
+    assert.ok(![].concat(to.r.headers['set-cookie'] || []).some((c) => /^tdz=/.test(c)), 'the owner\'s session is left exactly as it was');
+    // Another person's key opens nothing of theirs.
+    const aS = verify(decodeURIComponent(a.cookie.slice(4))), bS = verify(decodeURIComponent(b.cookie.slice(4)));
+    const crossed = await STORE.listAccounts(aS.o, bS.k);
+    assert.equal(crossed[0].email, ''); assert.throws(() => crossed[0].refresh());
+    // Settings, "Disconnect and delete everything", then "Yes": only this person's key goes.
+    const del = fakeRes();
+    await disconnectHandler({ method: 'POST', headers: { cookie: a.cookie, 'x-trudaze': '1', host: 'trudaze.com', origin: 'http://trudaze.com' }, body: { everything: true } }, del);
+    assert.equal(JSON.parse(del.body).deleted, 'everything');
+    assert.ok([...mem.values()].every((r) => r.owner !== aS.o), 'nothing of theirs is left');
+    assert.equal((await todayFor(b.cookie)).j.accounts.length, 1, 'other people keep theirs');
+    assert.equal((await todayFor(owner.cookie)).j.accounts.length, 1, 'the owner keeps his');
+    // Signing out a person deletes their sealed key too: without their cookie nobody could ever open it.
+    const so = fakeRes();
+    await signoutHandler({ method: 'POST', headers: { cookie: b.cookie, 'x-trudaze': '1', host: 'trudaze.com' } }, so);
+    assert.ok([...mem.values()].every((r) => r.owner !== bS.o));
+    // Signing out the owner leaves his connection as it always has.
+    await signoutHandler({ method: 'POST', headers: { cookie: owner.cookie, 'x-trudaze': '1', host: 'trudaze.com' } }, fakeRes());
+    assert.equal([...mem.values()].length, 1);
+    // A person's row nobody has used for 90 days can never be opened again, and is tidied away; the owner's never is.
+    for (const r of mem.values()) r.updated_at = '2020-01-01T00:00:00.000Z';
+    mem.set('old-person', { id: 'old-person', owner: 'p_old', provider: 'microsoft', label_enc: 'x', refresh_token_enc: 'x', updated_at: '2020-01-01T00:00:00.000Z' });
+    await STORE.deleteUnusedPeople();
+    assert.deepEqual([...mem.keys()].length, 1); assert.ok(!mem.has('old-person'));
+  } finally {
+    mem.clear();
+    delete process.env.TRUDAZE_DEMO; delete process.env.TRUDAZE_INSECURE_COOKIES;
+    delete process.env.MS_CLIENT_ID; delete process.env.MS_CLIENT_SECRET;
+  }
+});
+
+test('nothing read from mail or calendar is stored or logged on the server', () => {
+  for (const f of ['../api/today.js', '../api/_lib/today.js', '../api/_lib/providers.js', '../api/_lib/triage.js']) {
+    const src = read(f);
+    assert.doesNotMatch(src, /saveAccount|console\.log/, f);
+    for (const m of src.matchAll(/console\.error\(([^\n]*)\)/g)) assert.doesNotMatch(m[1], /mail|events|needs|subject|preview|accounts/i, `${f}: ${m[1]}`);
+  }
+});
+
+test('the sign-in asks Microsoft for read-only access and lets any Microsoft account sign in', () => {
+  process.env.MS_CLIENT_ID = 'test-client';
+  try {
+    const u = new URL(PROVIDERS.microsoft.authorizeUrl({ redirectUri: 'https://trudaze.com/api/auth/callback', state: 's', challenge: 'c' }));
+    assert.equal(u.origin + u.pathname, 'https://login.microsoftonline.com/common/oauth2/v2.0/authorize', 'common: work, school and personal accounts');
+    assert.equal(u.searchParams.get('scope'), 'openid email profile offline_access User.Read Mail.Read Calendars.Read');
+    assert.equal(u.searchParams.get('code_challenge_method'), 'S256');
+  } finally { delete process.env.MS_CLIENT_ID; }
 });
 
 test('until the Microsoft keys are set, sign-in calmly says not switched on yet', async () => {
@@ -247,7 +348,63 @@ test('Bloomington-Normal events show only for a town nearby', () => {
   assert.equal(T.nearNormal(T.NORMAL), true);
   assert.equal(T.nearNormal({ lat: 40.48, lon: -88.99 }), true);   /* Bloomington */
   assert.equal(T.nearNormal({ lat: 41.88, lon: -87.63 }), false);  /* Chicago */
-  assert.match(APP_JS, /if \(!T\.nearNormal\(setup\.town\) \|\| !allowed\('events'\)\) \{ local = null;/);
+  assert.match(APP_JS, /if \(!area \|\| !allowed\('events'\)\) \{ local = null;/);
+});
+
+test('town events follow the town: Fairbury gets Fairbury, a town with no shared calendar gets none and is promised none', () => {
+  const j = (x) => JSON.parse(JSON.stringify(x));
+  // The phone's list of towns is the server's list (one list, never two that drift).
+  assert.deepEqual(j(T.AREAS), LOCAL.AREAS.map(({ id, name, lat, lon, source }) => ({ id, name, lat, lon, source })));
+  assert.equal(T.areaFor({ lat: 40.7473, lon: -88.5148 }).id, 'fairbury');   /* Fairbury, Illinois, as Open-Meteo finds it */
+  assert.equal(T.areaFor({ lat: 40.7631, lon: -88.2898 }).id, 'fairbury');   /* Chatsworth */
+  assert.equal(T.areaFor({ lat: 40.5142, lon: -88.9906 }).id, 'normal');
+  assert.equal(T.areaFor({ lat: 40.8803, lon: -88.6298 }).id, 'fairbury');   /* Pontiac, 18 km away: shown as "Around Fairbury", never as Pontiac */
+  assert.equal(T.areaFor({ lat: 40.6936, lon: -89.5890 }), null);            /* Peoria: no shared calendar read */
+  assert.equal(T.areaFor({ lat: 41.88, lon: -87.63 }), null);                /* Chicago */
+  // Where there is none, the choice is not offered, nothing is fetched and the section stays out.
+  assert.match(APP_JS, /return ALLOW\.filter\(function \(x\) \{ return x\.id !== 'events' \|\| area; \}\)/);
+  assert.match(APP_JS, /var show = !!area && allowed\('events'\) && !!local && local\.id === area\.id && events\.length > 0;/);
+  assert.doesNotMatch(APP_HTML, /Bloomington-Normal/, 'no screen names a town the person may not be in');
+  // Step 5 says only what this person will see.
+  assert.match(APP_HTML, /id="set-lede">Every time you open TruDaze, your day is right here: the weather and Body check\.</);
+  assert.match(APP_JS, /if \(allowed\('events'\) && area\) have\.push/);
+  // Public pages never promise town events where a town has none.
+  for (const f of ['../src/start/index.html', '../src/index.html', '../src/help/index.html']) {
+    const words = read(f).replace(/&rsquo;/g, "'");
+    for (const m of words.matchAll(/what's on in town|town events/g)) assert.match(words.slice(m.index, m.index + 70), /where (your|a) town shares its calendar/, `${f}: ${words.slice(m.index, m.index + 70)}`);
+  }
+});
+
+const FAIRBURY_ICS = ['BEGIN:VCALENDAR', 'BEGIN:VEVENT', 'DTSTART;VALUE=DATE:20261111', 'SUMMARY:Elf on the Shelf - Dominy Memorial Library', 'RRULE:FREQ=DAILY;COUNT=43', 'UID:elf', 'LOCATION:White Community Room', 'END:VEVENT',
+  'BEGIN:VEVENT', 'DTSTART;TZID=America/Chicago:20260422T170000', 'SUMMARY:Fairbury Fair Queen of Hearts Raffle', 'RRULE:FREQ=WEEKLY;UNTIL=20300422;BYDAY=WE', 'EXDATE;TZID=America/Chicago:20261223T170000', 'UID:qoh', 'END:VEVENT',
+  'BEGIN:VEVENT', 'DTSTART;TZID=America/Chicago:20261216T090000', 'SUMMARY:Dominy Library: LEGO Build &amp\\; Free Play', 'UID:lego', 'END:VEVENT',
+  'BEGIN:VEVENT', 'DTSTART;TZID=America/Chicago:20260307T100000', 'SUMMARY:Family Day', 'RRULE:FREQ=MONTHLY;UNTIL=20270101;BYDAY=1SA', 'UID:fam', 'END:VEVENT',
+  'BEGIN:VEVENT', 'DTSTART;TZID=America/Chicago:20260101T100000', 'SUMMARY:Odd rule', 'RRULE:FREQ=YEARLY;BYMONTH=12', 'UID:odd', 'END:VEVENT',
+  'BEGIN:VEVENT', 'DTSTART;TZID=America/Chicago:20261111T100000', 'SUMMARY:Old sale', 'RRULE:FREQ=DAILY;COUNT=2', 'UID:old', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+
+test('Fairbury events: the calendar\'s own words and dates, repeats on their real dates only', () => {
+  const ev = LOCAL.parseIcs(FAIRBURY_ICS);
+  assert.equal(ev.find((e) => e.uid === 'lego').title, 'Dominy Library: LEGO Build & Free Play');
+  const week = (d) => LOCAL.thisWeek(ev, new Date(d), 10, 'https://localendar.com/public/cityoffairbury').map((e) => [e.title.slice(0, 14), e.day, e.time]);
+  assert.deepEqual(week('2026-12-17T21:00:00Z'), [
+    ['Elf on the She', 'Thursday, December 17', 'All day']]);  /* the raffle skips Dec 23 (EXDATE); a yearly rule is never guessed */
+  assert.deepEqual(week('2026-12-28T15:00:00Z'), [['Fairbury Fair ', 'Wednesday, December 30', '5:00 PM']], 'the daily event ended on its 43rd day');
+  assert.deepEqual(week('2026-11-30T15:00:00Z').map((x) => x[0]), ['Elf on the She', 'Fairbury Fair ', 'Family Day']);
+  assert.deepEqual(week('2026-12-01T15:00:00Z').find((x) => x[0] === 'Family Day'), ['Family Day', 'Saturday, December 5', '10:00 AM'], 'first Saturday');
+  assert.equal(week('2027-01-01T15:00:00Z').filter((x) => x[0] === 'Family Day').length, 0, 'not after UNTIL');
+  assert.equal(LOCAL.thisWeek(ev, new Date('2026-12-17T21:00:00Z'))[0].link, 'https://www.normalil.gov/calendar.aspx');
+  assert.match(read('../api/_lib/local.js'), /https:\/\/localendar\.com\/public\/cityoffairbury\?style=X2/);
+});
+
+test('/api/local answers every area at once, so nothing about where the person is goes with it', async () => {
+  LOCAL._resetCache();
+  const asked = [];
+  const r = await LOCAL.localEvents({ now: new Date('2026-12-17T21:00:00Z'), fetcher: async (u) => { asked.push(u); return { ok: true, text: async () => (u.includes('localendar') ? FAIRBURY_ICS : ICS) }; } });
+  assert.deepEqual(r.areas.map((a) => a.id), ['normal', 'fairbury']);
+  assert.equal(r.areas[1].events[0].title, 'Elf on the Shelf - Dominy Memorial Library');
+  assert.deepEqual(r.events, r.areas[0].events, 'the older shape still works');
+  assert.match(APP_JS, /getJson\('\/api\/local'\)/);
+  LOCAL._resetCache();
 });
 
 const ICS = ['BEGIN:VCALENDAR', 'BEGIN:VEVENT', 'DESCRIPTION:Visit Santa\\, with music. https://www.normalil.gov/calendar.aspx?EID=9213', 'DTSTART;TZID=America/Chicago:20261214T170000',

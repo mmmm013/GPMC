@@ -8,8 +8,9 @@ import { buildToday, timeLabel } from './triage.js';
 import { demoMode } from './session.js';
 import { demoInbox, demoEvents } from './demo.js';
 
-export async function readAccounts(owner) {
-  const accounts = await listAccounts(owner);
+/* key: a person's own key from their cookie (null for the owner). */
+export async function readAccounts(owner, key = null) {
+  const accounts = await listAccounts(owner, key);
   /* A wide window (yesterday to two days ahead); "today" is picked in the owner's own time zone below. */
   const now = Date.now();
   const start = new Date(now - 864e5);
@@ -18,7 +19,7 @@ export async function readAccounts(owner) {
     if (demoMode()) return { id: a.id, provider: a.provider, email: a.email, mail: demoInbox(), events: demoEvents(), ok: true };
     try {
       const { access, newRefresh } = await accessFor(a);
-      if (newRefresh) await updateRefresh(owner, a.id, newRefresh);
+      if (newRefresh) await updateRefresh(owner, a.id, newRefresh, key);
       const P = PROVIDERS[a.provider];
       const [mail, events] = await Promise.all([P.inbox(access, a.email).catch(() => []), P.events(access, start, end).catch(() => [])]);
       return { id: a.id, provider: a.provider, email: a.email, mail, events, ok: true };
@@ -48,8 +49,8 @@ export function todaysEvents(accounts, tz, now = new Date()) {
   return out.sort((x, y) => (y.allDay - x.allDay) || String(x.start).localeCompare(String(y.start)));
 }
 
-export async function today(owner, tz) {
-  const accounts = await readAccounts(owner);
+export async function today(owner, tz, key = null) {
+  const accounts = await readAccounts(owner, key);
   const people = buildToday(accounts.map((a) => ({ ...a, events: [] })), tz);
   return {
     accounts: accounts.map(({ id, provider, email, ok, reconnect }) => ({ id, provider, email, ok, reconnect: !!reconnect })),

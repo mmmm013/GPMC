@@ -113,6 +113,20 @@
     return distanceKm(town, NORMAL) <= 30;
   }
 
+  /* The towns whose own public calendar TruDaze reads (the same list as api/_lib/local.js AREAS;
+     a test keeps the two the same). Town events show only for a town within 30 km of one of them.
+     Anywhere else there is no town section, and no screen offers one. */
+  var AREAS = [
+    { id: 'normal', name: 'Bloomington-Normal', lat: 40.5142, lon: -88.9906, source: "the Town of Normal's public calendar" },
+    { id: 'fairbury', name: 'Fairbury', lat: 40.7473, lon: -88.5131, source: "the City of Fairbury's public event calendar" }
+  ];
+  function areaFor(town) {
+    if (!town || !isFinite(town.lat) || !isFinite(town.lon)) return null;
+    var best = null, bestKm = 30;
+    AREAS.forEach(function (a) { var km = distanceKm(town, a); if (km <= bestKm) { best = a; bestKm = km; } });
+    return best;
+  }
+
   /* Open-Meteo's answer, in the shape the screen shows. Nothing is filled in that it did not give. */
   function readWeather(j) {
     if (!j || !j.current || !j.daily || !j.daily.time) return null;
@@ -447,7 +461,7 @@
   root.TDZ = {
     NORMAL: NORMAL, KEY: KEY, STEPS: STEPS,
     greeting: greeting, hello: hello, weatherWord: weatherWord, forecastUrl: forecastUrl, geocodeUrl: geocodeUrl,
-    townFromPlace: townFromPlace, townTries: townTries, preferState: preferState, townFromPosition: townFromPosition, distanceKm: distanceKm, nearNormal: nearNormal,
+    townFromPlace: townFromPlace, townTries: townTries, preferState: preferState, townFromPosition: townFromPosition, distanceKm: distanceKm, nearNormal: nearNormal, AREAS: AREAS, areaFor: areaFor,
     readWeather: readWeather, dayName: dayName, blankSetup: blankSetup, loadSetup: loadSetup, saveSetup: saveSetup,
     setResume: setResume, takeResume: takeResume, progress: progress, firstScreen: firstScreen,
     Body: Body
