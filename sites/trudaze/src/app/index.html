@@ -210,6 +210,7 @@
       <button type="button" class="btn s big" data-go="share">Set it up for someone</button>
     </div>
 
+    <button type="button" class="linkbtn" data-privacy id="privacy-today">How your things stay private</button>
     <div class="foot">
       <button type="button" class="btn s" id="again">Set up again</button>
       <button type="button" class="btn s" data-go="settings">Settings</button>
@@ -395,6 +396,7 @@
 
   <section id="s-settings" class="screen" hidden>
     <h1 tabindex="-1">Settings</h1>
+    <button type="button" class="linkbtn" data-privacy id="privacy-settings">How your things stay private</button>
     <h2>Your accounts</h2>
     <ul id="accounts" class="accounts"></ul>
     <button type="button" class="btn danger" id="ask-delete" hidden>Disconnect and delete everything</button>
@@ -445,6 +447,18 @@
     <button type="button" id="body-delete" class="btn danger big">Yes, delete it</button>
     <button type="button" class="btn s" data-go="settings">No, keep it</button>
   </section>
+
+  <!-- ============ HOW YOUR THINGS STAY PRIVATE (GD, 2026-12-17: approved words, word for word; PROMISES.md A8 to A12) ============ -->
+  <dialog id="privacy" class="privacy" aria-label="How your things stay private">
+    <div class="pv-words">
+      <p class="pv-h" data-promise><b>Your things stay on your phone.</b></p>
+      <p data-promise>What you tell TruDaze (your name, your marks, your choices) is kept on your phone, and nowhere else. We can't see it. Nobody can.</p>
+      <p class="pv-h" data-promise><b>The internet is only the road.</b></p>
+      <p data-promise>When you ask for today's weather or your calendar, TruDaze goes out, gets the answer, and brings it back to your phone, like a phone call uses the lines without the lines keeping the call.</p>
+      <p data-promise><b>What that gives you:</b> nothing about you sits on our computers to be hacked, sold or lost. The one exception: if you allow your calendar and mail, we keep the key that opens it, locked so only your phone can open it, and two taps in Settings delete it.</p>
+    </div>
+    <button type="button" class="btn p big" id="privacy-close">Close</button>
+  </dialog>
 </main>
 <script src="/app/lib.js"></script>
 <script src="/app/app.js" defer></script>

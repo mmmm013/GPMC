@@ -35,7 +35,6 @@ const PROFILES = [
   async function ctxFor(p, extra = {}) {
     const ctx = await browser.newContext({ ...p.dev, deviceScaleFactor: Number(DSF), ...extra });
     await ctx.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
-    await ctx.route('**/rest/v1/trudaze_waitlist', (r) => r.fulfill({ status: 201, body: '' }));
     return ctx;
   }
   const shot = (page, who, name) => page.screenshot({ path: path.join(OUT, `${who}-${name}.png`) });
@@ -55,23 +54,11 @@ const PROFILES = [
       check(p.id, fs1 >= 18, `(a) explanation text size ${fs1}px >= 18`);
       await ctx.close();
     }
-    // (b) sign up
+    // (b) the home page has no email form (GD, 2026-12-17: the "Leave your email" form is gone)
     if (run('b')) {
       const ctx = await ctxFor(p); const page = await ctx.newPage();
       await page.goto(BASE + '/'); await page.waitForTimeout(300);
-      const em = page.locator('#em-top');
-      const vis = await em.isVisible();
-      check(p.id, vis, '(b) email box visible');
-      if (vis) {
-        await em.scrollIntoViewIfNeeded(); await shot(page, p.id, 'b1-email-box');
-        await em.fill('gd@example.com'); await shot(page, p.id, 'b2-typed');
-        await page.locator('#wl-top button[type=submit]').click();
-        await page.waitForSelector('#joined-top:not([hidden])', { timeout: 3000 }).catch(() => {});
-        await page.waitForTimeout(700);
-        await shot(page, p.id, 'b3-on-the-list');
-        check(p.id, await page.locator('#joined-top').isVisible(), '(b) green "You\'re on the list" shows');
-        check(p.id, await inView(page, '#joined-top'), '(b) green box is on screen without scrolling');
-      }
+      check(p.id, (await page.locator('input[type=email], form').count()) === 0, '(b) no email box and no form on the home page');
       await ctx.close();
     }
     // (c) put it on the home screen

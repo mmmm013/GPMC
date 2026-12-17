@@ -99,3 +99,76 @@ test('A5 in a real browser, marking the body sends nothing that carries a mark',
     server.kill();
   }
 });
+
+/* GD, 2026-12-17: the privacy words. Setup from the start on a fresh phone, as a person does it: the words show by
+   themselves at "You're set", close with one button, open again from Today and from Settings, and nothing typed or
+   chosen goes anywhere but the weather's own town finder. */
+const PRIVACY = [
+  'Your things stay on your phone.',
+  "What you tell TruDaze (your name, your marks, your choices) is kept on your phone, and nowhere else. We can't see it. Nobody can.",
+  'The internet is only the road.',
+  "When you ask for today's weather or your calendar, TruDaze goes out, gets the answer, and brings it back to your phone, like a phone call uses the lines without the lines keeping the call.",
+  'What that gives you: nothing about you sits on our computers to be hacked, sold or lost. The one exception: if you allow your calendar and mail, we keep the key that opens it, locked so only your phone can open it, and two taps in Settings delete it.',
+];
+const PLACE = { results: [{ name: 'Fairbury', admin1: 'Illinois', country_code: 'US', country: 'United States', latitude: 40.7473, longitude: -88.5148 }] };
+
+test('A9 in a real browser, setup and the privacy words send nothing that was typed or chosen', { skip, timeout: 60000 }, async () => {
+  const chromium = pw.chromium || pw.default.chromium;
+  const devices = pw.devices || pw.default.devices;
+  const port = 4400 + Math.floor(Math.random() * 500);
+  const cwd = fileURLToPath(new URL('..', import.meta.url));
+  const server = spawn(process.execPath, ['dev/app-server.mjs'], { cwd, env: { ...process.env, PORT: String(port), TRUDAZE_DEMO: '1', TRUDAZE_INSECURE_COOKIES: '1', TRUDAZE_SECRET: 'local-test-secret-not-for-production-0123456789' }, stdio: ['ignore', 'pipe', 'inherit'] });
+  await new Promise((ok) => server.stdout.once('data', ok));
+  const browser = await chromium.launch();
+  try {
+    const ctx = await browser.newContext({ ...devices['iPhone 15'] });
+    const page = await ctx.newPage();
+    const reqs = [];
+    const errors = [];
+    page.on('request', (r) => reqs.push({ url: r.url(), body: r.postData() || '', headers: JSON.stringify(r.headers()) }));
+    page.on('pageerror', (e) => errors.push(e.message));
+    await ctx.route((u) => !u.href.startsWith(`http://localhost:${port}/`), (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(/geocoding/.test(r.request().url()) ? PLACE : /open-meteo/.test(r.request().url()) ? WEATHER : {}) }));
+    const cdp = await ctx.newCDPSession(page);
+    await cdp.send('WebAuthn.enable');
+    await cdp.send('WebAuthn.addVirtualAuthenticator', { options: { protocol: 'ctap2', transport: 'internal', hasResidentKey: true, hasUserVerification: true, isUserVerified: true } });
+    const NAME = 'Zqname';
+    const words = async () => (await page.$$eval('#privacy .pv-words p', (ps) => ps.map((p) => p.textContent.replace(/\s+/g, ' ').trim())));
+    await page.goto(`http://localhost:${port}/app/`);
+    await page.click('#s-welcome >> text=Start');
+    await page.click('#setup-lock');
+    await page.fill('#name', NAME);
+    await page.click('#name-next');
+    await page.fill('#town-words', 'Fairbury');
+    await page.click('#town-find');
+    await page.click('#town-choices >> text="Fairbury, Illinois"');
+    await page.click('#town-next');
+    assert.equal(await page.isVisible('#privacy'), false, 'not before the end');
+    await page.click('#allow-save');
+    assert.equal(await page.isVisible('#privacy'), true, 'shown by itself at You are set');
+    assert.deepEqual(await words(), PRIVACY);
+    await page.click('#privacy-close');
+    assert.equal(await page.isVisible('#privacy'), false);
+    await page.click('#finish');
+    await page.click('#privacy-today');
+    assert.equal(await page.isVisible('#privacy'), true, 'opens from Today');
+    await page.click('#privacy-close');
+    await page.click('#s-today [data-go="settings"]');
+    await page.click('#privacy-settings');
+    assert.equal(await page.isVisible('#privacy'), true, 'opens from Settings');
+    await page.click('#privacy-close');
+    assert.equal(await page.isVisible('#privacy'), false);
+    await page.click('#s-settings >> text=Back to today');
+    await page.click('#again');
+    for (const b of ['#lock-next', '#name-next', '#town-next', '#allow-save']) await page.click(b);
+    assert.equal(await page.isVisible('#privacy'), false, 'by itself only once');
+    assert.deepEqual(errors, []);
+    const ours = reqs.filter((r) => r.url.startsWith(`http://localhost:${port}/api/`));
+    assert.ok(ours.length >= 1, 'our own server was asked');
+    for (const r of reqs) assert.doesNotMatch(decodeURIComponent(r.url) + r.body + r.headers, new RegExp(NAME), 'the name goes nowhere');
+    for (const r of ours) assert.doesNotMatch(decodeURIComponent(r.url) + r.body, /Fairbury|Illinois|40\.7|88\.5|allow|calendar|events/i, 'our server gets no town and no choice');
+    for (const r of reqs.filter((x) => /Fairbury/.test(decodeURIComponent(x.url)))) assert.match(new URL(r.url).host, /^geocoding-api\.open-meteo\.com$/, 'the typed town goes only to the weather\'s town finder');
+  } finally {
+    await browser.close();
+    server.kill();
+  }
+});

@@ -3,12 +3,12 @@
 -- Kept OUT of supabase/migrations on purpose: that folder auto-applies on some branch pushes.
 --
 -- What is stored, and only this:
---   owner              an opaque id for the owner (HMAC of his address; not the address)
+--   owner              a random id from the person's own cookie (not an address)
 --   provider           'microsoft' (Outlook mail and calendar, read only)
---   label_enc          the account's address, sealed with AES-256-GCM (shown in Settings)
+--   label_enc          (retired 2026-12-17: always null; see 20261217000001_trudaze_privacy_words.sql)
 --   refresh_token_enc  the account's refresh token, sealed with AES-256-GCM
--- No mail, no calendar, no drafts, no bodies. The key lives only in the server's
--- TRUDAZE_SECRET environment variable, never in the database.
+-- No mail, no calendar, no drafts, no bodies. The seal needs both the server's TRUDAZE_SECRET
+-- and the person's own key from their phone's cookie; neither is ever in the database.
 
 create table if not exists public.trudaze_connections (
   id                 text primary key,
