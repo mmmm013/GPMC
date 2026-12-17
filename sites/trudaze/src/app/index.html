@@ -125,6 +125,7 @@
     <p class="card calm small" id="outlook-only"><b>Calendar and mail work with Outlook only.</b> If you tick either one, you sign in to Microsoft once, on Microsoft&rsquo;s own page. That one sign-in covers both. Use Gmail or an iPhone calendar? Leave them unticked; everything else still works.</p>
     <div class="allow" id="allow-step"></div>
     <div class="connect" data-what="calendar"></div>
+    <p class="fact" data-promise>Only you have access. Your email and calendar show only on the phone you signed in on.</p>
     <p class="fact" data-promise>TruDaze only reads. It cannot send, change or delete your email or calendar.</p>
     <p class="fact" data-promise>Your email and calendar are read only while this screen is open. They are never saved.</p>
     <button type="button" class="btn p big" id="allow-save">Allow what I ticked</button>
@@ -136,7 +137,7 @@
     <p class="step">Step 5 of 5</p>
     <div class="progress" aria-hidden="true"><span style="width:100%"></span></div>
     <h1 tabindex="-1" id="set-title">You&rsquo;re set.</h1>
-    <p class="lede">Every time you open TruDaze, your day is right here: the weather, your calendar, and who needs you.</p>
+    <p class="lede" id="set-lede">Every time you open TruDaze, your day is right here: the weather and Body check.</p>
     <button type="button" class="btn p big" id="finish">Show my day</button>
     <button type="button" class="btn s" data-go="step4">Back</button>
     <button type="button" class="btn s backday" data-go="today" hidden>Back to my day</button>
@@ -182,7 +183,7 @@
     <div id="needs"></div>
 
     <div id="local-box" hidden>
-      <h2>Around Bloomington-Normal this week</h2>
+      <h2 id="local-title">Around town this week</h2>
       <ol class="list" id="local"></ol>
       <p class="small dim" id="local-src"></p>
     </div>
