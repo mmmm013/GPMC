@@ -58,6 +58,7 @@
     if (name === 'step4') renderConnect();
     if (name === 'step5') $('set-lede').textContent = setLede();
     if (name === 'step5') $('set-title').textContent = setup.name ? 'You’re set, ' + setup.name + '.' : 'You’re set.';
+    if (name === 'step5') privacyOnce();
     if (name === 'today') renderToday();
     if (name === 'settings') renderSettings();
     if (name === 'body') renderBody();
@@ -295,7 +296,7 @@
     var box = el('div', { class: 'card calm' });
     if (acct && !acct.ok) {
       box.appendChild(el('p', { class: 'cardtitle', text: 'Your Outlook needs to be connected again.' }));
-      var again = connectLink('Connect it again'); again.setAttribute('href', '/api/auth/start?provider=microsoft&hint=' + encodeURIComponent(acct.email));
+      var again = connectLink('Connect it again'); if (acct.email) again.setAttribute('href', '/api/auth/start?provider=microsoft&hint=' + encodeURIComponent(acct.email));
       box.appendChild(again);
       return box;
     }
@@ -896,7 +897,8 @@
       ul.appendChild(el('li', {}, [el('span', { text: 'No accounts connected.' })]));
       if (ready()) ul.appendChild(el('li', {}, [connectLink('Connect Outlook')]));
     } else {
-      ul.appendChild(el('li', {}, [el('span', { class: 'who', text: 'Outlook: ' + acct.email })]));
+      /* The address is asked of Microsoft while Settings is open (api/_lib/today.js); TruDaze keeps it nowhere. */
+      ul.appendChild(el('li', {}, [el('span', { class: 'who', text: acct.email ? 'Outlook: ' + acct.email : 'Outlook' })]));
     }
     $('ask-delete').hidden = !acct;
     var own = B.customList(bodyMarks), ol = $('own-list'); ol.textContent = '';
@@ -922,6 +924,31 @@
   });
   $('signout').addEventListener('click', function () {
     post('/api/signout').then(loadServer).then(function () { show('today'); note('You are signed out on this phone.'); });
+  });
+
+  /* ---------- How your things stay private (GD, 2026-12-17): a calm pop-up, opened from Today and Settings,
+     and shown once by itself at "You're set". Its words are fixed (PROMISES.md A8 to A12). ---------- */
+  var privacyFrom = null;
+  function openPrivacy(from) {
+    var d = $('privacy');
+    privacyFrom = from || null;
+    if (typeof d.showModal === 'function') { if (!d.open) d.showModal(); } else d.setAttribute('open', '');
+    $('privacy-close').focus();
+  }
+  function closePrivacy() {
+    var d = $('privacy');
+    if (typeof d.close === 'function' && d.open) d.close(); else d.removeAttribute('open');
+  }
+  function privacyOnce() {
+    var seen = false;
+    try { seen = store.getItem('tdz-privacy-seen') === '1'; store.setItem('tdz-privacy-seen', '1'); } catch (e) { /* show it anyway */ }
+    if (!seen) openPrivacy(null);
+  }
+  $('privacy-close').addEventListener('click', closePrivacy);
+  $('privacy').addEventListener('close', function () { if (privacyFrom && privacyFrom.focus) privacyFrom.focus(); privacyFrom = null; });
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-privacy]') : null;
+    if (t) openPrivacy(t);
   });
 
   /* ---------- buttons that just change screen ---------- */

@@ -12,8 +12,8 @@ delete process.env.MS_CLIENT_ID;
 delete process.env.MS_CLIENT_SECRET;
 
 const read = (p) => readFileSync(new URL(p, import.meta.url), 'utf8');
-const { sign, verify, seal, unseal } = await import('../api/_lib/crypto.js');
-const { ownerKeyFor, sessionCookie, currentSession, newPerson } = await import('../api/_lib/session.js');
+const { sign, verify, seal, unseal, idFor } = await import('../api/_lib/crypto.js');
+const { sessionCookie, currentSession, newPerson } = await import('../api/_lib/session.js');
 const STORE = await import('../api/_lib/store.js');
 const { buildToday, looksLikeAPerson } = await import('../api/_lib/triage.js');
 const { demoInbox } = await import('../api/_lib/demo.js');
@@ -126,11 +126,12 @@ test('A3 only a sealed key per account is stored, never mail or calendar', async
   process.env.SUPABASE_URL = 'https://db.example';
   process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-key';
   const { saveAccount } = await import('../api/_lib/store.js');
+  const p = newPerson();
   let body = null;
-  await withFetch(async (url, opt) => { body = JSON.parse(opt.body); return { ok: true, json: async () => ({}) }; }, () => saveAccount('owner-id', 'microsoft', 'owner@business.example', 'REFRESH-TOKEN-123'));
-  assert.deepEqual(Object.keys(body).sort(), ['id', 'label_enc', 'owner', 'provider', 'refresh_token_enc', 'updated_at']);
+  await withFetch(async (url, opt) => { body = JSON.parse(opt.body); return { ok: true, json: async () => ({}) }; }, () => saveAccount(p.owner, 'microsoft', 'owner@business.example', 'REFRESH-TOKEN-123', p.key));
+  assert.deepEqual(Object.keys(body).sort(), ['id', 'owner', 'provider', 'refresh_token_enc', 'updated_at']);
   assert.doesNotMatch(JSON.stringify(body), /REFRESH-TOKEN-123|owner@business/);
-  assert.equal(unseal(body.refresh_token_enc), 'REFRESH-TOKEN-123');
+  assert.equal(unseal(body.refresh_token_enc, p.key), 'REFRESH-TOKEN-123');
   // The Today reader keeps nothing: it never calls the store's save, only the refresh update.
   assert.doesNotMatch(read('../api/_lib/today.js'), /saveAccount/);
   delete process.env.SUPABASE_URL; delete process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -164,7 +165,7 @@ async function signIn(who, cookie = '') {
   return { res, calls, cookie: cookieOf(res) };
 }
 
-test('anyone who signs in with Microsoft gets their own session, the owner signs in as before', async () => {
+test('A12 every key is locked with the key on the phone, the owner too', async () => {
   // Signed out: no data at all.
   const r1 = fakeRes();
   await todayHandler({ method: 'GET', url: '/api/today', headers: {} }, r1);
@@ -175,22 +176,30 @@ test('anyone who signs in with Microsoft gets their own session, the owner signs
   assert.equal(JSON.parse(r2.body).signedIn, false);
   // A person cookie without its key is refused (it could not open anything).
   assert.equal(currentSession({ headers: { cookie: `tdz=${encodeURIComponent(sign({ o: 'p_abc', exp: Date.now() + 60000 }))}` } }), null);
-  assert.equal(ownerKeyFor('stranger@example.com'), null);
-  assert.ok(ownerKeyFor('OWNER@business.example'));
+  // The old owner session (no key on the phone, sealed by the server's secret alone) is retired and refused.
+  assert.equal(currentSession({ headers: { cookie: `tdz=${encodeURIComponent(sign({ o: 'a1b2c3d4e5f6a1b2c3d4e5f6a1b2c3d4', exp: Date.now() + 60000 }))}` } }), null);
+  assert.throws(() => seal('x'), 'nothing is sealed without the key on the phone');
+  assert.throws(() => sessionCookie('p_abc'), 'no session without its own key');
+  const k = newPerson().key, sealed = seal('abc', k);
+  assert.throws(() => unseal('v1.' + sealed.slice(3), k), 'the old seal is never opened');
+  assert.throws(() => unseal(sealed), 'the server secret alone opens nothing');
+  for (const f of ['../api/_lib/session.js', '../api/auth/callback.js', '../api/_lib/crypto.js', '../api/_lib/store.js', '../api/today.js', '../api/signout.js']) assert.doesNotMatch(read(f), /process\.env\.TRUDAZE_OWNER_EMAILS|ownerKeyFor|key\('tokens'\), iv/, f);
 
   process.env.MS_CLIENT_ID = 'test-client'; process.env.MS_CLIENT_SECRET = 'test-secret';
   process.env.SUPABASE_URL = 'https://db.example'; process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-key';
   try {
-    // The owner: his session and his seal exactly as before (v1, his id from his address).
+    // The owner (his address is in TRUDAZE_OWNER_EMAILS): the same as everyone, a random id and a key on his phone.
     const owner = await signIn('owner@business.example');
     assert.equal(owner.res.headers.location, '/app/?note=connected');
     const ownerSession = verify(decodeURIComponent(owner.cookie.slice(4)));
-    assert.equal(ownerSession.o, ownerKeyFor('owner@business.example'));
-    assert.equal(ownerSession.k, undefined, 'no person key for the owner');
+    assert.match(ownerSession.o, /^p_[A-Za-z0-9_-]{24}$/, 'a random id, not from his address');
+    assert.ok(ownerSession.k && ownerSession.k.length >= 43, 'his own key, on his phone');
     const ownerRow = JSON.parse(owner.calls.find((c) => c.url.includes('db.example') && c.body).body);
-    assert.equal(ownerRow.owner, ownerKeyFor('owner@business.example'));
-    assert.match(ownerRow.refresh_token_enc, /^v1\./);
-    assert.equal(unseal(ownerRow.refresh_token_enc), 'REFRESH-owner@business.example');
+    assert.equal(ownerRow.owner, ownerSession.o);
+    assert.match(ownerRow.refresh_token_enc, /^v2\./);
+    assert.throws(() => unseal(ownerRow.refresh_token_enc), 'the server secret alone cannot open his');
+    assert.equal(unseal(ownerRow.refresh_token_enc, ownerSession.k), 'REFRESH-owner@business.example');
+    assert.doesNotMatch(JSON.stringify(ownerRow), /owner@|business\.example|REFRESH-/i);
 
     // A new person (Marty's case): signed in, their own random id and key, only in their cookie.
     const marty = await signIn('marty@farm.example');
@@ -204,11 +213,11 @@ test('anyone who signs in with Microsoft gets their own session, the owner signs
     assert.doesNotMatch(JSON.stringify(row), /marty|farm\.example|REFRESH-/i, 'nothing readable is stored');
     assert.doesNotMatch(JSON.stringify(row), new RegExp(ms.k), 'the key is never stored');
     assert.match(row.refresh_token_enc, /^v2\./);
-    // Only that person's own cookie opens it: not the server's secret alone (the owner's seal), not another person's key.
+    // Only that person's own cookie opens it: not the server's secret alone, not another person's key.
     assert.throws(() => unseal(row.refresh_token_enc));
     assert.throws(() => unseal(row.refresh_token_enc, newPerson().key));
     assert.equal(unseal(row.refresh_token_enc, ms.k), 'REFRESH-marty@farm.example');
-    assert.equal(unseal(row.label_enc, ms.k), 'marty@farm.example');
+    assert.ok(!('label_enc' in row), 'the address is not stored, sealed or not');
     // Two people never share a session or a key.
     const other = await signIn('neighbor@example.com');
     const os = verify(decodeURIComponent(other.cookie.slice(4)));
@@ -234,11 +243,11 @@ test('A7 each person sees only their own calendar and mail, and two taps delete 
     assert.deepEqual(to.j.accounts.map((x) => x.email), ['owner@business.example'], 'the owner sees only his own, never anyone else\'s');
     assert.ok(ta.j.needs.length > 0, 'mail triage works the same for each person');
     assert.ok([].concat(ta.r.headers['set-cookie'] || []).some((c) => /^tdz=/.test(c)), 'a person\'s session is renewed while they use it');
-    assert.ok(![].concat(to.r.headers['set-cookie'] || []).some((c) => /^tdz=/.test(c)), 'the owner\'s session is left exactly as it was');
+    assert.ok([].concat(to.r.headers['set-cookie'] || []).some((c) => /^tdz=/.test(c)), 'the owner\'s session is renewed the same way');
     // Another person's key opens nothing of theirs.
     const aS = verify(decodeURIComponent(a.cookie.slice(4))), bS = verify(decodeURIComponent(b.cookie.slice(4)));
     const crossed = await STORE.listAccounts(aS.o, bS.k);
-    assert.equal(crossed[0].email, ''); assert.throws(() => crossed[0].refresh());
+    assert.throws(() => crossed[0].refresh());
     // Settings, "Disconnect and delete everything", then "Yes": only this person's key goes.
     const del = fakeRes();
     await disconnectHandler({ method: 'POST', headers: { cookie: a.cookie, 'x-trudaze': '1', host: 'trudaze.com', origin: 'http://trudaze.com' }, body: { everything: true } }, del);
@@ -250,19 +259,138 @@ test('A7 each person sees only their own calendar and mail, and two taps delete 
     const so = fakeRes();
     await signoutHandler({ method: 'POST', headers: { cookie: b.cookie, 'x-trudaze': '1', host: 'trudaze.com' } }, so);
     assert.ok([...mem.values()].every((r) => r.owner !== bS.o));
-    // Signing out the owner leaves his connection as it always has.
-    await signoutHandler({ method: 'POST', headers: { cookie: owner.cookie, 'x-trudaze': '1', host: 'trudaze.com' } }, fakeRes());
-    assert.equal([...mem.values()].length, 1);
-    // A person's row nobody has used for 90 days can never be opened again, and is tidied away; the owner's never is.
-    for (const r of mem.values()) r.updated_at = '2020-01-01T00:00:00.000Z';
-    mem.set('old-person', { id: 'old-person', owner: 'p_old', provider: 'microsoft', label_enc: 'x', refresh_token_enc: 'x', updated_at: '2020-01-01T00:00:00.000Z' });
+    // A row nobody has used for 90 days can never be opened again, and is tidied away; one in use stays.
+    mem.set('old-person', { id: 'old-person', owner: 'p_old', provider: 'microsoft', refresh_token_enc: 'x', updated_at: '2020-01-01T00:00:00.000Z' });
     await STORE.deleteUnusedPeople();
-    assert.deepEqual([...mem.keys()].length, 1); assert.ok(!mem.has('old-person'));
+    assert.equal([...mem.keys()].length, 1); assert.ok(!mem.has('old-person'));
+    // Signing out the owner deletes his too, the same as everyone: without his phone nobody could open it.
+    await signoutHandler({ method: 'POST', headers: { cookie: owner.cookie, 'x-trudaze': '1', host: 'trudaze.com' } }, fakeRes());
+    assert.equal([...mem.values()].length, 0);
   } finally {
     mem.clear();
     delete process.env.TRUDAZE_DEMO; delete process.env.TRUDAZE_INSECURE_COOKIES;
     delete process.env.MS_CLIENT_ID; delete process.env.MS_CLIENT_SECRET;
   }
+});
+
+/* ---------------------------------------------------------------- the privacy words (GD, 2026-12-17) */
+
+const PRIVACY_WORDS = [
+  'Your things stay on your phone.',
+  "What you tell TruDaze (your name, your marks, your choices) is kept on your phone, and nowhere else. We can't see it. Nobody can.",
+  'The internet is only the road.',
+  "When you ask for today's weather or your calendar, TruDaze goes out, gets the answer, and brings it back to your phone, like a phone call uses the lines without the lines keeping the call.",
+  'What that gives you: nothing about you sits on our computers to be hacked, sold or lost. The one exception: if you allow your calendar and mail, we keep the key that opens it, locked so only your phone can open it, and two taps in Settings delete it.',
+];
+const wordsIn = (html) => [...html.match(/<div class="pv-words">([\s\S]*?)<\/div>/)[1].matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/g)].map((m) => decode(m[1]));
+
+test('the privacy words: word for word, on Today, in Settings, once at You are set, and on the help page', () => {
+  assert.deepEqual(wordsIn(APP_HTML), PRIVACY_WORDS, 'the pop-up has the approved words, nothing more');
+  assert.deepEqual(wordsIn(read('../src/help/index.html')), PRIVACY_WORDS, 'the help topic has the same words');
+  assert.match(read('../src/help/index.html'), /<a href="#private">How your things stay private<\/a>/);
+  const dlg = APP_HTML.match(/<dialog id="privacy"[\s\S]*?<\/dialog>/)[0];
+  assert.match(dlg, /<p class="pv-h" data-promise><b>Your things stay on your phone\.<\/b><\/p>/);
+  assert.match(dlg, /<p class="pv-h" data-promise><b>The internet is only the road\.<\/b><\/p>/);
+  assert.match(dlg, /<p data-promise><b>What that gives you:<\/b> nothing/);
+  assert.equal((dlg.match(/<button/g) || []).length, 1, 'one close button');
+  assert.match(dlg, /id="privacy-close">Close</);
+  const sec = (id) => APP_HTML.match(new RegExp(`<section id="s-${id}"[\\s\\S]*?</section>`))[0];
+  assert.match(sec('today'), /class="linkbtn" data-privacy[^>]*>How your things stay private</);
+  assert.match(sec('settings'), /class="linkbtn" data-privacy[^>]*>How your things stay private</);
+  assert.match(APP_JS, /if \(name === 'step5'\) privacyOnce\(\);/, 'shown by itself at You are set');
+  // Once: the second time it stays shut.
+  const fn = APP_JS.match(/function privacyOnce\(\) \{[\s\S]*?\n  \}/)[0];
+  const st = memStore(); let opened = 0;
+  const once = new Function('store', 'openPrivacy', `${fn}; return privacyOnce;`)(st, () => { opened++; });
+  once(); once();
+  assert.equal(opened, 1);
+  assert.equal(st.getItem('tdz-privacy-seen'), '1');
+});
+
+test('A9 nothing the person tells TruDaze goes into a request', () => {
+  // Every line of the app that builds a request: none carries the name, the choices, the marks, medicines or the monthly list.
+  const REQ = /getJson\(|post\(|fetch\(|href|location\.|Url\(/;
+  const reqLines = APP_JS.split('\n').filter((l) => REQ.test(l)).map((l) => l.slice(l.search(REQ)));
+  for (const l of reqLines) assert.doesNotMatch(l, /setup\.(name|allow|calendar|email|done|weekAnswer)|\$\('name'\)|town\.label|bodyMarks|\bB\.|meds|bills|income|tdz-/, l);
+  // The one choice that leaves the phone is the town's map position, for the weather (A2), and only to Open-Meteo.
+  assert.match(APP_JS, /getJson\(T\.forecastUrl\(town\)\)/);
+  // The server is never sent a body except the two fixed ones (A5), and /api/today gets only the phone's time zone.
+  assert.match(APP_JS, /getJson\('\/api\/today\?tz=' \+ encodeURIComponent\(TZ\)\)/);
+  // Nothing on the server reads a name, a town, a mark, or a choice from the request.
+  for (const f of ['../api/today.js', '../api/local.js', '../api/disconnect.js', '../api/signout.js', '../api/auth/start.js', '../api/auth/callback.js']) {
+    assert.doesNotMatch(read(f), /\.name\b|\btown|tdz-setup|tdz-body|\.allow\b|query\(req\)\.(?!tz\b|provider\b|hint\b)/, f);
+  }
+  // There is nothing on the server to keep them in: the only TruDaze tables the app's server functions write are the connections.
+  const writes = [...new Set(['../api/_lib/store.js', '../api/_lib/today.js', '../api/_lib/local.js'].flatMap((f) => [...read(f).matchAll(/rest\/v1\/(\w+)/g)].map((m) => m[1])))];
+  assert.deepEqual(writes, ['trudaze_connections']);
+});
+
+test('A11 Settings shows the address Microsoft gives each time, and nothing keeps it', async () => {
+  process.env.MS_CLIENT_ID = 'test-client'; process.env.MS_CLIENT_SECRET = 'test-secret';
+  process.env.SUPABASE_URL = 'https://db.example'; process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-key';
+  try {
+    const p = newPerson();
+    const row = { id: idFor('x', p.key), provider: 'microsoft', refresh_token_enc: seal('REFRESH-1', p.key) };
+    const calls = [];
+    const fake = async (url, opt = {}) => {
+      const u = String(url);
+      calls.push({ u, method: opt.method || 'GET', body: opt.body || '' });
+      if (u.includes('db.example')) return { ok: true, status: 200, json: async () => (opt.method ? {} : [row]) };
+      if (u.includes('/token')) return { ok: true, status: 200, json: async () => ({ access_token: 'acc', refresh_token: 'REFRESH-2' }) };
+      if (u.includes('/me?')) return { ok: true, status: 200, json: async () => ({ mail: 'Marty@Farm.example' }) };
+      if (u.includes('/messages')) return { ok: true, status: 200, json: async () => ({ value: [{ id: 'm', subject: 'note to self', from: { emailAddress: { address: 'marty@farm.example' } }, receivedDateTime: new Date().toISOString() }] }) };
+      return { ok: true, status: 200, json: async () => ({ value: [] }) };
+    };
+    const res = fakeRes();
+    await withFetch(fake, () => todayHandler({ method: 'GET', url: '/api/today?tz=America/Chicago', query: { tz: 'America/Chicago' }, headers: { cookie: cookieOf({ headers: { 'set-cookie': [sessionCookie(p.owner, p.key)] } }) } }, res));
+    const j = JSON.parse(res.body);
+    assert.deepEqual(j.accounts.map((a) => a.email), ['marty@farm.example'], 'asked of Microsoft (/me) while the screen is open');
+    assert.ok(calls.some((c) => c.u.startsWith('https://graph.microsoft.com/v1.0/me?')));
+    assert.deepEqual(j.needs, [], 'mail from yourself is still left out');
+    const stored = calls.filter((c) => c.u.includes('db.example') && c.method !== 'GET');
+    assert.ok(stored.length >= 1, 'the new refresh key is stored, sealed');
+    for (const c of stored) assert.doesNotMatch(c.body, /marty|farm|label|REFRESH-/i, 'no address and nothing readable is kept');
+    assert.doesNotMatch(calls.find((c) => c.u.includes('db.example') && c.method === 'GET').u, /label/, 'the address is not even asked of the database');
+  } finally {
+    delete process.env.MS_CLIENT_ID; delete process.env.MS_CLIENT_SECRET;
+    delete process.env.SUPABASE_URL; delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+  }
+});
+
+test('A12 the stored row holds no address, and its id cannot be matched to one without the phone', async () => {
+  const a = newPerson(), b = newPerson();
+  // The same address gives a different id for each phone, and the server secret alone cannot make it.
+  assert.notEqual(idFor('p:microsoft:same@example.com', a.key), idFor('p:microsoft:same@example.com', b.key));
+  assert.throws(() => idFor('p:microsoft:same@example.com'));
+  assert.equal(idFor('p:microsoft:same@example.com', a.key), idFor('p:microsoft:SAME@example.com', a.key), 'stable on one phone, so connecting again replaces it');
+  const mem = STORE._memory(); mem.clear();
+  process.env.TRUDAZE_DEMO = '1';
+  try {
+    await STORE.saveAccount(a.owner, 'microsoft', 'same@example.com', 'REFRESH-x', a.key);
+    await STORE.saveAccount(a.owner, 'microsoft', 'same@example.com', 'REFRESH-y', a.key);
+    assert.equal(mem.size, 1, 'one row per account');
+    const r = [...mem.values()][0];
+    assert.deepEqual(Object.keys(r).sort(), ['created_at', 'id', 'owner', 'provider', 'refresh_token_enc', 'updated_at']);
+    assert.doesNotMatch(JSON.stringify(r), /same@|example\.com|REFRESH-/);
+  } finally { mem.clear(); delete process.env.TRUDAZE_DEMO; }
+});
+
+test('A12 the database itself refuses an address or a key the server could open alone, and the waitlist is closed', () => {
+  const sql = read('../migrations/20261217000001_trudaze_privacy_words.sql').replace(/--[^\n]*/g, '');
+  assert.match(sql, /alter column label_enc drop not null/);
+  assert.match(sql, /update public\.trudaze_connections set label_enc = null/);
+  assert.match(sql, /check \(label_enc is null\)/);
+  assert.match(sql, /check \(refresh_token_enc like 'v2\.%'\)/);
+  assert.match(sql, /drop policy if exists waitlist_insert_only on public\.trudaze_waitlist/);
+  assert.match(sql, /revoke all on public\.trudaze_waitlist from anon, authenticated/);
+  assert.doesNotMatch(sql, /\bdelete\b|\bdrop table\b|\btruncate\b/i, 'no data is deleted and no table dropped');
+});
+
+test('the home page has no email form, and nothing on the site writes to the waitlist', () => {
+  const home = read('../src/index.html');
+  assert.doesNotMatch(home, /<form\b|type="email"|Leave your email|trudaze_waitlist|supabase\.co|sb_publishable/);
+  for (const f of ['../src/help/index.html', '../src/install.js', '../src/app/app.js', '../src/start/index.html']) assert.doesNotMatch(read(f), /trudaze_waitlist|supabase\.co|<form\b/, f);
+  assert.doesNotMatch(read('../src/help/index.html'), /Leave your email/);
 });
 
 test('nothing read from mail or calendar is stored or logged on the server', () => {
@@ -293,12 +421,13 @@ test('until the Microsoft keys are set, sign-in calmly says not switched on yet'
 });
 
 test('a session cookie round-trips and a tampered or expired one is refused', () => {
-  assert.match(sessionCookie('x'), /^tdz=.+HttpOnly; Secure/);
+  assert.match(sessionCookie('p_x', newPerson().key), /^tdz=.+HttpOnly; Secure/);
   const t = sign({ o: 'x', exp: Date.now() + 1000 });
   assert.equal(verify(t).o, 'x');
   assert.equal(verify(t.slice(0, -2) + 'AA'), null);
   assert.equal(verify(sign({ o: 'x', exp: Date.now() - 1 })), null);
-  assert.equal(unseal(seal('abc')), 'abc');
+  const k = newPerson().key;
+  assert.equal(unseal(seal('abc', k), k), 'abc');
 });
 
 /* ---------------------------------------------------------------- the Today screen's data */

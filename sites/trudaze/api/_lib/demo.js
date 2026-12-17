@@ -21,3 +21,13 @@ export function demoEvents() {
     { id: 'e2', title: 'Dinner with Jo', allDay: false, start: at(1, 18), where: 'Rosie\'s', organizer: { name: 'Jo Miller', email: 'jo@example.com' }, attendees: [] },
   ];
 }
+
+/* Local tests only: the pretend Microsoft's answer to "whose account is this?" (/me), from
+   the pretend refresh token. Nothing stores the address; it is asked for each time. */
+export function demoWhoami(refresh) {
+  const r = String(refresh || '');
+  if (r === 'demo-refresh-ms') return 'greg@business.example';
+  if (r === 'demo-refresh-person') return 'person@farm.example';
+  const m = r.match(/^REFRESH-(.+)$/);
+  return m ? m[1] : '';
+}

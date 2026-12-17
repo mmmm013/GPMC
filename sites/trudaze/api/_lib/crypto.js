@@ -1,9 +1,10 @@
-/* One secret (TRUDAZE_SECRET) gives two keys: one signs the sign-in cookie, one locks
-   account tokens at rest (AES-256-GCM). Neither key is ever stored.
+/* One secret (TRUDAZE_SECRET) gives two keys: one signs the sign-in cookie, one goes into
+   the lock on account tokens at rest (AES-256-GCM). Neither key is ever stored.
 
-   A person's own seal (v2): for anyone but the owner, the lock also needs a random key
-   that lives only in that person's sign-in cookie, on their own phone. The database holds
-   the sealed key; the server holds TRUDAZE_SECRET; neither one alone can open it. */
+   Every seal is a person's own (v2), the owner's too: the lock also needs a random key that
+   lives only in that person's sign-in cookie, on their own phone. The database holds the
+   sealed key; the server holds TRUDAZE_SECRET; neither one alone can open it. The old seal
+   (v1), which the server's secret opened alone, is retired: it is neither made nor opened. */
 import { createHmac, createCipheriv, createDecipheriv, hkdfSync, randomBytes, timingSafeEqual } from 'node:crypto';
 
 function root() {
@@ -45,25 +46,30 @@ function personKey(own) {
 }
 
 export function seal(text, own) {
+  if (!own) throw new Error('a key is sealed only with its own person\'s key, from their phone');
   const iv = randomBytes(12);
-  const c = createCipheriv('aes-256-gcm', own ? personKey(own) : key('tokens'), iv);
+  const c = createCipheriv('aes-256-gcm', personKey(own), iv);
   const enc = Buffer.concat([c.update(String(text), 'utf8'), c.final()]);
-  return `${own ? 'v2' : 'v1'}.${b64u(iv)}.${b64u(c.getAuthTag())}.${b64u(enc)}`;
+  return `v2.${b64u(iv)}.${b64u(c.getAuthTag())}.${b64u(enc)}`;
 }
 
 export function unseal(blob, own) {
   const [v, iv, tag, enc] = String(blob).split('.');
-  if (v !== 'v1' && v !== 'v2') throw new Error('unknown token format');
-  if (v === 'v2' && !own) throw new Error('this key opens only with its own person\'s cookie');
-  const d = createDecipheriv('aes-256-gcm', v === 'v2' ? personKey(own) : key('tokens'), Buffer.from(iv, 'base64url'));
+  if (v !== 'v2') throw new Error('unknown or retired token format');
+  if (!own) throw new Error('this key opens only with its own person\'s cookie');
+  const d = createDecipheriv('aes-256-gcm', personKey(own), Buffer.from(iv, 'base64url'));
   d.setAuthTag(Buffer.from(tag, 'base64url'));
   return Buffer.concat([d.update(Buffer.from(enc, 'base64url')), d.final()]).toString('utf8');
 }
 
-/* Stable, non-reversible id for an email address (used as the row key, so the table
-   never holds the address in the clear). */
-export function idFor(text) {
-  return createHmac('sha256', key('ids')).update(String(text).trim().toLowerCase()).digest('hex').slice(0, 32);
+/* A row's id: stable for one account on one phone, so connecting it again replaces it. It is
+   an HMAC keyed with that person's own key as well as the server's, so without their phone
+   it cannot be matched to an address, even by someone who guesses the address. */
+export function idFor(text, own) {
+  if (!own) throw new Error('an id is made only with its own person\'s key');
+  const k = Buffer.from(String(own), 'base64url');
+  const idKey = Buffer.from(hkdfSync('sha256', Buffer.concat([key('ids'), k]), 'trudaze-v2', 'person-ids', 32));
+  return createHmac('sha256', idKey).update(String(text).trim().toLowerCase()).digest('hex').slice(0, 32);
 }
 
 export function randomToken(n = 24) { return randomBytes(n).toString('base64url'); }

@@ -1,13 +1,13 @@
 /* GET /api/auth/callback  <- Microsoft or Google sends the person back here.
    Signs the person in, or, when already signed in on this phone, adds the account.
-   The owner (an address in TRUDAZE_OWNER_EMAILS) signs in exactly as before. Anyone else
-   gets their own session: a random id and a random key kept only in their cookie, and
-   their refresh token is sealed with that key (crypto.js, v2), so only their own phone's
-   cookie can open it. Only the sealed key and the sealed address are stored. */
+   Everyone, the owner included, gets their own session: a random id and a random key kept
+   only in their cookie, and their refresh token is sealed with that key (crypto.js, v2),
+   so only their own phone's cookie can open it. Only the sealed key is stored: the address
+   Microsoft gives is used here once, to tell one account from another, and is not kept. */
 import { PROVIDERS } from '../_lib/providers.js';
 import { verify } from '../_lib/crypto.js';
 import { query, redirect, cookies, setCookie, baseUrl } from '../_lib/http.js';
-import { currentSession, ownerKeyFor, sessionCookie, newPerson } from '../_lib/session.js';
+import { currentSession, sessionCookie, newPerson } from '../_lib/session.js';
 import { saveAccount, deleteUnusedPeople } from '../_lib/store.js';
 
 export default async function handler(req, res) {
@@ -25,8 +25,7 @@ export default async function handler(req, res) {
     let s = currentSession(req);
     const set = [clearState];
     if (!s) {
-      const owner = ownerKeyFor(me.email);
-      s = owner ? { owner, key: null } : newPerson();
+      s = newPerson();
       set.push(sessionCookie(s.owner, s.key));
     }
     if (!tok.refresh_token) return redirect(res, '/app/?note=no-offline', set);

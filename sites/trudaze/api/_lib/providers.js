@@ -33,7 +33,7 @@ export const PROVIDERS = {
       return { email: (me.mail || me.userPrincipalName || '').toLowerCase(), name: me.displayName || '' };
     },
     async revoke() { /* Microsoft has no per-app token revoke for a user; deleting the sealed token ends our access. */ },
-    async inbox(access, self) {
+    async inbox(access) {
       const since = new Date(Date.now() - 3 * 864e5).toISOString();
       const sel = 'id,conversationId,subject,bodyPreview,from,receivedDateTime,isRead,inferenceClassification,internetMessageHeaders';
       const r = await api(access, `https://graph.microsoft.com/v1.0/me/mailFolders/inbox/messages?$top=40&$orderby=receivedDateTime desc&$filter=receivedDateTime ge ${since}&$select=${sel}`);
@@ -42,7 +42,7 @@ export const PROVIDERS = {
         fromName: m.from?.emailAddress?.name || '', fromEmail: (m.from?.emailAddress?.address || '').toLowerCase(),
         when: m.receivedDateTime, unread: !m.isRead, other: m.inferenceClassification === 'other',
         headers: Object.fromEntries((m.internetMessageHeaders || []).map((h) => [h.name.toLowerCase(), h.value])),
-      })).filter((m) => m.fromEmail && m.fromEmail !== self);
+      })).filter((m) => m.fromEmail);
     },
     async events(access, start, end) {
       const r = await api(access, `https://graph.microsoft.com/v1.0/me/calendarView?startDateTime=${start.toISOString()}&endDateTime=${end.toISOString()}&$top=30&$orderby=start/dateTime&$select=id,subject,start,end,isAllDay,organizer,attendees,location,isCancelled`, { Prefer: 'outlook.timezone="UTC"' });

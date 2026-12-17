@@ -3,9 +3,9 @@
    Signed in:  { signedIn: true, ready, accounts, events, needs }
    Each signed-in person gets only their own accounts: the session cookie on their own phone
    names them and carries the key their sealed Microsoft key opens with (session.js). Nothing
-   read here is stored or logged. A person's cookie is renewed each time, so it lasts while
-   they keep using TruDaze. */
-import { currentSession, sessionCookie, isPerson } from './_lib/session.js';
+   read here is stored or logged, and neither is the address Microsoft gives for Settings.
+   The cookie is renewed each time, so it lasts while they keep using TruDaze. */
+import { currentSession, sessionCookie } from './_lib/session.js';
 import { today } from './_lib/today.js';
 import { providerReady } from './_lib/providers.js';
 import { query, send, safeTz } from './_lib/http.js';
@@ -16,7 +16,7 @@ export default async function handler(req, res) {
   try { s = currentSession(req); } catch { s = null; }
   if (!s) return send(res, 200, { signedIn: false, ready });
   const tz = safeTz(query(req).tz);
-  const renew = isPerson(s.owner) ? { 'Set-Cookie': sessionCookie(s.owner, s.key) } : {};
+  const renew = { 'Set-Cookie': sessionCookie(s.owner, s.key) };
   try {
     return send(res, 200, { signedIn: true, ready, ...(await today(s.owner, tz, s.key)) }, renew);
   } catch (e) {
