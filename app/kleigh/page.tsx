@@ -186,7 +186,7 @@ export default async function KleighPage() {
         <div className="max-w-3xl mx-auto text-center space-y-4">
           <Heart className="w-7 h-7 text-[#C8A882] fill-[#C8A882]/30 mx-auto" />
           <p className="text-xs font-black uppercase tracking-[0.25em] text-[#C8A882]">
-            🐨 KUB — KLEIGH&apos;s Koala Crew
+            🐨 Koala Klub — KLEIGH&apos;s Koala Crew
           </p>
           <h2 className="text-2xl font-black text-[#FFFDF5]">Support The Artist. Become a KUB.</h2>
           <p className="text-sm text-[#FFFDF5]/60 leading-relaxed max-w-xl mx-auto">
