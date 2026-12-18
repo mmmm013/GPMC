@@ -100,6 +100,37 @@
     return { label: 'Where you are', lat: round2(lat), lon: round2(lon) };
   }
 
+  /* "Use where I am", with the town's name (GD's review, 2026-12-18): the rounded position is matched on the phone
+     against src/app/places.json (every US town from the Census, fetched whole from our own site, so nothing about
+     where he is goes with it). Rows are [name, state, lat*100, lon*100, radius in tenths of a km]. The town he is
+     in, or the nearest, counting each town's size; past 15 km it says "Near"; past 40 km, or outside the US, the
+     position keeps the plain words "Where you are". */
+  function townNear(places, lat, lon) {
+    var here = townFromPosition(lat, lon), best = null, bestKm = Infinity;
+    (places || []).forEach(function (r) {
+      if (!r || Math.abs(r[2] / 100 - here.lat) > 1 || Math.abs(r[3] / 100 - here.lon) > 1.4) return;
+      var km = distanceKm(here, { lat: r[2] / 100, lon: r[3] / 100 }) - (Number(r[4]) || 0) / 10;
+      if (km < bestKm) { best = r; bestKm = km; }
+    });
+    if (!best || bestKm > 40) return here;
+    var where = String(best[0]) + ', ' + (STATES[best[1]] || (best[1] === 'PR' ? 'Puerto Rico' : best[1]));
+    return { label: (bestKm > 15 ? 'Near ' : '') + where, lat: here.lat, lon: here.lon };
+  }
+
+  /* What kind of device this is, so a screen says "this phone" or "this computer" and gives the right steps
+     (GD's review, 2026-12-18). An iPad that calls itself a Mac is told apart by its touch screen. */
+  function deviceKind(ua, touchPoints) {
+    var u = String(ua || '');
+    if (/iPhone|iPod/.test(u)) return 'iphone';
+    if (/iPad/.test(u) || (/Macintosh/.test(u) && Number(touchPoints) > 1)) return 'ipad';
+    if (/Android/.test(u)) return /Mobile/.test(u) ? 'android' : 'android-tablet';
+    if (/Macintosh|Mac OS X/.test(u)) return 'mac';
+    if (/Windows/.test(u)) return 'windows';
+    if (/CrOS/.test(u)) return 'chromebook';
+    return 'computer';
+  }
+  function isComputer(kind) { return ['mac', 'windows', 'chromebook', 'computer'].indexOf(kind) >= 0; }
+
   function distanceKm(a, b) {
     var R = 6371, rad = Math.PI / 180;
     var dLat = (b.lat - a.lat) * rad, dLon = (b.lon - a.lon) * rad;
@@ -125,6 +156,17 @@
     var best = null, bestKm = 30;
     AREAS.forEach(function (a) { var km = distanceKm(town, a); if (km <= bestKm) { best = a; bestKm = km; } });
     return best;
+  }
+
+  /* Town events that are not over: a timed event from two hours before now, an all-day one through its own day
+     (the same rule as api/_lib/local.js thisWeek, so a kept copy never shows what is already past). */
+  function notOver(events, now) {
+    var today = new Date(now).toLocaleDateString('en-CA', { timeZone: 'America/Chicago' });
+    return (events || []).filter(function (e) {
+      if (!e || !e.start) return true;
+      if (e.time === 'All day') return String(e.start).slice(0, 10) >= today;
+      return new Date(e.start).getTime() >= now - 2 * 36e5;
+    });
   }
 
   /* Open-Meteo's answer, in the shape the screen shows. Nothing is filled in that it did not give. */
@@ -461,7 +503,7 @@
   root.TDZ = {
     NORMAL: NORMAL, KEY: KEY, STEPS: STEPS,
     greeting: greeting, hello: hello, weatherWord: weatherWord, forecastUrl: forecastUrl, geocodeUrl: geocodeUrl,
-    townFromPlace: townFromPlace, townTries: townTries, preferState: preferState, townFromPosition: townFromPosition, distanceKm: distanceKm, nearNormal: nearNormal, AREAS: AREAS, areaFor: areaFor,
+    townFromPlace: townFromPlace, townTries: townTries, preferState: preferState, townFromPosition: townFromPosition, townNear: townNear, deviceKind: deviceKind, isComputer: isComputer, distanceKm: distanceKm, nearNormal: nearNormal, AREAS: AREAS, areaFor: areaFor, notOver: notOver,
     readWeather: readWeather, dayName: dayName, blankSetup: blankSetup, loadSetup: loadSetup, saveSetup: saveSetup,
     setResume: setResume, takeResume: takeResume, progress: progress, firstScreen: firstScreen,
     Body: Body
