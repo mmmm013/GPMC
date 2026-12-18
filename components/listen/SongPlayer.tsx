@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import DownloadReturn from './DownloadReturn';
 import { withDisplayTitle } from '@/lib/displayTitle';
 
@@ -17,6 +17,42 @@ export type Track = {
   silo?: string;
 };
 export type Playlist = { key: string; label: string; enabled: boolean };
+/* Song packs (GD, 2026-12-17: "Yes, build the song packs"). The ladder comes from k-kut.com/api/fm, the same record the
+   checkout charges from (config/song-downloads.v1.json there), so the price on this page is the price at the till. */
+export type PackRung = { songs: number; price_cents: number; name: string };
+export type Packs = {
+  min_songs: number;
+  ladder: PackRung[];
+  each_song_after_top_cents: number;
+  buy_url: string;
+  collections: { key: string; name: string; songs: string[]; price_cents: number | null }[];
+};
+
+const usd = (cents: number) => `$${(cents / 100).toFixed(2)}`;
+
+/** What n picked songs cost, or null when n is not a pack (under the minimum, or between the rungs). */
+function packPrice(p: Packs, n: number): number | null {
+  const top = p.ladder[p.ladder.length - 1];
+  if (!top || n < p.min_songs) return null;
+  if (n > top.songs) return top.price_cents + p.each_song_after_top_cents * (n - top.songs);
+  return p.ladder.find((r) => r.songs === n)?.price_cents ?? null;
+}
+
+/** The plain words under the Buy button for n picked songs. */
+function packLine(p: Packs, n: number): { ready: boolean; text: string } {
+  const top = p.ladder[p.ladder.length - 1];
+  const price = packPrice(p, n);
+  if (price !== null) {
+    const name = n > top.songs ? `${top.songs} songs + ${n - top.songs} more` : `${n} songs`;
+    return { ready: true, text: `${name} · ${usd(price)}` };
+  }
+  const next = p.ladder.find((r) => r.songs > n);
+  if (!next) return { ready: false, text: '' };
+  const more = next.songs - n;
+  return { ready: false, text: `Pick ${more} more for ${next.songs} songs · ${usd(next.price_cents)}` };
+}
+
+const PACK_RETURN = 'https://www.gputnammusic.com/listen';
 
 /* The Download button is a form, not a link. Only a POST opens a $1.99 checkout
    at k-kut.com; link scanners and prefetchers that follow every link were opening
@@ -80,11 +116,13 @@ export default function SongPlayer({
   tracks: initialTracks,
   onRequest = [],
   playlists = [],
+  packs,
   focus,
 }: {
   tracks: Track[];
   onRequest?: Track[];
   playlists?: Playlist[];
+  packs?: Packs | null;
   /* GD, 2026-12-12: "Why can't we have a full song, and a link to the full song from gputnammusic.com?" A link from a
      video or a gift (gputnammusic.com/listen?song=<id>) opens on that one song: hear the whole song first, and buy it
      right there if you want it. */
@@ -104,6 +142,15 @@ export default function SongPlayer({
   const listened = useRef(0);
   const lastTime = useRef(0);
   const retried = useRef<string | null>(null);
+
+  /* Picking a pack: off until the listener asks (or arrives on /listen?pack=1). */
+  const [picking, setPicking] = useState(false);
+  const [picked, setPicked] = useState<string[]>([]);
+  useEffect(() => {
+    if (packs && new URLSearchParams(window.location.search).get('pack') === '1') setPicking(true);
+  }, [packs]);
+  const togglePick = (id: string) => setPicked((now) => (now.includes(id) ? now.filter((x) => x !== id) : [...now, id]));
+  const pickedLine = packs ? packLine(packs, picked.length) : null;
 
   const focused = focus ? [...initialTracks, ...onRequest].find((t) => t.id === focus) ?? null : null;
   const focusBuy = focused ? buyForm(focused.buyDownloadUrl) : null;
@@ -227,6 +274,9 @@ export default function SongPlayer({
               </button>
             </form>
           ) : null}
+        </section>
+      ) : null}
+
       <div className="sticky top-0 z-20 rounded-2xl border border-[#C8A882]/50 bg-[#2A1506] p-4 text-[#F5E6D3] shadow-lg">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFD54F]">
           {active ? `Now playing · ${active.label} · ${LENGTHS[lengthIx].label}` : 'Now playing'}
@@ -304,6 +354,42 @@ export default function SongPlayer({
         </section>
       ) : null}
 
+      {packs && packs.ladder.length ? (
+        <section className="mt-5 rounded-2xl border-2 border-[#8B4513]/40 bg-[#FFF8E1] p-4" aria-label="Song packs">
+          <p className="text-base font-black text-[#2C2418]">Keep the songs you love</p>
+          <p className="mt-1 text-sm text-[#5D4037]">
+            1 song $1.99 ·{' '}
+            {packs.ladder.map((r) => `${r.songs} songs ${usd(r.price_cents)}`).join(' · ')} · each song after{' '}
+            {packs.ladder[packs.ladder.length - 1].songs} {usd(packs.each_song_after_top_cents)}
+          </p>
+          <p className="mt-1 text-xs text-[#5D4037]">You pick the songs. Each one downloads as its own file.</p>
+          <button
+            type="button"
+            aria-pressed={picking}
+            onClick={() => setPicking((on) => !on)}
+            className={`mt-3 min-h-12 w-full rounded-full text-base font-black ${picking ? 'border-2 border-[#8B4513] bg-white text-[#8B4513]' : 'bg-[#8B4513] text-white'}`}
+          >
+            {picking ? 'Done picking' : `Pick ${packs.min_songs} or more songs`}
+          </button>
+          {packs.collections.length ? (
+            <div className="mt-4 space-y-2">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#5D4037]">Ready-made packs</p>
+              {packs.collections.map((c) =>
+                c.price_cents === null ? null : (
+                  <form key={c.key} method="post" action={packs.buy_url} className="flex items-center gap-3 rounded-xl bg-white p-3">
+                    <input type="hidden" name="collection" value={c.key} />
+                    <input type="hidden" name="return" value={PACK_RETURN} />
+                    <p className="min-w-0 flex-1 text-sm font-black text-[#2C2418]">
+                      {c.name} · {c.songs.length} songs
+                    </p>
+                    <button type="submit" className="shrink-0 rounded-full bg-[#FFD54F] px-4 py-2 text-sm font-black text-[#2A1506]">
+                      Buy · {usd(c.price_cents)}
+                    </button>
+                  </form>
+                ),
+              )}
+            </div>
+          ) : null}
         </section>
       ) : null}
 
@@ -334,7 +420,18 @@ export default function SongPlayer({
                 <p className="truncate text-base font-black text-[#2C2418]">{t.title}</p>
                 <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#8B4513]">{t.artist}</p>
               </div>
-              {buy ? (
+              {picking && packs ? (
+                <button
+                  type="button"
+                  role="checkbox"
+                  aria-checked={picked.includes(t.id)}
+                  onClick={() => togglePick(t.id)}
+                  aria-label={`${picked.includes(t.id) ? 'Remove' : 'Add'} ${t.artist} – ${t.title} ${picked.includes(t.id) ? 'from' : 'to'} your pack`}
+                  className={`shrink-0 rounded-full px-3 py-2 text-xs font-black ${picked.includes(t.id) ? 'bg-[#8B4513] text-white' : 'border border-[#8B4513]/40 text-[#8B4513]'}`}
+                >
+                  {picked.includes(t.id) ? '✓ Picked' : '+ Pick'}
+                </button>
+              ) : buy ? (
                 <form method="post" action={buy.action} className="shrink-0">
                   <input type="hidden" name="song" value={buy.song} />
                   <input type="hidden" name="return" value={buy.returnTo} />
@@ -351,6 +448,31 @@ export default function SongPlayer({
           );
         })}
       </ul>
+
+      {picking && packs && pickedLine ? (
+        <form
+          method="post"
+          action={packs.buy_url}
+          className="sticky bottom-0 z-30 mt-4 rounded-2xl border border-[#C8A882]/50 bg-[#2A1506] p-4 text-[#F5E6D3] shadow-lg"
+          aria-label="Your pack"
+        >
+          {picked.map((id) => (
+            <input key={id} type="hidden" name="song" value={id} />
+          ))}
+          <input type="hidden" name="return" value={PACK_RETURN} />
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#FFD54F]">Your pack · {picked.length} picked</p>
+          <p className="mt-1 text-base font-black" aria-live="polite">
+            {picked.length === 0 ? `Tap + Pick beside any ${packs.min_songs} songs` : pickedLine.text}
+          </p>
+          <button
+            type="submit"
+            disabled={!pickedLine.ready}
+            className="mt-3 min-h-12 w-full rounded-full bg-[#FFD54F] text-base font-black text-[#2A1506] disabled:opacity-40"
+          >
+            {pickedLine.ready ? `Buy ${picked.length} songs · ${usd(packPrice(packs, picked.length) as number)}` : 'Buy'}
+          </button>
+        </form>
+      ) : null}
     </div>
   );
 }
