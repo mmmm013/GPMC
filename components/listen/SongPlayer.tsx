@@ -19,7 +19,7 @@ export type Track = {
 export type Playlist = { key: string; label: string; enabled: boolean };
 /* Song packs (GD, 2026-12-17: "Yes, build the song packs"). The ladder comes from k-kut.com/api/fm, the same record the
    checkout charges from (config/song-downloads.v1.json there), so the price on this page is the price at the till. */
-export type PackRung = { songs: number; price_cents: number; name: string };
+export type PackRung = { songs: number; price_cents: number; name: string; shown_on_page?: boolean };
 export type Packs = {
   min_songs: number;
   ladder: PackRung[];
@@ -38,7 +38,8 @@ function packPrice(p: Packs, n: number): number | null {
   return p.ladder.find((r) => r.songs === n)?.price_cents ?? null;
 }
 
-/** The plain words under the Buy button for n picked songs. */
+/** The plain words under the Buy button for n picked songs. Every count from the minimum up has a price
+    (GD, 2026-12-17: "Yes, price them"). */
 function packLine(p: Packs, n: number): { ready: boolean; text: string } {
   const top = p.ladder[p.ladder.length - 1];
   const price = packPrice(p, n);
@@ -46,10 +47,8 @@ function packLine(p: Packs, n: number): { ready: boolean; text: string } {
     const name = n > top.songs ? `${top.songs} songs + ${n - top.songs} more` : `${n} songs`;
     return { ready: true, text: `${name} · ${usd(price)}` };
   }
-  const next = p.ladder.find((r) => r.songs > n);
-  if (!next) return { ready: false, text: '' };
-  const more = next.songs - n;
-  return { ready: false, text: `Pick ${more} more for ${next.songs} songs · ${usd(next.price_cents)}` };
+  const more = p.min_songs - n;
+  return { ready: false, text: more > 0 ? `Pick ${more} more` : '' };
 }
 
 const PACK_RETURN = 'https://www.gputnammusic.com/listen';
@@ -359,8 +358,11 @@ export default function SongPlayer({
           <p className="text-base font-black text-[#2C2418]">Keep the songs you love</p>
           <p className="mt-1 text-sm text-[#5D4037]">
             1 song $1.99 ·{' '}
-            {packs.ladder.map((r) => `${r.songs} songs ${usd(r.price_cents)}`).join(' · ')} · each song after{' '}
-            {packs.ladder[packs.ladder.length - 1].songs} {usd(packs.each_song_after_top_cents)}
+            {packs.ladder
+              .filter((r) => r.shown_on_page)
+              .map((r) => `${r.songs} songs ${usd(r.price_cents)}`)
+              .join(' · ')}{' '}
+            · each song after {packs.ladder[packs.ladder.length - 1].songs} {usd(packs.each_song_after_top_cents)}
           </p>
           <p className="mt-1 text-xs text-[#5D4037]">You pick the songs. Each one downloads as its own file.</p>
           <button
