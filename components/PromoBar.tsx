@@ -40,7 +40,7 @@ const PROMOS = [
     id: 'kleigh',
     bg: 'bg-purple-900',
     text: 'text-purple-200',
-    label: "🐨 KLEIGH KUB — Alt rock from Down Under. KUBs are KLEIGH's koala crew. Stream free, join the pride.",
+    label: "🐨 KLEIGH KUB — Alt rock from Down Under. KUBs are KLEIGH's Koala Klub. Stream free, join the pride.",
     cta: 'BECOME A KUB →',
     href: 'https://2kleigh.com',
   },
