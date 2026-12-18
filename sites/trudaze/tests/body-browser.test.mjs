@@ -109,6 +109,7 @@ const PRIVACY = [
   'The internet is only the road.',
   "When you ask for today's weather or your calendar, TruDaze goes out, gets the answer, and brings it back to your phone, like a phone call uses the lines without the lines keeping the call.",
   'What that gives you: nothing about you sits on our computers to be hacked, sold or lost. The one exception: if you allow your calendar and mail, we keep the key that opens it, locked so only your phone can open it, and two taps in Settings delete it.',
+  'If you left your email for our early list, we keep it only to tell you when TruDaze opens.',
 ];
 const PLACE = { results: [{ name: 'Fairbury', admin1: 'Illinois', country_code: 'US', country: 'United States', latitude: 40.7473, longitude: -88.5148 }] };
 
