@@ -2,7 +2,7 @@
    all choices for male. Female, use computer until can find female."
 
    - The Kind Wizard (once the Warlock) speaks in Michael Clay's own recorded voice: short clips
-     cut by time from his interview and his guide-script recording on k-kut.com
+     cut by time from his interview (private, on a signed link) and his guide-script recording on k-kut.com
      (word times: /mnt/project-files/games/warlock-mc-clips.json). The interview
      is not approved for public use, so a clip plays ONLY while its id is in
      WARLOCK_APPROVED, which holds only what GD has approved.
@@ -17,7 +17,25 @@
 export type Slot = 'welcome' | 'choose' | 'after_pick' | 'ask_again' | 'yes' | 'past' | 'present' | 'future' | 'kindness';
 export type Clip = { id: string; slot: Slot; text: string; src: string; start: number; end: number };
 
-const INTERVIEW = 'https://www.k-kut.com/voices/mc-bot/welcome.m4a';
+/* His interview is no longer at a public address. GD, 2026-12-17: "Yes, take it off." It lives in k-kut's
+   private store, and k-kut.com hands our own pages a signed link that expires (k-kut lib/mcVoice.ts). A clip
+   from it asks for that link first; with no link, the clip stays silent and the words stay on screen. */
+const INTERVIEW = 'mc-voice:interview-01';
+const INTERVIEW_LINK = 'https://www.k-kut.com/api/mc-voice/interview';
+let interviewLink: { src: string; until: number } | null = null;
+async function interviewSrc(): Promise<string | null> {
+  if (interviewLink && interviewLink.until > Date.now()) return interviewLink.src;
+  try {
+    const res = await fetch(INTERVIEW_LINK, { cache: 'no-store' });
+    if (!res.ok) return null;
+    const { src } = (await res.json()) as { src?: string };
+    if (!src) return null;
+    interviewLink = { src, until: Date.now() + 60 * 60 * 1000 };
+    return src;
+  } catch {
+    return null;
+  }
+}
 const GUIDE_SCRIPT = 'https://www.k-kut.com/audio/mc-bot/tug/script-whole-2.m4a';
 
 export const WARLOCK_CLIPS: Clip[] = [
@@ -77,7 +95,9 @@ export function warlockClip(slot: Slot): Clip | null {
 
 /* Plays one clip from its source, by time, then stops. A little air either
    side so no word is cut short. */
-export function playClip(a: HTMLAudioElement, clip: Clip): Promise<void> {
+export async function playClip(a: HTMLAudioElement, clip: Clip): Promise<void> {
+  const src = clip.src === INTERVIEW ? await interviewSrc() : clip.src;
+  if (!src) return;
   return new Promise((done) => {
     const from = Math.max(0, clip.start - 0.08);
     const to = clip.end + 0.12;
@@ -88,7 +108,7 @@ export function playClip(a: HTMLAudioElement, clip: Clip): Promise<void> {
         done();
       }
     };
-    a.src = `${clip.src}#t=${from},${to}`;
+    a.src = `${src}#t=${from},${to}`;
     a.addEventListener('timeupdate', stop);
     a.onended = () => done();
     a.currentTime = from;
