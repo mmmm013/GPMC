@@ -170,8 +170,11 @@ export function thisWeek(events, now = new Date(), max = 6, page = 'https://www.
     if (t > to) continue;
     /* A repeating event shows once, on its next date, so one daily event cannot fill the list. */
     const key = e.rule ? `${e.uid || e.title}|repeats` : `${e.uid || e.title}|${e.start}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
+    /* A town's calendar can list one event twice, under two ids (GD's review, 2026-12-18: Santa's Station with the
+       Swim Club). The same words at the same start are one event, shown once. */
+    const same = `${e.title.toLowerCase().replace(/\s+/g, ' ').trim()}|${e.start}`;
+    if (seen.has(key) || seen.has(same)) continue;
+    seen.add(key); seen.add(same);
     const day = new Date(e.start).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', timeZone: e.allDay ? 'UTC' : TZ });
     const time = e.allDay ? 'All day' : new Date(e.start).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: TZ });
     list.push({ title: e.title, day, time, where: e.where || '', link: e.link || page, start: e.start });

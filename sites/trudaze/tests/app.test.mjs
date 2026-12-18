@@ -109,7 +109,7 @@ test('A2 the weather request carries only the town map position', () => {
 test('A2 the app talks only to its own server and Open-Meteo', () => {
   assert.equal([...APP_JS.matchAll(/\bfetch\(/g)].length, 2, 'one fetch for reading, one for the two buttons that change something');
   const reads = [...APP_JS.matchAll(/getJson\(([^)]*?)(?:\)|\()/g)].map((m) => m[1].trim()).filter((a) => a && a !== 'url');
-  for (const a of reads) assert.match(a, /^('\/api\/today\?tz='|'\/api\/local'|T\.forecastUrl|T\.geocodeUrl)/, a);
+  for (const a of reads) assert.match(a, /^('\/api\/today\?tz='|'\/api\/local'|'\/app\/places\.json'|T\.forecastUrl|T\.geocodeUrl)/, a);
   const writes = [...APP_JS.matchAll(/post\('([^']+)'/g)].map((m) => m[1]);
   assert.deepEqual([...new Set(writes)].sort(), ['/api/disconnect', '/api/signout']);
   for (const f of APP_FILES) {

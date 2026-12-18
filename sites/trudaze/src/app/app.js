@@ -197,17 +197,27 @@
   }
 
   $('town-here').addEventListener('click', function () {
-    if (!navigator.geolocation) { note('This phone cannot share where you are. ' + setup.town.label + ' is still set.', true); return; }
+    if (!navigator.geolocation) { note('This ' + DEV + ' cannot share where you are. ' + setup.town.label + ' is still set.', true); return; }
     var b = $('town-here'); b.disabled = true; b.textContent = 'Finding where you are…';
     navigator.geolocation.getCurrentPosition(function (pos) {
-      b.disabled = false; b.textContent = 'Use where I am';
-      setTown(T.townFromPosition(pos.coords.latitude, pos.coords.longitude));
-      note('Got it. The weather is for where you are now.');
+      var lat = pos.coords.latitude, lon = pos.coords.longitude;
+      /* The town's name is found on this phone, from the list of towns on our own site (nothing about him goes with it). */
+      placesList().then(function (list) { return T.townNear(list, lat, lon); }, function () { return T.townFromPosition(lat, lon); }).then(function (t) {
+        b.disabled = false; b.textContent = 'Use where I am';
+        setTown(t);
+        note(t.label === 'Where you are' ? 'Got it. The weather is for where you are now.' : 'Got it. The weather is for ' + t.label.replace(/^Near /, 'near ') + '.');
+      });
     }, function () {
       b.disabled = false; b.textContent = 'Use where I am';
       note('Your phone did not share where you are. ' + setup.town.label + ' is still set.', true);
     }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });
   });
+
+  var places = null;
+  function placesList() {
+    if (places) return Promise.resolve(places);
+    return getJson('/app/places.json').then(function (j) { places = Array.isArray(j) ? j : []; return places; });
+  }
 
   function findTown() {
     var words = $('town-words').value.trim();
@@ -250,6 +260,7 @@
 
   function loadWeather() {
     var town = setup.town;
+    if (!setup.townSet) return Promise.resolve(); /* no town picked yet: nothing to ask for */
     return getJson(T.forecastUrl(town)).then(function (j) {
       var w = T.readWeather(j);
       if (!w) throw new Error('no weather');
@@ -261,7 +272,7 @@
   var weatherFailed = false;
 
   function renderWeather() {
-    $('w-town').textContent = setup.town.label === 'Where you are' ? 'Weather where you are' : 'Weather in ' + setup.town.label;
+    $('w-town').textContent = setup.town.label === 'Where you are' ? 'Weather where you are' : /^Near /.test(setup.town.label) ? 'Weather near ' + setup.town.label.slice(5) : 'Weather in ' + setup.town.label;
     var have = weather && weather.w && weather.town === setup.town.label;
     $('w-body').hidden = !have;
     $('w-wait').hidden = !!have;
@@ -371,7 +382,8 @@
   }
   function renderLocal() {
     var area = T.areaFor(setup.town);
-    var events = local && local.events || [];
+    /* A kept copy (ours, or the shared one from our servers) can be a few hours old: what is already over is left out. */
+    var events = T.notOver(local && local.events || [], Date.now());
     var show = !!area && allowed('events') && !!local && local.id === area.id && events.length > 0;
     $('local-box').hidden = !show;
     if (!show) return;
@@ -401,12 +413,22 @@
   $('week-no').addEventListener('click', function () { $('week-remove').hidden = false; });
   $('week-stay').addEventListener('click', function () { setup.weekAnswer = 'keep'; save(); $('week-ask').hidden = true; note('Glad you\u2019re staying.'); });
 
+  /* One fetch per open (GD's review, 2026-12-18): opening the app and then unlocking it used to ask for the weather
+     and the calendar check twice. A refresh already running, or done in the last minute for the same town and
+     choices, is reused; the screen is simply drawn again. */
+  var lastRefresh = null;
+  function refreshKey() { return [setup.townSet, setup.town.lat, setup.town.lon, setup.town.label, allowed('events')].join('|'); }
+  function redraw() {
+    if (current === 'today') renderToday();
+    if (current === 'step3') renderConnect();
+    if (current === 'settings') renderSettings();
+  }
   function refresh() {
-    return Promise.all([loadServer(), loadWeather(), loadLocal()]).then(function () {
-      if (current === 'today') renderToday();
-      if (current === 'step3') renderConnect();
-      if (current === 'settings') renderSettings();
-    });
+    var key = refreshKey();
+    if (lastRefresh && lastRefresh.key === key && Date.now() - lastRefresh.at < 60e3) return lastRefresh.p.then(redraw);
+    var p = Promise.all([loadServer(), loadWeather(), loadLocal()]).then(redraw);
+    lastRefresh = { key: key, at: Date.now(), p: p };
+    return p;
   }
 
   /* ---------- Body: today's card, the picture, history and the doctor page ----------
@@ -1050,11 +1072,29 @@
   $('backup-key').addEventListener('click', function () { addKey('cross-platform', 'backup', 'Security key or another phone'); });
   /* No "turn off the lock": GD, 2026-12-15, the lock is always on and is the only way in. */
   var mustLockNext = null;
+  /* A phone or a computer? The words and the steps follow the device (GD's review, 2026-12-18): a computer is never
+     told "this phone" or given only phone steps. */
+  var KIND = T.deviceKind(navigator.userAgent, navigator.maxTouchPoints);
+  var DEV = T.isComputer(KIND) ? 'computer' : (KIND === 'ipad' || KIND === 'android-tablet' ? 'tablet' : 'phone');
+  function deviceSteps(box) {
+    var pc = DEV === 'computer', one = KIND === 'windows' || KIND === 'mac';
+    [].slice.call(box.querySelectorAll('[data-device]')).forEach(function (p) {
+      var d = p.getAttribute('data-device');
+      p.hidden = pc ? !(d === 'computer' || (one ? d === KIND : d === 'windows' || d === 'mac')) : !(d === 'phone' || d === 'android');
+    });
+  }
+  function deviceWords() {
+    [].slice.call(document.querySelectorAll('.dev-checks')).forEach(function (p) { p.textContent = 'Your ' + DEV + ' checks your face or fingerprint. TruDaze never sees it.'; });
+    $('setup-nolock-title').textContent = 'This ' + DEV + ' has no face or fingerprint set up yet.';
+    deviceSteps($('setup-nolock')); deviceSteps($('must-nolock'));
+  }
+  deviceWords();
   function renderMustLock() {
     canLock().then(function (ok) {
       $('must-lock').hidden = !ok; $('must-nolock').hidden = ok;
-      $('must-lock-why').textContent = ok ? 'Your phone checks your face or fingerprint. TruDaze never sees it.'
-        : 'This phone has no face or fingerprint set up yet. Turn on Face ID or fingerprint in your phone\u2019s Settings, then open TruDaze again.';
+      $('must-lock-why').textContent = ok ? 'Your ' + DEV + ' checks your face or fingerprint. TruDaze never sees it.'
+        : DEV === 'computer' ? 'This computer has no face or fingerprint set up yet. Turn on Windows Hello or Touch ID in the computer\u2019s settings, then open TruDaze again.'
+        : 'This ' + DEV + ' has no face or fingerprint set up yet. Turn on Face ID or fingerprint in your ' + DEV + '\u2019s Settings, then open TruDaze again.';
     });
   }
   $('must-lock-again').addEventListener('click', function () { renderMustLock(); });
@@ -1085,7 +1125,7 @@
     }).catch(function () { note('Not locked yet. Tap the button to try again.', true); });
   });
   $('setup-lock-again').addEventListener('click', function () {
-    canLock().then(function (ok) { if (!ok) note('Still no face or fingerprint on this phone. Turn one on in Settings, then tap Try again.', true); else { note(''); renderSetupLock(); } });
+    canLock().then(function (ok) { if (!ok) note('Still no face or fingerprint on this ' + DEV + '. Turn one on in ' + (DEV === 'computer' ? 'the computer\u2019s settings' : 'Settings') + ', then tap Try again.', true); else { note(''); renderSetupLock(); } });
   });
   $('lock-next').addEventListener('click', function () { note(''); show('step2'); });
 
