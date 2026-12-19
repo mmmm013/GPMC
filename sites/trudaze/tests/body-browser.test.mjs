@@ -24,7 +24,7 @@ const skip = browserOk ? false : 'Playwright with Chromium is not installed here
 const WEATHER = { current: { temperature_2m: 31, weather_code: 3 }, daily: { time: ['2026-12-13', '2026-12-14', '2026-12-15', '2026-12-16'], weather_code: [3, 0, 71, 2], temperature_2m_max: [38, 41, 33, 36], temperature_2m_min: [24, 27, 20, 22], precipitation_probability_max: [10, 0, 60, 15] } };
 /* Every id and label a mark can have, and the store's own key. None may appear in any request. */
 const OWN = 'Zq own words 5521';
-const LEAK = /Zq own words|tdz-body|neck|knee|shin|thigh|shoulder|upper-back|lower-back|jaw|stiff|tired|headache|dizzy|sleep|stomach|rough|medicine|stretched|food|quiet time|"spots"|"sym"|"help"/i;
+const LEAK = /Zq own words|tdz-body|neck|knee|shin|thigh|shoulder|upper-back|lower-back|middle-back|buttock|groin|forearm|elbow|wrist|ankle|heel|calf|belly|jaw|stiff|tired|headache|dizzy|sleep|stomach|rough|medicine|stretched|food|quiet time|"spots"|"sym"|"help"/i;
 
 test('A5 in a real browser, marking the body sends nothing that carries a mark', { skip, timeout: 60000 }, async () => {
   const chromium = pw.chromium || pw.default.chromium;
@@ -52,10 +52,10 @@ test('A5 in a real browser, marking the body sends nothing that carries a mark',
     await page.click('#rough');
     assert.equal(await page.getAttribute('#rough', 'aria-pressed'), 'true');
     await page.click('#bodycard >> text=Mark where');
-    for (const z of ['neck', 'knee-l', 'shin-l', 'jaw']) await page.click(`#figure [data-zone="${z}"]`);
-    await page.click('#figure [data-zone="jaw"]');  /* tap again: cleared */
+    for (const z of ['neck', 'knee-l', 'shin-l', 'face']) await page.click(`#figure [data-zone="${z}"]`);
+    await page.click('#figure [data-zone="face"]');  /* tap again: cleared */
     await page.click('#view-back');
-    await page.click('#figure [data-zone="upper-back"]');
+    await page.click('#figure [data-zone="middle-back"]');
     for (const s of ['Pain', 'Stiffness', 'Tired', 'Dizzy']) await page.click(`#sym-chips >> text="${s}"`);
     await page.click('#help-chips >> text="Food or drink"');
     /* His own chip: typed once, then tapped like any other. */
@@ -66,7 +66,7 @@ test('A5 in a real browser, marking the body sends nothing that carries a mark',
     const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('tdz-body')));
     const day = Object.values(stored.days)[0];
     const ownId = stored.custom.sym[0].id;
-    assert.deepEqual([day.rough, day.spots, day.sym, day.help], [true, ['neck', 'knee-l', 'shin-l', 'upper-back'], ['pain', 'stiff', 'tired', 'dizzy', ownId], ['food']]);
+    assert.deepEqual([day.rough, day.spots, day.sym, day.help], [true, ['neck', 'knee-l', 'shin-l', 'middle-back'], ['pain', 'stiff', 'tired', 'dizzy', ownId], ['food']]);
     await page.click('#s-body >> text=History');
     assert.match(await page.textContent('#counts'), /Rough days: 1 of 30/);
     await page.click('#s-history >> text=Show my doctor >> nth=0');
@@ -267,6 +267,62 @@ test('A14 on an iPhone, the calendar link is saved on the phone, shows the event
     assert.ok(calendarAsked.length >= 2 && calendarAsked.every((u) => u === LINK), 'our server asked only the calendar itself');
   } finally {
     globalThis.fetch = realFetch;
+    await browser.close();
+    server.kill();
+  }
+});
+
+/* GD, 2026-12-19: "Wording yes redraw map." On the narrowest iPhone sold today and on an iPhone 15: every spot of the
+   approved map, front and back, is drawn 56 points or more each way, is the thing a finger lands on at its middle, and
+   one tap marks it under its approved name. */
+test('the approved body map on an iPhone: every spot is 56 points or more each way and tappable, front and back', { skip, timeout: 90000 }, async () => {
+  const chromium = pw.chromium || pw.default.chromium;
+  const devices = pw.devices || pw.default.devices;
+  const port = 4400 + Math.floor(Math.random() * 500);
+  const cwd = fileURLToPath(new URL('..', import.meta.url));
+  const server = spawn(process.execPath, ['dev/app-server.mjs'], { cwd, env: { ...process.env, PORT: String(port), TRUDAZE_DEMO: '1', TRUDAZE_INSECURE_COOKIES: '1', TRUDAZE_SECRET: 'local-test-secret-not-for-production-0123456789' }, stdio: ['ignore', 'pipe', 'inherit'] });
+  await new Promise((ok) => server.stdout.once('data', ok));
+  const browser = await chromium.launch();
+  const lib = { self: {} };
+  (await import('node:vm')).runInNewContext((await import('node:fs')).readFileSync(new URL('../src/app/lib.js', import.meta.url), 'utf8'), lib);
+  const B = lib.self.TDZ.Body;
+  try {
+    for (const phone of [{ ...devices['iPhone SE'], viewport: { width: 375, height: 667 } }, devices['iPhone 15']]) {
+      const ctx = await browser.newContext({ ...phone, deviceScaleFactor: 1 });
+      const page = await ctx.newPage();
+      const errors = [];
+      page.on('pageerror', (e) => errors.push(e.message));
+      await ctx.route((u) => !u.href.startsWith(`http://localhost:${port}/`), (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(/open-meteo/.test(r.request().url()) ? WEATHER : {}) }));
+      await page.addInitScript(() => { if (!localStorage.getItem('tdz-setup')) localStorage.setItem('tdz-setup', JSON.stringify({ name: 'Test', town: { label: 'Normal, Illinois', lat: 40.5142, lon: -88.9906 }, calendar: 'skipped', email: 'skipped', done: true })); });
+      const cdp = await ctx.newCDPSession(page);
+      await cdp.send('WebAuthn.enable');
+      await cdp.send('WebAuthn.addVirtualAuthenticator', { options: { protocol: 'ctap2', transport: 'internal', hasResidentKey: true, hasUserVerification: true, isUserVerified: true } });
+      await page.goto(`http://localhost:${port}/app/`);
+      await page.click('#must-lock');
+      await page.click('#bodycard >> text=Mark where');
+      for (const side of ['front', 'back']) {
+        await page.click(`#view-${side}`);
+        const ids = [...B.FIGURE[side]].map((z) => z.id);
+        assert.deepEqual(await page.$$eval('#figure [data-zone]', (zs) => zs.map((z) => z.getAttribute('data-zone'))), ids);
+        for (const id of ids) {
+          const z = page.locator(`#figure [data-zone="${id}"]`);
+          await z.scrollIntoViewIfNeeded();
+          const r = await z.evaluate((g) => { const b = g.getBoundingClientRect(); const hit = document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2); return { w: b.width, h: b.height, hit: hit && hit.closest('[data-zone]') ? hit.closest('[data-zone]').getAttribute('data-zone') : '' }; });
+          const where = `${phone.viewport.width}pt ${side} ${id}`;
+          assert.ok(r.w >= 56 && r.h >= 56, `${where} is ${r.w.toFixed(1)} x ${r.h.toFixed(1)} points`);
+          assert.equal(r.hit, id, `${where}: a finger on its middle lands on it`);
+          assert.equal(await z.getAttribute('aria-label'), B.labelOf('spots', id));
+          await z.tap();
+          assert.equal(await page.getAttribute(`#figure [data-zone="${id}"]`, 'aria-pressed'), 'true', `${where} marks on one tap`);
+          assert.match(await page.textContent('#spots-list'), new RegExp(B.labelOf('spots', id).replace(/[()]/g, '\\$&')));
+          await page.locator(`#figure [data-zone="${id}"]`).tap();
+          assert.equal(await page.getAttribute(`#figure [data-zone="${id}"]`, 'aria-pressed'), 'false', `${where} clears on a second tap`);
+        }
+      }
+      assert.deepEqual(errors, []);
+      await ctx.close();
+    }
+  } finally {
     await browser.close();
     server.kill();
   }

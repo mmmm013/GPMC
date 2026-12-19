@@ -82,6 +82,8 @@ GD, 2026-12-19: "Build the calendar link." · "I want mine connected for sure to
 
 A14. "Your link stays on this phone. To show your events, TruDaze passes it through our server, which keeps nothing and writes nothing down." — proof: tests/app.test.mjs › A14 the calendar link is kept on the phone, and the server keeps and logs nothing; tests/app.test.mjs › A14 the calendar link is read the way town calendars are: today only, in his time zone, each once; tests/body-browser.test.mjs › A14 on an iPhone, the calendar link is saved on the phone, shows the events for today, and can be removed
 
+The words of "Add my calendar by link" as built in PR #193 (the Settings screen, A14 above, help topics 5 and 10) were approved by GD, 2026-12-19: "Wording yes". Change them only with his yes, in all three places.
+
 What these tests cannot prove, for the calendar link:
 
 - **The road leaves ordinary traces outside TruDaze's own code.** Our host (Vercel) records each request to `/api/mycal` for a short time (the address it came from, the time, the page), never the body, so never the link. The calendar's own host (Microsoft) sees our server ask for that calendar, as it would for anyone who has the link.

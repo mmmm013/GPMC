@@ -266,17 +266,41 @@
      A day is the phone's own local date, so a new day starts at local midnight. Nothing here builds a
      request: the marks are read and written only through the store handed in. */
   var BODY_KEY = 'tdz-body';
+  /* The approved body map (GD, 2026-12-15: "Yes, this is the level of detail I want.", k-kut
+     docs/trudaze/BODY-MAP-APPROVED-2026-12-15.html): its names, front and back, each side-aware. Redrawn so every spot
+     is 56 points or more each way on an iPhone (GD, 2026-12-19: "Wording yes redraw map"). A spot on both views
+     (shoulder, upper arm, elbow, forearm, wrist, hand, ankle) is one spot: same mark on both. */
   var ZONES = [
-    { id: 'head', label: 'Head' }, { id: 'jaw', label: 'Jaw / teeth' }, { id: 'neck', label: 'Neck' },
-    { id: 'shoulder-l', label: 'Left shoulder' }, { id: 'shoulder-r', label: 'Right shoulder' },
-    { id: 'upper-back', label: 'Upper back' }, { id: 'lower-back', label: 'Lower back' },
-    { id: 'chest', label: 'Chest' }, { id: 'stomach', label: 'Stomach' }, { id: 'hips', label: 'Hips' },
-    { id: 'arm-l', label: 'Left arm' }, { id: 'arm-r', label: 'Right arm' },
-    { id: 'hand-l', label: 'Left hand' }, { id: 'hand-r', label: 'Right hand' },
-    { id: 'thigh-l', label: 'Left upper leg' }, { id: 'thigh-r', label: 'Right upper leg' },
-    { id: 'knee-l', label: 'Left knee' }, { id: 'knee-r', label: 'Right knee' },
-    { id: 'shin-l', label: 'Left lower leg' }, { id: 'shin-r', label: 'Right lower leg' },
-    { id: 'foot-l', label: 'Left foot' }, { id: 'foot-r', label: 'Right foot' }
+    { id: 'head', label: 'Head' }, { id: 'face', label: 'Face (eyes, nose, mouth, jaw)' }, { id: 'neck', label: 'Neck' },
+    { id: 'head-back', label: 'Back of head' }, { id: 'neck-back', label: 'Back of neck' },
+    { id: 'shoulder-r', label: 'Right shoulder' }, { id: 'shoulder-l', label: 'Left shoulder' },
+    { id: 'chest-r', label: 'Right chest' }, { id: 'chest-l', label: 'Left chest' },
+    { id: 'shoulder-blade-l', label: 'Left shoulder blade' }, { id: 'shoulder-blade-r', label: 'Right shoulder blade' },
+    { id: 'belly-upper', label: 'Upper belly' }, { id: 'belly-lower', label: 'Lower belly' },
+    { id: 'middle-back', label: 'Middle back' }, { id: 'lower-back', label: 'Lower back' },
+    { id: 'hip-r', label: 'Right hip' }, { id: 'hip-l', label: 'Left hip' }, { id: 'groin', label: 'Groin' },
+    { id: 'buttock-l', label: 'Left buttock' }, { id: 'buttock-r', label: 'Right buttock' },
+    { id: 'upper-arm-r', label: 'Right upper arm' }, { id: 'upper-arm-l', label: 'Left upper arm' },
+    { id: 'elbow-r', label: 'Right elbow' }, { id: 'elbow-l', label: 'Left elbow' },
+    { id: 'forearm-r', label: 'Right forearm' }, { id: 'forearm-l', label: 'Left forearm' },
+    { id: 'wrist-r', label: 'Right wrist' }, { id: 'wrist-l', label: 'Left wrist' },
+    { id: 'hand-r', label: 'Right hand and fingers' }, { id: 'hand-l', label: 'Left hand and fingers' },
+    { id: 'thigh-r', label: 'Right thigh' }, { id: 'thigh-l', label: 'Left thigh' },
+    { id: 'thigh-back-l', label: 'Left back of thigh' }, { id: 'thigh-back-r', label: 'Right back of thigh' },
+    { id: 'knee-r', label: 'Right knee' }, { id: 'knee-l', label: 'Left knee' },
+    { id: 'knee-back-l', label: 'Left back of knee' }, { id: 'knee-back-r', label: 'Right back of knee' },
+    { id: 'shin-r', label: 'Right shin' }, { id: 'shin-l', label: 'Left shin' },
+    { id: 'calf-l', label: 'Left calf' }, { id: 'calf-r', label: 'Right calf' },
+    { id: 'ankle-r', label: 'Right ankle' }, { id: 'ankle-l', label: 'Left ankle' },
+    { id: 'foot-r', label: 'Right foot and toes' }, { id: 'foot-l', label: 'Left foot and toes' },
+    { id: 'heel-l', label: 'Left heel' }, { id: 'heel-r', label: 'Right heel' }
+  ];
+  /* Spots of the old 22-spot picture (2026-12-13 to 2026-12-19) that are not on the approved map by the same meaning.
+     Days already marked with them keep them, under their old words, in History, on the doctor page and in a saved
+     copy; they are not drawn and cannot be newly marked. Nothing a person marked is lost. */
+  var OLD_ZONES = [
+    { id: 'jaw', label: 'Jaw / teeth' }, { id: 'upper-back', label: 'Upper back' }, { id: 'chest', label: 'Chest' },
+    { id: 'stomach', label: 'Stomach' }, { id: 'hips', label: 'Hips' }, { id: 'arm-l', label: 'Left arm' }, { id: 'arm-r', label: 'Right arm' }
   ];
   /* The ready-made chips are general labels on purpose (GD, 2026-12-14: "We don't see or use data ... general
      labels on the public site; your own words go in + Add my own on your phone only"). Anything that is one
@@ -302,7 +326,7 @@
   function addDays(k, n) { var d = keyDate(k); d.setDate(d.getDate() + n); return dayKey(d); }
   /* Every item of a kind: the ready-made ones, then his own (a removed one of his own still counts in history). */
   function items(b, kind) {
-    var own = kind !== 'spots' && b && b.custom && b.custom[kind] || [];
+    var own = kind === 'spots' ? OLD_ZONES : b && b.custom && b.custom[kind] || [];
     return (KINDS[kind] || []).concat(own);
   }
   /* The chips to show: his own removed ones are left out. */
@@ -378,6 +402,7 @@
   function toggleMark(b, k, kind, id) {
     if (!known(kind, id, b) || !DAY_RE.test(k)) return false;
     var d = slot(b, k), i = d[kind].indexOf(id);
+    if (i < 0 && kind === 'spots' && OLD_ZONES.some(function (z) { return z.id === id; })) { tidy(b, k); return false; }
     if (i < 0) d[kind].push(id); else d[kind].splice(i, 1);
     tidy(b, k);
     return i < 0;
@@ -441,29 +466,36 @@
       'V' + (y + r) + 'Q' + x + ' ' + y + ' ' + (x + r) + ' ' + y + 'Z';
   }
   function box(id, x, y, w, h, r) { return { id: id, d: rr(x, y, w, h, r), cx: x + w / 2, cy: y + h / 2 }; }
-  var DOME = 'M110 2C134 2 146 18 146 40V48H74V40C74 18 86 2 110 2Z';
-  var JAW = 'M74 48H146C146 66 132 84 110 84C88 84 74 66 74 48Z';
-  var HEAD = 'M110 2C134 2 146 18 146 40V48C146 66 132 84 110 84C88 84 74 66 74 48V40C74 18 86 2 110 2Z';
-  var TORSO_TOP = 'M86 118H134V160H146V200H74V160H86Z';
-  /* side: 'near' is the left of the screen. */
-  function limbs(near, far) {
-    return [
-      box('shoulder-' + near, 36, 118, 50, 42, 16), box('shoulder-' + far, 134, 118, 50, 42, 16),
-      box('arm-' + near, 36, 160, 36, 104, 12), box('arm-' + far, 148, 160, 36, 104, 12),
-      box('hand-' + near, 24, 266, 42, 42, 16), box('hand-' + far, 154, 266, 42, 42, 16),
-      box('thigh-' + near, 70, 302, 38, 62, 10), box('thigh-' + far, 112, 302, 38, 62, 10),
-      box('knee-' + near, 70, 364, 38, 36, 14), box('knee-' + far, 112, 364, 38, 36, 14),
-      box('shin-' + near, 71, 400, 36, 46, 10), box('shin-' + far, 113, 400, 36, 46, 10),
-      box('foot-' + near, 58, 446, 50, 36, 12), box('foot-' + far, 112, 446, 50, 36, 12)
-    ];
+  /* The far side is the near side mirrored about the middle (x 110). */
+  function pair(base, near, far, x, y, w, h, r) { return [box(base + '-' + near, x, y, w, h, r), box(base + '-' + far, 220 - x - w, y, w, h, r)]; }
+  var HEAD_TOP = 'M110 2C132 2 140 16 140 34V40H80V34C80 16 88 2 110 2Z';
+  var FACE = 'M80 40H140V52C140 72 128 84 110 84C92 84 80 72 80 52Z';
+  var HEAD_WHOLE = 'M110 2C132 2 140 16 140 34V52C140 72 128 84 110 84C92 84 80 72 80 52V34C80 16 88 2 110 2Z';
+  /* The arms and what both views share. side: 'near' is the left of the screen. */
+  function arms(near, far) {
+    return [].concat(
+      pair('shoulder', near, far, 16, 118, 56, 34, 16),
+      pair('upper-arm', near, far, 16, 152, 36, 42, 12),
+      pair('elbow', near, far, 16, 194, 36, 34, 14),
+      pair('forearm', near, far, 16, 228, 36, 42, 12),
+      pair('wrist', near, far, 16, 270, 36, 32, 12),
+      pair('hand', near, far, 14, 302, 42, 46, 16),
+      pair('ankle', near, far, 72, 432, 36, 32, 12));
   }
   var FIGURE = {
-    /* The drawing spans x 14 to 206; a narrow viewBox makes every spot bigger on the phone. */
-    x0: 14, width: 192, height: 486,
-    front: [{ id: 'head', d: DOME, cx: 110, cy: 28 }, { id: 'jaw', d: JAW, cx: 110, cy: 64 }, box('neck', 92, 84, 36, 34, 6),
-      { id: 'chest', d: TORSO_TOP, cx: 110, cy: 168 }, box('stomach', 74, 200, 72, 62, 8), box('hips', 68, 262, 84, 40, 10)].concat(limbs('r', 'l')),
-    back: [{ id: 'head', d: HEAD, cx: 110, cy: 44 }, box('neck', 92, 84, 36, 34, 6),
-      { id: 'upper-back', d: TORSO_TOP, cx: 110, cy: 168 }, box('lower-back', 74, 200, 72, 62, 8), box('hips', 68, 262, 84, 40, 10)].concat(limbs('l', 'r')),
+    /* The drawing spans x 14 to 206 and y 2 to 498; each spot is 32 units or more each way, which is 58 points or more
+       on the narrowest iPhone sold today (375 points wide, the picture 351 of them). */
+    x0: 14, width: 192, height: 500,
+    front: [{ id: 'head', d: HEAD_TOP, cx: 110, cy: 26 }, { id: 'face', d: FACE, cx: 110, cy: 60 }, box('neck', 92, 84, 36, 34, 8)]
+      .concat(pair('chest', 'r', 'l', 74, 118, 34, 52, 10), [box('belly-upper', 74, 170, 72, 36, 10), box('belly-lower', 74, 206, 72, 36, 10)],
+        pair('hip', 'r', 'l', 56, 242, 36, 38, 12), [box('groin', 92, 242, 36, 38, 10)],
+        pair('thigh', 'r', 'l', 72, 280, 36, 64, 12), pair('knee', 'r', 'l', 72, 344, 36, 36, 14), pair('shin', 'r', 'l', 72, 380, 36, 52, 12),
+        pair('foot', 'r', 'l', 60, 464, 48, 34, 14), arms('r', 'l')),
+    back: [{ id: 'head-back', d: HEAD_WHOLE, cx: 110, cy: 44 }, box('neck-back', 92, 84, 36, 34, 8)]
+      .concat(pair('shoulder-blade', 'l', 'r', 74, 118, 34, 52, 10), [box('middle-back', 74, 170, 72, 36, 10), box('lower-back', 74, 206, 72, 36, 10)],
+        pair('buttock', 'l', 'r', 72, 242, 36, 42, 16),
+        pair('thigh-back', 'l', 'r', 72, 284, 36, 60, 12), pair('knee-back', 'l', 'r', 72, 344, 36, 36, 14), pair('calf', 'l', 'r', 72, 380, 36, 52, 12),
+        pair('heel', 'l', 'r', 70, 464, 38, 34, 14), arms('l', 'r')),
     /* Which of his sides is on the left of the screen. */
     nearSide: { front: 'Right', back: 'Left' }
   };
@@ -521,7 +553,7 @@
   function shade(n, max) { return n > 0 && max > 0 ? Math.max(1, Math.ceil((n / max) * 5)) : 0; }
 
   var Body = {
-    KEY: BODY_KEY, ZONES: ZONES, SYMPTOMS: SYMPTOMS, HELPED: HELPED, FIGURE: FIGURE,
+    KEY: BODY_KEY, ZONES: ZONES, OLD_ZONES: OLD_ZONES, SYMPTOMS: SYMPTOMS, HELPED: HELPED, FIGURE: FIGURE,
     nthWeekday: nthWeekday, dayKey: dayKey, addDays: addDays, labelOf: labelOf, chips: chips, addCustom: addCustom, removeCustom: removeCustom, customList: customList, CUSTOM_MAX: CUSTOM_MAX, blank: blankBody, load: loadBody, save: saveBody, erase: deleteBody,
     dayOf: dayOf, toggleMark: toggleMark, toggleRough: toggleRough, markCount: markCount, dotSize: dotSize, tally: tally,
     monthCells: monthCells, dateWords: dateWords, rangeWords: rangeWords, shade: shade,
