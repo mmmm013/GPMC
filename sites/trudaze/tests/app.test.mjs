@@ -1225,3 +1225,86 @@ test('the help page has a Back button at the top and at the bottom', () => {
   assert.doesNotMatch(js, /fetch\(|XMLHttpRequest|sendBeacon/);
   assert.match(help, /<nav class="toc" aria-label="Help topics" id="topics">/, 'Back to topics has somewhere to go');
 });
+
+/* ---------------------------------------------------------------- your apps, one at a time
+   GD, 2026-12-19: "Yes, build the one-at-a-time setup". */
+const UA = {
+  iphone: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
+  pixel: 'Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36',
+  windows: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+};
+
+test('apps: one at a time, most common first for the kind of phone, only apps a Yes can really add', () => {
+  assert.deepEqual([...T.Apps.order(T.deviceKind(UA.iphone, 5))], ['apple', 'google', 'outlook', 'other']);
+  assert.deepEqual([...T.Apps.order(T.deviceKind(UA.pixel, 5))], ['google', 'outlook', 'other']);
+  assert.deepEqual([...T.Apps.order(T.deviceKind(UA.windows, 0))], ['outlook', 'google', 'other']);
+  // Every app asked is a calendar the "Add my calendar by link" flow reads; nothing a website cannot reach is asked.
+  assert.deepEqual(Object.keys(T.Apps.LIST).sort(), ['apple', 'google', 'other', 'outlook']);
+  for (const id of Object.keys(T.Apps.LIST)) assert.match(T.Apps.LIST[id].q, /^Do you (use|follow) .+\?$/);
+  assert.doesNotMatch(JSON.stringify(T.Apps.LIST), /Contacts|Reminders|Health|Gmail|Mail\b/);
+  // The exact steps, for that phone. Outlook's are the approved ones already on the calendar-link screen.
+  assert.match(T.Apps.steps('apple', 'iphone').steps.join(' '), /\*Public Calendar\*.*\*Share Link\*/);
+  assert.match(T.Apps.steps('google', 'iphone').steps.join(' '), /\*Safari\*.*\*Request Desktop Website\*.*\*Secret address in iCal format\*/);
+  assert.match(T.Apps.steps('google', 'android').steps.join(' '), /\*Chrome\*.*\*Desktop site\*.*\*Secret address in iCal format\*/);
+  assert.equal(T.Apps.steps('google', 'windows').steps.length, 4, 'a computer needs no desktop-site step');
+  assert.match(T.Apps.steps('other', 'android').steps.join(' '), /\*Copy link address\*/);
+  assert.equal(T.Apps.steps('outlook', 'iphone'), null);
+  for (const id of ['apple', 'google', 'other']) for (const k of ['iphone', 'android', 'windows']) {
+    const s = T.Apps.steps(id, k);
+    assert.ok(s.steps.length >= 3 && s.steps.length <= 5, `${id} on ${k}: short`);
+    assert.doesNotMatch(s.steps.join('') + s.note, /[<>]|&\w+;/, 'plain words, built as text');
+    assert.equal(s.steps.join('').split('*').length % 2, 1, 'every bold mark is closed');
+  }
+});
+
+test('apps: progress is kept on the phone only, under its own key, and picks up where it left off', () => {
+  const s = memStore();
+  assert.deepEqual({ ...T.Apps.load(s), ans: { ...T.Apps.load(s).ans } }, { at: 0, ans: {}, open: false, link: '', done: false, hide: false });
+  T.Apps.save(s, { at: 2, ans: { apple: 'yes', google: 'skip' }, open: true, link: 'outlook', done: false, hide: false });
+  assert.deepEqual([...s.m.keys()], ['tdz-apps']);
+  const a = T.Apps.load(s);
+  assert.equal(a.at, 2); assert.equal(a.ans.apple, 'yes'); assert.equal(a.ans.google, 'skip');
+  assert.equal(T.Apps.resume(a), 'mycal', 'opened again on the link step');
+  assert.equal(T.Apps.resume({ ...a, link: '' }), 'apps', 'or on the card');
+  assert.equal(T.Apps.resume({ ...a, open: false }), '', 'put away: Today as usual');
+  assert.equal(T.Apps.resume({ ...a, done: true }), '');
+  assert.equal(T.Apps.step(a, ['apple', 'google', 'outlook', 'other']), '3 of 4');
+  // Anything odd is read safely.
+  s.setItem('tdz-apps', '{"at":"<b>","ans":{"apple":"maybe","x":"yes","google":"skip"},"open":"yes","link":"evil","done":1}');
+  const b = T.Apps.load(s);
+  assert.deepEqual({ ...b, ans: { ...b.ans } }, { at: 0, ans: { google: 'skip' }, open: false, link: '', done: false, hide: false });
+  s.setItem('tdz-apps', '{not json'); assert.equal(T.Apps.load(s).at, 0);
+  const broken = { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); } };
+  assert.equal(T.Apps.load(broken).at, 0); T.Apps.save(broken, T.Apps.blank());
+  // No line that builds a request carries the answers.
+  const REQ = /getJson\(|post\(|fetch\(|href|location\.|Url\(/;
+  for (const l of APP_JS.split('\n').filter((x) => REQ.test(x)).map((x) => x.slice(x.search(REQ)))) assert.doesNotMatch(l, /\bapps\b|tdz-apps|ans\b/, l);
+});
+
+test('apps: one card per screen, big Yes and Skip, Back always; a Yes counts only once the link works', () => {
+  const sec = (id) => APP_HTML.match(new RegExp(`<section id="s-${id}"[\\s\\S]*?</section>`))[0];
+  const card = sec('apps');
+  assert.match(card, /<p class="step" id="apps-step">/);
+  assert.match(card, /class="btn p big" id="apps-yes">Yes</);
+  assert.match(card, /class="btn s big" id="apps-skip">Skip</);
+  assert.match(card, /class="btn s big" id="apps-back">Back</);
+  assert.equal((card.match(/<h1\b/g) || []).length, 1, 'one question');
+  assert.match(sec('apps-done'), /id="apps-done-back">Back</);
+  assert.match(sec('mycal'), /id="mycal-back-apps" hidden>Back</);
+  // Reached after setup from Today, and any time from Settings.
+  assert.match(sec('today'), /id="apps-card" hidden/);
+  assert.match(sec('settings'), /id="apps-open">Set up my apps, one at a time</);
+  // The approved calendar-link words are unchanged (GD, 2026-12-19: "Wording yes").
+  assert.match(sec('mycal'), /<p class="lede" id="mycal-lede">Paste the ICS link from your Outlook calendar\. Today&rsquo;s events from it show on your Today screen\.<\/p>/);
+  // "Added" is written in one place, reached only after the link was checked by /api/mycal and saved on the phone.
+  assert.equal((APP_JS.match(/ans\[id\] = 'yes'/g) || []).length, 1);
+  const save = APP_JS.slice(APP_JS.indexOf("$('mycal-save').addEventListener"), APP_JS.indexOf("$('mycal-remove').addEventListener"));
+  assert.ok(save.indexOf('T.MyCal.save(store, link)') < save.indexOf('appsAdded()'));
+  assert.ok(save.indexOf('if (!r || !r.ok)') < save.indexOf('appsAdded()'));
+  // The help topic.
+  const help = read('../src/help/index.html');
+  assert.match(help, /<a href="#apps">Your apps, one at a time<\/a>/);
+  const topic = help.slice(help.indexOf('<section id="apps">'));
+  assert.match(topic, /Why only calendars\?/);
+  assert.match(topic, /your link stays on this phone, and TruDaze passes it through our server, which keeps nothing and writes nothing down/);
+});

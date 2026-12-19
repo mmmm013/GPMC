@@ -70,7 +70,10 @@
     if (name === 'bills') renderBills();
     if (name === 'phonehelp') renderHelp();
     if (name === 'share') $('share-words').textContent = SHARE_WORDS;
+    if (name !== 'lock' && name !== 'mustlock') appsLeaving(name);
     if (name === 'mycal') renderMyCal();
+    if (name === 'apps') renderApps();
+    if (name === 'apps-done') renderAppsDone();
     window.scrollTo(0, 0);
     var h = document.querySelector('#s-' + name + ' h1'); if (h) h.focus({ preventScroll: true });
   }
@@ -384,6 +387,25 @@
     $('mycal-on').hidden = !has;
     $('mycal-save').textContent = has ? 'Save the new link' : 'Save my calendar link';
     $('mycal-link').value = '';
+    renderMyCalFor(apps.link);
+  }
+  /* Opened from "Your apps, one at a time": that calendar's own steps come first, and Back goes back to its card.
+     Opened from Settings or Today, the screen is exactly as before. */
+  function renderMyCalFor(id) {
+    var app = id ? T.Apps.LIST[id] : null, how = app ? T.Apps.steps(id, KIND) : null;
+    $('mycal-app-lede').hidden = !how; $('mycal-lede').hidden = !!how;
+    $('mycal-app').hidden = !how; $('mycal-outlook').hidden = !!how;
+    $('mycal-replace').hidden = !(app && myLink());
+    $('mycal-back-apps').hidden = !app; $('mycal-today').hidden = !!app;
+    if (!how) return;
+    $('mycal-app-lede').textContent = 'Paste the link from ' + (id === 'other' ? 'that calendar' : app.name) + '. Today’s events from it show on your Today screen.';
+    $('mycal-app-title').textContent = 'Where to get the link from ' + (id === 'other' ? 'another calendar' : app.name);
+    var ol = $('mycal-app-steps'); ol.textContent = '';
+    /* The steps are fixed words from lib.js; words between * and * are bold. Built as text, never as HTML. */
+    how.steps.forEach(function (s) {
+      ol.appendChild(el('li', {}, s.split('*').map(function (part, i) { return part ? (i % 2 ? el('b', { text: part }) : document.createTextNode(part)) : null; })));
+    });
+    $('mycal-app-note').textContent = how.note;
   }
   $('mycal-save').addEventListener('click', function () {
     var link = T.MyCal.clean($('mycal-link').value), b = this;
@@ -394,6 +416,7 @@
       if (!r || !r.ok) { note('That link did not work. Check that you copied the ICS link, then try again.', true); return; }
       T.MyCal.save(store, link); myCal = { events: r.events || [] };
       setup.allow.calendar = true; save(); lastRefresh = null;
+      if (apps.link) { appsAdded(); return; }
       show('today'); note('Saved. Your calendar shows on your Today screen.');
     }).catch(function () { b.disabled = false; renderMyCal(); note('No connection right now. Nothing was saved.', true); });
   });
@@ -402,6 +425,103 @@
     T.MyCal.erase(store); myCal = null; lastRefresh = null; renderMyCal();
     note('Removed from this phone. To turn the link off for good, choose Unpublish in Outlook.');
   });
+
+  /* ---------- Your apps, one at a time (GD, 2026-12-19: "Yes, build the one-at-a-time setup") ----------
+     One card per screen: "Do you use <app>?" Yes / Skip / Back. Most common first for this kind of phone
+     (T.Apps.order). Yes opens the "Add my calendar by link" screen with that calendar's own steps; the card counts as
+     added only once the link is checked and saved. Progress is kept on this phone only (T.Apps, localStorage
+     "tdz-apps"); no line here builds a request. */
+  var apps = T.Apps.load(store);
+  var appsFrom = 'today';
+  function appsOrder() { return T.Apps.order(KIND); }
+  function keepApps() { T.Apps.save(store, apps); }
+  function appsAddedNames() {
+    return appsOrder().filter(function (id) { return apps.ans[id] === 'yes'; }).map(function (id) { return T.Apps.LIST[id].name; });
+  }
+  /* Leaving the cards for another screen (not the link step, not the lock) puts them away; progress stays. */
+  function appsLeaving(name) {
+    var was = apps.open || apps.link;
+    if (name !== 'mycal') apps.link = '';
+    if (name !== 'apps' && name !== 'apps-done' && name !== 'mycal') apps.open = false;
+    if (was) keepApps();
+  }
+  function appsStart(from) {
+    appsFrom = from || 'today';
+    if (apps.done || apps.at >= appsOrder().length) { apps.at = 0; apps.done = false; }
+    apps.open = true; apps.hide = false; keepApps(); note(''); show('apps');
+  }
+  function renderApps() {
+    var order = appsOrder();
+    if (apps.at >= order.length) { apps.at = order.length - 1; }
+    var id = order[apps.at], app = T.Apps.LIST[id];
+    apps.open = true; keepApps();
+    $('apps-step').textContent = T.Apps.step(apps, order);
+    $('apps-bar').style.width = Math.round((apps.at + 1) / order.length * 100) + '%';
+    $('apps-q').textContent = app.q;
+    $('apps-more').hidden = !app.more; $('apps-more').textContent = app.more || '';
+    var added = apps.ans[id] === 'yes' && !!myLink();
+    $('apps-added').hidden = !added;
+    $('apps-added').textContent = 'Added. Today’s events from it show on your Today screen.';
+  }
+  function appsNext() {
+    var order = appsOrder();
+    apps.at += 1;
+    if (apps.at >= order.length) { apps.at = order.length; apps.done = true; keepApps(); show('apps-done'); return; }
+    keepApps(); show('apps');
+  }
+  function appsAdded() {
+    var id = appsOrder()[apps.at];
+    apps.ans[id] = 'yes'; apps.link = ''; keepApps();
+    var name = T.Apps.LIST[id].name;
+    appsNext();
+    note('Added. Today’s events from ' + (id === 'other' ? 'that calendar' : name) + ' show on your Today screen.');
+  }
+  function renderAppsDone() {
+    var names = appsAddedNames();
+    $('apps-done-words').textContent = names.length ? 'Added: ' + names.join(', ') + '. Today’s events show on your Today screen.'
+      : 'Nothing added. That’s fine. You can go through them again any time in Settings.';
+  }
+  $('apps-yes').addEventListener('click', function () {
+    apps.link = appsOrder()[apps.at]; keepApps(); note(''); show('mycal');
+  });
+  $('apps-skip').addEventListener('click', function () {
+    var id = appsOrder()[apps.at];
+    if (apps.ans[id] !== 'yes') apps.ans[id] = 'skip';
+    note(''); appsNext();
+  });
+  $('apps-back').addEventListener('click', function () {
+    note('');
+    if (apps.at > 0) { apps.at -= 1; keepApps(); show('apps'); return; }
+    show(appsFrom);
+  });
+  $('apps-stop').addEventListener('click', function () {
+    show('today'); note('Saved. Pick up where you left off from your Today screen or Settings.');
+  });
+  $('mycal-back-apps').addEventListener('click', function () { note(''); apps.link = ''; keepApps(); show('apps'); });
+  $('apps-finish').addEventListener('click', function () { note(''); show('today'); });
+  $('apps-done-back').addEventListener('click', function () { apps.at = appsOrder().length - 1; apps.done = false; keepApps(); note(''); show('apps'); });
+  $('apps-again').addEventListener('click', function () { apps.at = 0; apps.done = false; keepApps(); note(''); show('apps'); });
+  /* On Today until they are all answered (or "Not now"); always in Settings. */
+  function appsWords() {
+    var order = appsOrder(), n = order.length;
+    if (apps.done) { var names = appsAddedNames(); return names.length ? 'Added: ' + names.join(', ') + '.' : 'Done. Nothing added.'; }
+    if (apps.at > 0) return 'You stopped at ' + (Math.min(apps.at, n - 1) + 1) + ' of ' + n + '. Pick up where you left off.';
+    return n + ' quick questions. About a minute.';
+  }
+  function renderAppsCard() {
+    $('apps-card').hidden = apps.done || apps.hide || !setup.done;
+    $('apps-card-words').textContent = appsWords();
+    $('apps-card-go').textContent = apps.at > 0 ? 'Pick up where I left off' : 'Start';
+  }
+  $('apps-card-go').addEventListener('click', function () { appsStart('today'); });
+  $('apps-card-later').addEventListener('click', function () {
+    apps.hide = true; keepApps(); renderAppsCard(); note('You can start it any time in Settings.');
+  });
+  $('apps-open').addEventListener('click', function () { appsStart('settings'); });
+  function renderAppsSettings() {
+    $('apps-state').textContent = apps.done || apps.at > 0 ? appsWords() : 'TruDaze asks about the calendars people use most, one at a time.';
+    $('apps-open').textContent = apps.done ? 'Go through my apps again' : apps.at > 0 ? 'Pick up where I left off' : 'Set up my apps, one at a time';
+  }
 
   /* ---------- Today: around town this week (only where the town shares its calendar) ---------- */
   var local = null;
@@ -446,7 +566,7 @@
 
   function renderToday() {
     $('read-day').hidden = !('speechSynthesis' in window);
-    tick(); renderBodyCard(); renderNudge(); renderWeather(); renderCalendar(); renderNeeds(); renderLocal(); renderWeekAsk();
+    tick(); renderAppsCard(); renderBodyCard(); renderNudge(); renderWeather(); renderCalendar(); renderNeeds(); renderLocal(); renderWeekAsk();
   }
   /* One week after setup, ask once: keep it or not (GD, 2026-12-15). The answer stays on this phone. */
   function renderWeekAsk() {
@@ -956,6 +1076,7 @@
   /* ---------- Settings ---------- */
   function renderSettings() {
     renderLock();
+    renderAppsSettings();
     renderAllow('allow-settings');
     var ul = $('accounts'); ul.textContent = '';
     var acct = msAccount();
@@ -1178,8 +1299,12 @@
   /* ---------- start ---------- */
   var resume = T.takeResume(store);
   tick();
+  var appsAgain = setup.done && !resume ? T.Apps.resume(apps) : '';
   if (lockId() && setup.done) { lockedNext = T.firstScreen(setup, resume); show('lock'); }
   else show(T.firstScreen(setup, resume));
+  /* Opened again in the middle of "Your apps, one at a time" (a phone can reload the app while the person is in
+     Calendar copying a link): back to the same card or link step, through the lock like everything else. */
+  if (appsAgain) { if (current === 'lock') lockedNext = appsAgain; else if (current === 'mustlock') mustLockNext = appsAgain; else show(appsAgain); }
   if (pending) note(pending[0], pending[1]);
   refresh().then(function () {
     if (justConnected && msAccount()) { setup.calendar = 'connected'; setup.email = 'connected'; save(); }

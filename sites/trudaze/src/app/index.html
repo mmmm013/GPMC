@@ -170,6 +170,14 @@
       </div>
     </div>
 
+    <!-- GD, 2026-12-19: "Yes, build the one-at-a-time setup" -->
+    <div class="card calm" id="apps-card" hidden>
+      <p class="cardtitle">Your apps, one at a time</p>
+      <p class="small" id="apps-card-words">A few quick questions. About a minute.</p>
+      <button type="button" class="btn p big" id="apps-card-go">Start</button>
+      <button type="button" class="btn s" id="apps-card-later">Not now</button>
+    </div>
+
     <div class="card weather" id="weather" aria-live="polite">
       <p class="k" id="w-town">Weather</p>
       <p class="dim" id="w-wait">Getting the weather&hellip;</p>
@@ -410,6 +418,9 @@
     <h2>My calendar by link</h2>
     <p class="small" id="mycal-state"></p>
     <button type="button" class="btn p big" data-go="mycal" id="mycal-open">Add my calendar by link</button>
+    <h2>Your apps, one at a time</h2>
+    <p class="small" id="apps-state"></p>
+    <button type="button" class="btn p big" id="apps-open">Set up my apps, one at a time</button>
     <div id="own-box" hidden>
       <h2>Your own buttons</h2>
       <ul id="own-list" class="accounts"></ul>
@@ -439,7 +450,15 @@
   <!-- ============ MY CALENDAR BY LINK (GD, 2026-12-19: "Build the calendar link") ============ -->
   <section id="s-mycal" class="screen" hidden>
     <h1 tabindex="-1">Add my calendar by link</h1>
-    <p class="lede">Paste the ICS link from your Outlook calendar. Today&rsquo;s events from it show on your Today screen.</p>
+    <p class="lede" id="mycal-lede">Paste the ICS link from your Outlook calendar. Today&rsquo;s events from it show on your Today screen.</p>
+    <p class="lede" id="mycal-app-lede" hidden></p>
+    <!-- Opened from "Your apps, one at a time": that calendar's own steps, first. -->
+    <div class="card calm" id="mycal-app" hidden>
+      <p class="cardtitle" id="mycal-app-title"></p>
+      <ol class="steps" id="mycal-app-steps"></ol>
+      <p class="small" id="mycal-app-note"></p>
+    </div>
+    <p class="small" id="mycal-replace" hidden>TruDaze keeps one calendar link for now. Saving this one replaces the one you saved before.</p>
     <div class="card calm" id="mycal-on" hidden>
       <p class="good">Your calendar link is saved on this phone.</p>
       <button type="button" class="btn danger big" id="mycal-remove">Remove my calendar link</button>
@@ -449,7 +468,7 @@
     <button type="button" class="btn p big" id="mycal-save">Save my calendar link</button>
     <p class="fact" data-promise>Your link stays on this phone. To show your events, TruDaze passes it through our server, which keeps nothing and writes nothing down.</p>
     <p class="small">Anyone who has this link can read your calendar. Keep it to yourself.</p>
-    <div class="card calm">
+    <div class="card calm" id="mycal-outlook">
       <p class="cardtitle">Where to get the link</p>
       <ol class="steps">
         <li>Open <b>outlook.office.com</b> and sign in.</li>
@@ -458,7 +477,32 @@
         <li>Tap the <b>ICS</b> link, copy it, and paste it here.</li>
       </ol>
     </div>
-    <button type="button" class="btn s" data-go="today">Back to my day</button>
+    <button type="button" class="btn s big" id="mycal-back-apps" hidden>Back</button>
+    <button type="button" class="btn s" id="mycal-today" data-go="today">Back to my day</button>
+  </section>
+
+  <!-- ============ YOUR APPS, ONE AT A TIME (GD, 2026-12-19: "Yes, build the one-at-a-time setup") ============
+       One question per screen, most common first for this kind of phone. Yes adds it for real; Skip goes on. -->
+  <section id="s-apps" class="screen" hidden>
+    <p class="step" id="apps-step">1 of 4</p>
+    <div class="progress" aria-hidden="true"><span id="apps-bar"></span></div>
+    <h1 tabindex="-1" id="apps-q">Do you use Apple Calendar?</h1>
+    <p class="lede" id="apps-more" hidden></p>
+    <p class="lede">Yes: today&rsquo;s events from it show on your Today screen.</p>
+    <p class="good" id="apps-added" hidden>Added.</p>
+    <button type="button" class="btn p big" id="apps-yes">Yes</button>
+    <button type="button" class="btn s big" id="apps-skip">Skip</button>
+    <button type="button" class="btn s big" id="apps-back">Back</button>
+    <button type="button" class="btn s" id="apps-stop">Stop for now</button>
+  </section>
+
+  <section id="s-apps-done" class="screen" hidden>
+    <h1 tabindex="-1">All done.</h1>
+    <p class="lede" id="apps-done-words"></p>
+    <p class="small dim">For now, calendars are what TruDaze can add. A phone does not let any website into your contacts, reminders, health or mail apps.</p>
+    <button type="button" class="btn p big" id="apps-finish">Show my day</button>
+    <button type="button" class="btn s big" id="apps-done-back">Back</button>
+    <button type="button" class="btn s" id="apps-again">Go through them again</button>
   </section>
 
   <section id="s-confirm" class="screen" hidden>
