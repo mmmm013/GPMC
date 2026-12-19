@@ -262,6 +262,76 @@
   }
   var MyCal = { KEY: MYCAL_KEY, clean: cleanLink, load: loadLink, save: saveLink, erase: eraseLink, merge: mergeEvents };
 
+  /* ---------- Your apps, one at a time (GD, 2026-12-19: "Yes, build the one-at-a-time setup") ----------
+     GD: "why can't the phone identify all the different potential applications that are used commonly or even
+     uncommonly and present them in order of priority and make it as simple as possible to go one by one?"
+     A phone does not let a website see which apps are on it, so TruDaze asks, one app per screen, most common first
+     for this kind of phone. Only apps a "Yes" can truly add are asked: calendars that give a link TruDaze reads
+     (the "Add my calendar by link" flow). Contacts, Reminders, Health and mail apps are not asked: a phone lets no
+     website into them, and Outlook mail needs the Microsoft sign-in, which is not switched on.
+     Progress is kept on this phone only (localStorage "tdz-apps"), never sent. */
+  var APPS_KEY = 'tdz-apps';
+  var APPS = {
+    apple: { id: 'apple', name: 'Apple Calendar', q: 'Do you use Apple Calendar?' },
+    google: { id: 'google', name: 'Google Calendar', q: 'Do you use Google Calendar?' },
+    outlook: { id: 'outlook', name: 'Outlook Calendar', q: 'Do you use Outlook Calendar?' },
+    other: { id: 'other', name: 'another calendar', q: 'Do you follow another calendar?', more: 'A school, team, club or church calendar that offers a Subscribe or iCal link.' }
+  };
+  /* Most common first, for this kind of device (T.deviceKind). */
+  function appsFor(kind) {
+    if (kind === 'iphone' || kind === 'ipad' || kind === 'mac') return ['apple', 'google', 'outlook', 'other'];
+    if (kind === 'android' || kind === 'android-tablet' || kind === 'chromebook') return ['google', 'outlook', 'other'];
+    return ['outlook', 'google', 'other'];
+  }
+  function blankApps() { return { at: 0, ans: {}, open: false, link: '', done: false, hide: false }; }
+  function loadApps(store) {
+    var b = blankApps();
+    try {
+      var s = JSON.parse(store.getItem(APPS_KEY) || 'null');
+      if (!s || typeof s !== 'object') return b;
+      var ans = {};
+      Object.keys(APPS).forEach(function (id) { var v = s.ans && s.ans[id]; if (v === 'yes' || v === 'skip') ans[id] = v; });
+      return {
+        at: Math.max(0, Math.min(9, Math.floor(Number(s.at)) || 0)), ans: ans, open: s.open === true,
+        link: APPS[s.link] ? s.link : '', done: s.done === true, hide: s.hide === true
+      };
+    } catch (e) { return b; }
+  }
+  function saveApps(store, a) { try { store.setItem(APPS_KEY, JSON.stringify(a)); } catch (e) { /* private mode: it simply asks again */ } }
+  /* Where to pick up when the app opens again in the middle (a phone can reload a home-screen app while the person
+     is in Calendar copying a link): the link step, the card, or nowhere. */
+  function appsResume(a) { return !a.open || a.done ? '' : a.link ? 'mycal' : 'apps'; }
+  /* "2 of 4". */
+  function appsStep(a, order) { return Math.min(a.at, order.length - 1) + 1 + ' of ' + order.length; }
+  /* The exact short steps to get each calendar's link, for this kind of phone. Outlook's are the ones already on
+     the "Add my calendar by link" screen. */
+  function appSteps(id, kind) {
+    var iphone = kind === 'iphone' || kind === 'ipad' || kind === 'mac', android = kind === 'android' || kind === 'android-tablet';
+    if (id === 'apple') return {
+      steps: ['On your iPhone, open the *Calendar* app. Tap *Calendars* at the bottom.',
+        'Tap the *\u24D8* next to your calendar.',
+        'Turn on *Public Calendar*. Tap *Share Link*, then *Copy*.',
+        'Come back to TruDaze. Press and hold the box below, tap *Paste*, then *Save my calendar link*.'],
+      note: 'No Public Calendar switch? That calendar is kept only on the phone, not in iCloud, and this way will not work for it.'
+    };
+    if (id === 'google') return {
+      steps: [(iphone ? 'Open *Safari*' : android ? 'Open *Chrome*' : 'Open your web browser') + ', go to *calendar.google.com*, and sign in.',
+        iphone ? 'In the address bar, tap the page menu (\u2261 or aA), then *Request Desktop Website*.' : android ? 'Tap the *three dots* (\u22EE), then *Desktop site*.' : '',
+        'Tap the gear, then *Settings*. On the left, under *Settings for my calendars*, tap your calendar.',
+        'Scroll to *Integrate calendar*. Copy the *Secret address in iCal format*.',
+        'Come back to TruDaze. Press and hold the box below, tap *Paste*, then *Save my calendar link*.'].filter(Boolean),
+      note: 'Easier on a computer: do these steps there, email the link to yourself, and copy it from that email on this phone. A work or school Google account may have this switched off.'
+    };
+    if (id === 'other') return {
+      steps: ['On that calendar\u2019s website, find *Subscribe*, *iCal* or *ICS*.',
+        android ? 'Press and hold that link, then tap *Copy link address*.' : 'Press and hold that link, then tap *Copy Link*.',
+        'Come back to TruDaze. Press and hold the box below, tap *Paste*, then *Save my calendar link*.'],
+      note: 'A link that starts with webcal:// works too.'
+    };
+    return null; /* outlook: the steps already on the screen */
+  }
+  var Apps = { KEY: APPS_KEY, LIST: APPS, order: appsFor, blank: blankApps, load: loadApps, save: saveApps, resume: appsResume, step: appsStep, steps: appSteps };
+
   /* ---------- Body: one day's marks, kept on this phone only (localStorage "tdz-body") ----------
      A day is the phone's own local date, so a new day starts at local midnight. Nothing here builds a
      request: the marks are read and written only through the store handed in. */
@@ -566,6 +636,6 @@
     townFromPlace: townFromPlace, townTries: townTries, preferState: preferState, townFromPosition: townFromPosition, townNear: townNear, deviceKind: deviceKind, isComputer: isComputer, distanceKm: distanceKm, nearNormal: nearNormal, AREAS: AREAS, areaFor: areaFor, notOver: notOver,
     readWeather: readWeather, dayName: dayName, blankSetup: blankSetup, loadSetup: loadSetup, saveSetup: saveSetup,
     setResume: setResume, takeResume: takeResume, progress: progress, firstScreen: firstScreen,
-    MyCal: MyCal, Body: Body
+    MyCal: MyCal, Apps: Apps, Body: Body
   };
 })(typeof self !== 'undefined' ? self : this);
