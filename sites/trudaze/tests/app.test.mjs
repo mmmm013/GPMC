@@ -737,7 +737,7 @@ test('body: the picture has every spot, as a big tap target, front and back', ()
   const F = B.FIGURE;
   const drawn = new Set([...F.front, ...F.back].map((z) => z.id));
   assert.deepEqual([...drawn].sort(), B.ZONES.map((z) => z.id).sort(), 'every spot is drawn, and nothing else');
-  assert.equal(B.ZONES.length, 22);
+  assert.equal(B.ZONES.length, 48, 'the approved map: 32 on the front, 30 on the back, 14 of them on both');
   // On the narrowest iPhone sold today (375 points) the picture is 351 points wide; each spot must be 56 or more each way.
   const scale = (375 - 36 + 12) / F.width;
   for (const z of [...F.front, ...F.back]) {
@@ -761,6 +761,81 @@ test('body: the picture has every spot, as a big tap target, front and back', ()
   assert.doesNotMatch(read('../src/app/lib.js'), /teeth chattering|phlegm|cannabis|coordination|spasm|tingling|vision worse/i, 'no one person\'s words in public code');
   assert.deepEqual(B.SYMPTOMS.map((x) => x.label), ['Pain', 'Stiffness', 'Tired', 'Headache', 'Dizzy', 'Bad sleep', 'Upset stomach', 'Restless']);
   assert.deepEqual(B.HELPED.map((x) => x.label), ['Rest', 'Medicine', 'Moved or stretched', 'Food or drink', 'Quiet time']);
+});
+
+/* GD, 2026-12-15: "Yes, this is the level of detail I want." (k-kut docs/trudaze/BODY-MAP-APPROVED-2026-12-15.html);
+   GD, 2026-12-19: "Wording yes redraw map". Every name on the approved map, on the view it was on, and nothing else. */
+const APPROVED_FRONT = ['Head', 'Face (eyes, nose, mouth, jaw)', 'Neck', 'Right chest', 'Left chest', 'Upper belly', 'Lower belly',
+  'Right hip', 'Left hip', 'Groin', 'Right upper arm', 'Left upper arm', 'Right elbow', 'Left elbow', 'Right forearm', 'Left forearm',
+  'Right wrist', 'Left wrist', 'Right hand and fingers', 'Left hand and fingers', 'Right thigh', 'Left thigh', 'Right knee', 'Left knee',
+  'Right shin', 'Left shin', 'Right ankle', 'Left ankle', 'Right foot and toes', 'Left foot and toes', 'Right shoulder', 'Left shoulder'];
+const APPROVED_BACK = ['Back of head', 'Back of neck', 'Left shoulder blade', 'Right shoulder blade', 'Middle back', 'Lower back',
+  'Left buttock', 'Right buttock', 'Left upper arm', 'Right upper arm', 'Left elbow', 'Right elbow', 'Left forearm', 'Right forearm',
+  'Left wrist', 'Right wrist', 'Left hand and fingers', 'Right hand and fingers', 'Left back of thigh', 'Right back of thigh',
+  'Left back of knee', 'Right back of knee', 'Left calf', 'Right calf', 'Left ankle', 'Right ankle', 'Left heel', 'Right heel',
+  'Left shoulder', 'Right shoulder'];
+function spotBox(z) {
+  const xs = [], ys = [];
+  for (const p of z.d.match(/[MHVQCLZ][^MHVQCLZ]*/g)) {
+    const n = (p.slice(1).match(/-?\d+(\.\d+)?/g) || []).map(Number);
+    if (p[0] === 'H') xs.push(...n); else if (p[0] === 'V') ys.push(...n);
+    else for (let i = 0; i < n.length; i += 2) { xs.push(n[i]); ys.push(n[i + 1]); }
+  }
+  return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };
+}
+
+test('body: the approved map, every name on its own view, front and back', () => {
+  const F = B.FIGURE;
+  const names = (side) => F[side].map((z) => B.labelOf('spots', z.id));
+  assert.equal(APPROVED_FRONT.length, 32);
+  assert.equal(APPROVED_BACK.length, 30);
+  assert.deepEqual([...names('front')].sort(), [...APPROVED_FRONT].sort(), 'the front has every approved name and nothing else');
+  assert.deepEqual([...names('back')].sort(), [...APPROVED_BACK].sort(), 'the back has every approved name and nothing else');
+  for (const side of ['front', 'back']) assert.equal(new Set(F[side].map((z) => z.id)).size, F[side].length, `no spot twice on the ${side}`);
+  // Side-aware: his right is on the left of the screen from the front, on the right from the back.
+  const cx = (side, id) => F[side].find((z) => z.id === id).cx;
+  for (const id of ['shoulder-r', 'hand-r', 'knee-r', 'foot-r', 'hip-r']) assert.ok(cx('front', id) < 110, `front ${id}`);
+  for (const id of ['shoulder-r', 'hand-r', 'knee-back-r', 'heel-r', 'buttock-r']) assert.ok(cx('back', id) > 110, `back ${id}`);
+});
+
+test('body: every spot is 56 points or more each way on an iPhone, and no two spots overlap', () => {
+  const F = B.FIGURE;
+  // TruDaze's tested rule: 56 points each way. The narrowest iPhone sold today is 375 points wide; the picture gets 351.
+  for (const phone of [375, 390, 393, 430]) {
+    const scale = (phone - 36 + 12) / F.width;
+    for (const side of ['front', 'back']) {
+      for (const z of F[side]) {
+        const b = spotBox(z), w = (b.x1 - b.x0) * scale, h = (b.y1 - b.y0) * scale;
+        assert.ok(w >= 56 && h >= 56, `${phone}: ${side} ${z.id} is ${w.toFixed(1)} x ${h.toFixed(1)}`);
+        assert.ok(b.x0 >= F.x0 && b.x1 <= F.x0 + F.width && b.y0 >= 0 && b.y1 <= F.height, `${side} ${z.id} is inside the picture`);
+      }
+    }
+  }
+  for (const side of ['front', 'back']) {
+    const boxes = F[side].map((z) => ({ id: z.id, ...spotBox(z) }));
+    for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+      const a = boxes[i], c = boxes[j];
+      const overlap = a.x0 < c.x1 && c.x0 < a.x1 && a.y0 < c.y1 && c.y0 < a.y1;
+      assert.ok(!overlap, `${side}: ${a.id} and ${c.id} overlap`);
+    }
+  }
+});
+
+test('body: marks made on the old 22-spot picture are kept, under their old words, and cannot be newly marked', () => {
+  const s = memStore();
+  s.setItem('tdz-body', JSON.stringify({ v: 1, days: { '2026-12-14': { rough: false, spots: ['chest', 'jaw', 'knee-l', 'arm-r'], sym: [], help: [] } } }));
+  const b = B.load(s);
+  assert.deepEqual(b.days['2026-12-14'].spots, ['chest', 'jaw', 'knee-l', 'arm-r']);
+  assert.deepEqual(b.days['2026-12-14'].spots.map((id) => B.labelOf('spots', id, b)), ['Chest', 'Jaw / teeth', 'Left knee', 'Right arm']);
+  const t = B.tally(b, '2026-12-14', 30);
+  assert.deepEqual(t.spots.map((x) => x.label).sort(), ['Chest', 'Jaw / teeth', 'Left knee', 'Right arm']);
+  assert.equal(B.toggleMark(b, '2026-12-15', 'spots', 'chest'), false, 'an old spot is not newly marked');
+  assert.equal(b.days['2026-12-15'], undefined);
+  assert.equal(B.toggleMark(b, '2026-12-14', 'spots', 'chest'), false, 'an old mark can still be cleared');
+  assert.deepEqual(b.days['2026-12-14'].spots, ['jaw', 'knee-l', 'arm-r']);
+  const drawn = new Set([...B.FIGURE.front, ...B.FIGURE.back].map((z) => z.id));
+  for (const z of B.OLD_ZONES) assert.ok(!drawn.has(z.id), `${z.id} is not drawn`);
+  for (const z of B.OLD_ZONES) assert.ok(!B.ZONES.some((x) => x.id === z.id), `${z.id} is not a spot of the new map`);
 });
 
 test('body: big type and big targets, in light and dark', () => {
