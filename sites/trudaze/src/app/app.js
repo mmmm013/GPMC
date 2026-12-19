@@ -1282,6 +1282,9 @@
     $('setup-nolock-title').textContent = 'This ' + DEV + ' has no face or fingerprint set up yet.';
     deviceSteps($('setup-nolock')); deviceSteps($('must-nolock')); deviceSteps($('needkey-nolock'));
   }
+  /* GD, 2026-12-19, "Yes add that line": on an iPhone only (from the user agent), where to save the key, so it stays in
+     the phone's own Passwords and Face ID finds it next time. */
+  [].slice.call(document.querySelectorAll('.iphone-save')).forEach(function (p) { p.hidden = KIND !== 'iphone'; });
   deviceWords();
   function renderMustLock() {
     canLock().then(function (ok) {

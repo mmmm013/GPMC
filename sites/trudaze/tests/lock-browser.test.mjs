@@ -44,7 +44,7 @@ function recorder() {
   c.create = (o) => { keep('create', o); return create(o); };
 }
 
-async function phone(t, { noFace = false } = {}) {
+async function phone(t, { noFace = false, device = 'iPhone 13' } = {}) {
   const chromium = pw.chromium || pw.default.chromium;
   const devices = pw.devices || pw.default.devices;
   const port = 4900 + Math.floor(Math.random() * 500);
@@ -53,7 +53,7 @@ async function phone(t, { noFace = false } = {}) {
   await new Promise((ok) => server.stdout.once('data', ok));
   const browser = await chromium.launch();
   t.after(async () => { await browser.close(); server.kill(); });
-  const ctx = await browser.newContext({ ...devices['iPhone 13'], deviceScaleFactor: 1, timezoneId: 'America/Chicago' });
+  const ctx = await browser.newContext({ ...devices[device], deviceScaleFactor: 1, timezoneId: 'America/Chicago' });
   await ctx.route((u) => !u.href.startsWith(`http://localhost:${port}/`), (r) => r.fulfill({ contentType: 'application/json', body: '{}' }));
   const page = await ctx.newPage();
   const errors = [];
@@ -167,4 +167,28 @@ test('(e) no face or fingerprint set up at all: the recorded steps and Try again
   assert.match(await p.page.textContent('#needkey-nolock'), /iPhone:.*Face ID &? ?.*turn it on/s);
   assert.equal(await p.page.isVisible('#needkey-again'), true);
   onlyThisPhone(await p.calls());
+});
+
+/* GD, 2026-12-19, "Yes add that line": where to save the key, on an iPhone only (decided from the user agent). */
+const SAVE_LINE = 'On iPhone, if it asks where to save it, choose Passwords, not Chrome or Google.';
+for (const [device, shown] of [['iPhone 13', true], ['Pixel 7', false]]) {
+  test(`(f) the "choose Passwords" line ${shown ? 'shows' : 'does not show'} on ${device}, on every screen that makes the key`, { skip }, async (t) => {
+    const p = await phone(t, { device });
+    await p.page.addInitScript(() => { if (!localStorage.getItem('tdz-lock')) localStorage.setItem('tdz-lock', JSON.stringify([{ id: btoa('not-here'), name: 'p', role: 'primary', kind: 'platform' }])); });
+    await p.page.goto(p.url);
+    await p.page.click('#unlock');
+    await p.on('needkey');
+    assert.equal(await p.page.isVisible('#s-needkey .iphone-save'), shown);
+    assert.equal(await p.page.textContent('#s-needkey .iphone-save'), SAVE_LINE);
+    for (const id of ['#s-mustlock', '#s-step1']) {
+      assert.equal(await p.page.evaluate((sel) => document.querySelector(sel + ' .iphone-save').hidden, id), !shown, id);
+      assert.equal(await p.page.textContent(id + ' .iphone-save'), SAVE_LINE);
+    }
+  });
+}
+test('(f) the help topic about the lock carries the same line', async () => {
+  const { readFileSync } = await import('node:fs');
+  const g = readFileSync(new URL('../src/help/guide.html', import.meta.url), 'utf8');
+  const topic = g.slice(g.indexOf('<h2>Private. Only you get in.</h2>'), g.indexOf('<h2>Help</h2>'));
+  assert.ok(topic.includes(SAVE_LINE));
 });
