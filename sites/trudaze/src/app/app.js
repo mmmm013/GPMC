@@ -1,8 +1,9 @@
 /* TruDaze home-screen app. The first time: setup, one question per screen. After that: the
    Today screen. Big type, nothing moves or flashes, nothing to hunt for.
-   Talks to exactly four places (tests/app.test.mjs checks this list):
+   Talks to exactly these places (tests/app.test.mjs checks this list):
      /api/today   that person's own calendar and mail, only for the session on their own phone
      /api/local   town events, from the public calendars of the towns that share one (all at once; nothing about him goes with it)
+     /api/mycal   today's events from the calendar link he added (the link is kept on this phone; the server keeps nothing)
      Open-Meteo   the weather, and finding a typed town
    The body marks (Body today, Mark where, History, the doctor page) never leave the phone. */
 (function () {
@@ -69,6 +70,7 @@
     if (name === 'bills') renderBills();
     if (name === 'phonehelp') renderHelp();
     if (name === 'share') $('share-words').textContent = SHARE_WORDS;
+    if (name === 'mycal') renderMyCal();
     window.scrollTo(0, 0);
     var h = document.querySelector('#s-' + name + ' h1'); if (h) h.focus({ preventScroll: true });
   }
@@ -136,7 +138,7 @@
   function renderAllow(boxId) {
     var box = $(boxId); box.textContent = '';
     choices().forEach(function (x) {
-      var off = (x.id === 'calendar' || x.id === 'mail') && !ready();
+      var off = (x.id === 'calendar' || x.id === 'mail') && !ready() && !(x.id === 'calendar' && myLink());
       var input = el('input', { type: 'checkbox', 'data-allow': x.id });
       input.checked = allowed(x.id);
       var why = el('span', { class: 'why', text: x.why + (off ? ' Not switched on yet: tick it now, and it shows once it is on.' : '') });
@@ -157,7 +159,7 @@
   /* Step 5 names only what this person will see: the weather, plus what they allowed and can have. */
   function setLede() {
     var area = T.areaFor(setup.town), have = ['the weather'];
-    if (allowed('calendar') && ready()) have.push('your calendar');
+    if (allowed('calendar') && (ready() || myLink())) have.push('your calendar');
     if (allowed('mail') && ready()) have.push('who needs you');
     if (allowed('events') && area) have.push('what’s on around ' + area.name);
     have.push('Body check');
@@ -318,17 +320,23 @@
       box.appendChild(el('p', { text: what === 'calendar' ? 'Your Outlook calendar will show here.' : 'People waiting to hear from you will show here.' }));
       box.appendChild(connectLink(what === 'calendar' ? 'Connect Outlook calendar' : 'Connect Outlook email'));
     } else {
-      box.appendChild(el('p', { text: what === 'calendar' ? 'Your calendar will show here once it is switched on. There is nothing for you to do.' : 'Your email will show here once it is switched on. There is nothing for you to do.' }));
+      box.appendChild(el('p', { text: what === 'calendar' ? 'Add your Outlook calendar by link, and today’s events show here.' : 'Your email will show here once it is switched on. There is nothing for you to do.' }));
     }
+    if (what === 'calendar') box.appendChild(el('button', { type: 'button', class: 'btn p big', 'data-go': 'mycal', text: 'Add my calendar by link' }));
     return box;
   }
 
   function renderCalendar() {
     var box = $('cal'); box.textContent = '';
-    var acct = msAccount();
+    var acct = msAccount(), outlook = !!(acct && acct.ok), linked = !!myLink();
     if (!allowed('calendar')) { box.appendChild(el('p', { class: 'card calm', text: 'You chose not to show your calendar here. You can change that in Settings.' })); return; }
-    if (!acct || !acct.ok) { box.appendChild(connectCard('calendar')); return; }
-    var events = server.events || [];
+    if (!outlook && !linked) { box.appendChild(connectCard('calendar')); return; }
+    var events = T.MyCal.merge(outlook ? server.events : [], linked && myCal && myCal.events || []);
+    if (!events.length && linked && myCal && myCal.failed) {
+      var c = el('div', { class: 'card calm' }, [el('p', { text: myCal.offline ? 'No connection right now. It will try again next time you open TruDaze.' : 'Your calendar could not be read just now. It will try again next time you open TruDaze.' })]);
+      if (!myCal.offline) c.appendChild(el('button', { type: 'button', class: 'btn s', 'data-go': 'mycal', text: 'Check my calendar link' }));
+      box.appendChild(c); return;
+    }
     if (!events.length) { box.appendChild(el('p', { class: 'card empty', text: 'Nothing on your calendar today.' })); return; }
     var ol = el('ol', { class: 'list' });
     events.forEach(function (e) {
@@ -358,6 +366,42 @@
     });
     box.appendChild(ol);
   }
+
+  /* ---------- My calendar by link (GD, 2026-12-19: "Build the calendar link") ----------
+     The link is kept on this phone only (T.MyCal, localStorage). Each time the Today screen opens, it goes to
+     /api/mycal in the body of the request, which reads that calendar once and keeps nothing. */
+  var myCal = null;   /* last answer: { events } or { failed, offline } */
+  function myLink() { return T.MyCal.load(store); }
+  function loadMyCal() {
+    var link = myLink();
+    if (!link || !allowed('calendar')) { myCal = null; return Promise.resolve(); }
+    return post('/api/mycal', { link: link, tz: TZ }).then(function (r) {
+      myCal = r && r.ok ? { events: r.events || [] } : { failed: true };
+    }).catch(function () { myCal = { failed: true, offline: true }; });
+  }
+  function renderMyCal() {
+    var has = !!myLink();
+    $('mycal-on').hidden = !has;
+    $('mycal-save').textContent = has ? 'Save the new link' : 'Save my calendar link';
+    $('mycal-link').value = '';
+  }
+  $('mycal-save').addEventListener('click', function () {
+    var link = T.MyCal.clean($('mycal-link').value), b = this;
+    if (!link) { note('That is not a calendar link. Copy the ICS link from Outlook, then paste it here.', true); $('mycal-link').focus(); return; }
+    b.disabled = true; b.textContent = 'Checking the link…';
+    post('/api/mycal', { link: link, tz: TZ }).then(function (r) {
+      b.disabled = false; renderMyCal();
+      if (!r || !r.ok) { note('That link did not work. Check that you copied the ICS link, then try again.', true); return; }
+      T.MyCal.save(store, link); myCal = { events: r.events || [] };
+      setup.allow.calendar = true; save(); lastRefresh = null;
+      show('today'); note('Saved. Your calendar shows on your Today screen.');
+    }).catch(function () { b.disabled = false; renderMyCal(); note('No connection right now. Nothing was saved.', true); });
+  });
+  $('mycal-link').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('mycal-save').click(); });
+  $('mycal-remove').addEventListener('click', function () {
+    T.MyCal.erase(store); myCal = null; lastRefresh = null; renderMyCal();
+    note('Removed from this phone. To turn the link off for good, choose Unpublish in Outlook.');
+  });
 
   /* ---------- Today: around town this week (only where the town shares its calendar) ---------- */
   var local = null;
@@ -417,7 +461,7 @@
      and the calendar check twice. A refresh already running, or done in the last minute for the same town and
      choices, is reused; the screen is simply drawn again. */
   var lastRefresh = null;
-  function refreshKey() { return [setup.townSet, setup.town.lat, setup.town.lon, setup.town.label, allowed('events')].join('|'); }
+  function refreshKey() { return [setup.townSet, setup.town.lat, setup.town.lon, setup.town.label, allowed('events'), allowed('calendar'), !!myLink()].join('|'); }
   function redraw() {
     if (current === 'today') renderToday();
     if (current === 'step3') renderConnect();
@@ -426,7 +470,7 @@
   function refresh() {
     var key = refreshKey();
     if (lastRefresh && lastRefresh.key === key && Date.now() - lastRefresh.at < 60e3) return lastRefresh.p.then(redraw);
-    var p = Promise.all([loadServer(), loadWeather(), loadLocal()]).then(redraw);
+    var p = Promise.all([loadServer(), loadWeather(), loadLocal(), loadMyCal()]).then(redraw);
     lastRefresh = { key: key, at: Date.now(), p: p };
     return p;
   }
@@ -923,6 +967,8 @@
       ul.appendChild(el('li', {}, [el('span', { class: 'who', text: acct.email ? 'Outlook: ' + acct.email : 'Outlook' })]));
     }
     $('ask-delete').hidden = !acct;
+    $('mycal-state').textContent = myLink() ? 'Your calendar link is saved on this phone.' : 'Not added. Paste your Outlook calendar link once, and today’s events show on your Today screen.';
+    $('mycal-open').textContent = myLink() ? 'Change or remove my calendar link' : 'Add my calendar by link';
     var own = B.customList(bodyMarks), ol = $('own-list'); ol.textContent = '';
     $('own-box').hidden = !own.length;
     own.forEach(function (x) {

@@ -407,6 +407,9 @@
     <ul id="accounts" class="accounts"></ul>
     <button type="button" class="btn danger" id="ask-delete" hidden>Disconnect and delete everything</button>
     <button type="button" class="btn s" id="signout" hidden>Sign out on this phone</button>
+    <h2>My calendar by link</h2>
+    <p class="small" id="mycal-state"></p>
+    <button type="button" class="btn p big" data-go="mycal" id="mycal-open">Add my calendar by link</button>
     <div id="own-box" hidden>
       <h2>Your own buttons</h2>
       <ul id="own-list" class="accounts"></ul>
@@ -431,6 +434,31 @@
     <button type="button" class="btn danger" id="ask-body-delete">Delete my body history</button>
     <button type="button" class="btn p big" data-go="today">Back to today</button>
     <p class="small dim">Questions? A real person replies within 24 hours: <a href="mailto:reachus@gputnammusic.com">reachus@gputnammusic.com</a></p>
+  </section>
+
+  <!-- ============ MY CALENDAR BY LINK (GD, 2026-12-19: "Build the calendar link") ============ -->
+  <section id="s-mycal" class="screen" hidden>
+    <h1 tabindex="-1">Add my calendar by link</h1>
+    <p class="lede">Paste the ICS link from your Outlook calendar. Today&rsquo;s events from it show on your Today screen.</p>
+    <div class="card calm" id="mycal-on" hidden>
+      <p class="good">Your calendar link is saved on this phone.</p>
+      <button type="button" class="btn danger big" id="mycal-remove">Remove my calendar link</button>
+    </div>
+    <label for="mycal-link" class="label">Your calendar link</label>
+    <input id="mycal-link" type="url" inputmode="url" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="2000" enterkeyhint="done">
+    <button type="button" class="btn p big" id="mycal-save">Save my calendar link</button>
+    <p class="fact" data-promise>Your link stays on this phone. To show your events, TruDaze passes it through our server, which keeps nothing and writes nothing down.</p>
+    <p class="small">Anyone who has this link can read your calendar. Keep it to yourself.</p>
+    <div class="card calm">
+      <p class="cardtitle">Where to get the link</p>
+      <ol class="steps">
+        <li>Open <b>outlook.office.com</b> and sign in.</li>
+        <li>Tap the gear (Settings), then <b>Calendar</b>, then <b>Shared calendars</b>.</li>
+        <li>Under <b>Publish a calendar</b>, pick <b>Calendar</b> and <b>Can view all details</b>, then <b>Publish</b>.</li>
+        <li>Tap the <b>ICS</b> link, copy it, and paste it here.</li>
+      </ol>
+    </div>
+    <button type="button" class="btn s" data-go="today">Back to my day</button>
   </section>
 
   <section id="s-confirm" class="screen" hidden>

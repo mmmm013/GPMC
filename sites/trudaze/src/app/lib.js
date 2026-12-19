@@ -234,6 +234,34 @@
     return setup.done ? 'today' : 'welcome';
   }
 
+  /* ---------- My calendar by link (GD, 2026-12-19: "Build the calendar link") ----------
+     The private ICS link Outlook gives when a calendar is published. Kept on this phone only (localStorage
+     "tdz-mycal"); removing it here takes it off the phone. */
+  var MYCAL_KEY = 'tdz-mycal';
+  /* The link as pasted, or '' when it is not a calendar link TruDaze can read (https, or webcal read as https). */
+  function cleanLink(raw) {
+    var s = String(raw == null ? '' : raw).trim().replace(/^webcals?:\/\//i, 'https://');
+    if (!s || s.length > 2000 || /\s/.test(s) || !/^https:\/\/[^\/?#]+\.[^\/?#]+/i.test(s)) return '';
+    return s;
+  }
+  function loadLink(store) { try { return cleanLink(store.getItem(MYCAL_KEY) || ''); } catch (e) { return ''; } }
+  function saveLink(store, link) { var s = cleanLink(link); if (!s) return false; try { store.setItem(MYCAL_KEY, s); return true; } catch (e) { return false; } }
+  function eraseLink(store) { try { store.removeItem(MYCAL_KEY); } catch (e) { /* ignore */ } }
+  /* Today's events from Outlook sign-in and from the calendar link, as one list: each once (same words, same start),
+     whole-day events first, then by time. */
+  function mergeEvents(a, b) {
+    var seen = {}, out = [];
+    (a || []).concat(b || []).forEach(function (e) {
+      if (!e || !e.title || !e.start) return;
+      var key = String(e.title).toLowerCase().replace(/\s+/g, ' ').trim() + '|' + (e.allDay ? 'day' + String(e.start).slice(0, 10) : new Date(e.start).getTime());
+      if (seen[key]) return;
+      seen[key] = true;
+      out.push(e);
+    });
+    return out.sort(function (x, y) { return (y.allDay ? 1 : 0) - (x.allDay ? 1 : 0) || String(x.start).localeCompare(String(y.start)); });
+  }
+  var MyCal = { KEY: MYCAL_KEY, clean: cleanLink, load: loadLink, save: saveLink, erase: eraseLink, merge: mergeEvents };
+
   /* ---------- Body: one day's marks, kept on this phone only (localStorage "tdz-body") ----------
      A day is the phone's own local date, so a new day starts at local midnight. Nothing here builds a
      request: the marks are read and written only through the store handed in. */
@@ -506,6 +534,6 @@
     townFromPlace: townFromPlace, townTries: townTries, preferState: preferState, townFromPosition: townFromPosition, townNear: townNear, deviceKind: deviceKind, isComputer: isComputer, distanceKm: distanceKm, nearNormal: nearNormal, AREAS: AREAS, areaFor: areaFor, notOver: notOver,
     readWeather: readWeather, dayName: dayName, blankSetup: blankSetup, loadSetup: loadSetup, saveSetup: saveSetup,
     setResume: setResume, takeResume: takeResume, progress: progress, firstScreen: firstScreen,
-    Body: Body
+    MyCal: MyCal, Body: Body
   };
 })(typeof self !== 'undefined' ? self : this);

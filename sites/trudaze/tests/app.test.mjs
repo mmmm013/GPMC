@@ -107,11 +107,11 @@ test('A2 the weather request carries only the town map position', () => {
 });
 
 test('A2 the app talks only to its own server and Open-Meteo', () => {
-  assert.equal([...APP_JS.matchAll(/\bfetch\(/g)].length, 2, 'one fetch for reading, one for the two buttons that change something');
+  assert.equal([...APP_JS.matchAll(/\bfetch\(/g)].length, 2, 'one fetch for reading, one for what is sent: the two buttons that change something, and the calendar link');
   const reads = [...APP_JS.matchAll(/getJson\(([^)]*?)(?:\)|\()/g)].map((m) => m[1].trim()).filter((a) => a && a !== 'url');
   for (const a of reads) assert.match(a, /^('\/api\/today\?tz='|'\/api\/local'|'\/app\/places\.json'|T\.forecastUrl|T\.geocodeUrl)/, a);
   const writes = [...APP_JS.matchAll(/post\('([^']+)'/g)].map((m) => m[1]);
-  assert.deepEqual([...new Set(writes)].sort(), ['/api/disconnect', '/api/signout']);
+  assert.deepEqual([...new Set(writes)].sort(), ['/api/disconnect', '/api/mycal', '/api/signout']);
   for (const f of APP_FILES) {
     const hosts = [...read(f).matchAll(/https:\/\/([a-z0-9.-]+)/g)].map((m) => m[1]);
     for (const h of hosts) assert.ok(['api.open-meteo.com', 'geocoding-api.open-meteo.com'].includes(h), `${f}: ${h}`);
@@ -974,4 +974,179 @@ test('Round 5: Body today is last on Today; medicines, monthly list, phone help,
   assert.equal(B.nthWeekday(2027, 0, 3, 3), 20, 'the third Wednesday of January 2027 is the 20th');
   assert.equal(B.nthWeekday(2027, 1, 3, 3), 17, 'the third Wednesday of February 2027 is the 17th');
   assert.match(APP_JS, /setItem\('tdz-local'/, 'town events are kept for no-signal days, with their time');
+});
+
+/* ---------------------------------------------------------------- my calendar by link (GD, 2026-12-19) */
+
+const MYCAL = await import('../api/_lib/mycal.js');
+const mycalHandler = (await import('../api/mycal.js')).default;
+/* A made-up calendar, written the way Outlook writes a published one (Windows zone names, a repeat, a moved and a
+   skipped date, a cancelled event). Nobody's real calendar. */
+const SAMPLE_ICS = [
+  'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:Microsoft Exchange Server 2010',
+  'BEGIN:VTIMEZONE', 'TZID:Central Standard Time', 'END:VTIMEZONE',
+  'BEGIN:VEVENT', 'UID:a1', 'SUMMARY:Doctor visit', 'LOCATION:Room 2 - Main Street Clinic', 'DTSTART;TZID=Central Standard Time:20261219T093000', 'END:VEVENT',
+  'BEGIN:VEVENT', 'UID:a1-copy', 'SUMMARY:Doctor  visit', 'DTSTART;TZID=Central Standard Time:20261219T093000', 'END:VEVENT',
+  'BEGIN:VEVENT', 'UID:a2', 'SUMMARY:Call with a friend', 'DTSTART:20261219T210000Z', 'END:VEVENT',
+  'BEGIN:VEVENT', 'UID:a3', 'SUMMARY:Holiday party', 'DTSTART;VALUE=DATE:20261219', 'END:VEVENT',
+  'BEGIN:VEVENT', 'UID:a4', 'SUMMARY:Tomorrow thing', 'DTSTART;TZID=Central Standard Time:20261220T150000', 'END:VEVENT',
+  'BEGIN:VEVENT', 'UID:a5', 'SUMMARY:Saturday walk', 'DTSTART;TZID=Central Standard Time:20260905T080000', 'RRULE:FREQ=WEEKLY;BYDAY=SA', 'END:VEVENT',
+  'BEGIN:VEVENT', 'UID:a6', 'SUMMARY:Skipped class', 'DTSTART;TZID=Central Standard Time:20261107T100000', 'RRULE:FREQ=WEEKLY;BYDAY=SA', 'EXDATE;TZID=Central Standard Time:20261219T100000', 'END:VEVENT',
+  'BEGIN:VEVENT', 'UID:a7', 'SUMMARY:Cancelled lunch', 'STATUS:CANCELLED', 'DTSTART;TZID=Central Standard Time:20261219T120000', 'END:VEVENT',
+  'BEGIN:VEVENT', 'UID:a8', 'SUMMARY:Team check-in', 'DTSTART;TZID=Central Standard Time:20261205T110000', 'RRULE:FREQ=WEEKLY;BYDAY=SA', 'END:VEVENT',
+  'BEGIN:VEVENT', 'UID:a8', 'SUMMARY:Team check-in', 'RECURRENCE-ID;TZID=Central Standard Time:20261219T110000', 'DTSTART;TZID=Central Standard Time:20261219T130000', 'END:VEVENT',
+  'BEGIN:VEVENT', 'UID:a9', 'SUMMARY:West coast call', 'DTSTART;TZID=Pacific Standard Time:20261219T090000', 'END:VEVENT',
+  'BEGIN:VEVENT', 'UID:a10', 'SUMMARY:Yesterday late', 'DTSTART;TZID=Central Standard Time:20261218T230000', 'END:VEVENT',
+  'BEGIN:VEVENT', 'UID:a11', 'SUMMARY:Floating coffee', 'DTSTART:20261219T070000', 'END:VEVENT',
+  'BEGIN:VEVENT', 'UID:a12', 'SUMMARY:Lunch\\, then errands', 'DTSTART;TZID=America/Chicago:20261219T120000', 'END:VEVENT',
+  'END:VCALENDAR',
+].join('\r\n');
+const SAT_NOON = new Date('2026-12-19T18:00:00Z'); /* Saturday, noon in Chicago */
+
+test('A14 the calendar link is kept on the phone, and the server keeps and logs nothing', async () => {
+  // On the phone: kept under its own key, read back, removed with one tap.
+  const s = memStore();
+  assert.equal(T.MyCal.save(s, '  webcal://outlook.office365.com/owa/calendar/x/y/calendar.ics '), true);
+  assert.equal(s.getItem('tdz-mycal'), 'https://outlook.office365.com/owa/calendar/x/y/calendar.ics');
+  assert.equal(T.MyCal.load(s), 'https://outlook.office365.com/owa/calendar/x/y/calendar.ics');
+  T.MyCal.erase(s);
+  assert.equal(s.getItem('tdz-mycal'), null);
+  assert.equal(T.MyCal.save(s, 'not a link'), false);
+  assert.equal(T.MyCal.save(s, 'http://plain.example/cal.ics'), false, 'https only');
+  // The phone sends the link in the body of a POST, never in an address, and only to our own /api/mycal.
+  assert.match(APP_JS, /post\('\/api\/mycal', \{ link: link, tz: TZ \}\)/);
+  assert.doesNotMatch(APP_JS, /getJson\([^)]*mycal|mycal\?|href[^;]*myLink/);
+  // The server code: no console, no database, no kept copy, no cookie or session.
+  for (const f of ['../api/mycal.js', '../api/_lib/mycal.js']) {
+    const src = read(f);
+    assert.doesNotMatch(src, /console\.|rest\/v1|supabase|store\.js|session\.js|cookies\(|new Map|localEvents|setItem|writeFile|appendFile/, f);
+  }
+  assert.deepEqual([...read('../api/_lib/mycal.js').matchAll(/from '([^']+)'/g)].map((m) => m[1]), ['./local.js', './triage.js']);
+  assert.deepEqual([...read('../api/mycal.js').matchAll(/from '([^']+)'/g)].map((m) => m[1]), ['./_lib/mycal.js', './_lib/http.js']);
+  // Run it: it fetches the calendar each time (no kept copy), answers events, says nothing in the logs, and the
+  // answer is never kept by a browser or our host.
+  const asked = [];
+  const said = [];
+  const quiet = {};
+  for (const k of ['log', 'error', 'warn', 'info', 'debug']) { quiet[k] = console[k]; console[k] = (...a) => said.push(a); }
+  try {
+    await withFetch(async (url) => { asked.push(String(url)); return { ok: true, headers: { get: () => null }, text: async () => SAMPLE_ICS }; }, async () => {
+      for (let i = 0; i < 2; i++) {
+        const res = fakeRes();
+        await mycalHandler({ method: 'POST', headers: { host: 'trudaze.com', 'x-trudaze': '1', origin: 'https://trudaze.com', cookie: 'tdz=x' }, body: { link: 'https://calendar.example/secret-123/calendar.ics', tz: 'America/Chicago' } }, res);
+        assert.equal(res.statusCode, 200);
+        assert.equal(res.headers['cache-control'], 'no-store');
+        const j = JSON.parse(res.body);
+        assert.equal(j.ok, true);
+        assert.ok(Array.isArray(j.events));
+        assert.doesNotMatch(res.body, /secret-123/, 'the link is not sent back');
+      }
+      // A request from another site, or one without our header, reads nothing.
+      const bad = fakeRes();
+      await mycalHandler({ method: 'POST', headers: { host: 'trudaze.com', 'x-trudaze': '1', origin: 'https://evil.example' }, body: { link: 'https://calendar.example/c.ics' } }, bad);
+      assert.equal(bad.statusCode, 403);
+      const get = fakeRes();
+      await mycalHandler({ method: 'GET', url: '/api/mycal?link=https://calendar.example/c.ics', headers: { host: 'trudaze.com', 'x-trudaze': '1' } }, get);
+      assert.equal(get.statusCode, 403);
+      // A link that is not a calendar, or not a link TruDaze reads, says so and keeps nothing.
+      const notCal = fakeRes();
+      await withFetch(async () => ({ ok: true, headers: { get: () => null }, text: async () => '<!doctype html><p>Sign in</p>' }), () =>
+        mycalHandler({ method: 'POST', headers: { host: 'trudaze.com', 'x-trudaze': '1' }, body: { link: 'https://calendar.example/page' } }, notCal));
+      assert.equal(JSON.parse(notCal.body).ok, false);
+      for (const link of ['http://calendar.example/c.ics', 'https://127.0.0.1/c.ics', 'https://localhost/c.ics', 'https://intranet/c.ics', 'https://user:pw@calendar.example/c.ics', '']) {
+        const r = fakeRes();
+        await mycalHandler({ method: 'POST', headers: { host: 'trudaze.com', 'x-trudaze': '1' }, body: { link } }, r);
+        assert.equal(JSON.parse(r.body).ok, false, link);
+      }
+    });
+  } finally { for (const k of Object.keys(quiet)) console[k] = quiet[k]; }
+  assert.deepEqual(asked, ['https://calendar.example/secret-123/calendar.ics', 'https://calendar.example/secret-123/calendar.ics'], 'read each time, never kept; nothing else fetched');
+  assert.deepEqual(said, [], 'nothing written to the logs');
+  // The link reaches /api/mycal only in the body, so our host's request records (the address) never hold it.
+  assert.doesNotMatch(read('../api/mycal.js'), /query\(req\)/);
+  // The answer is never kept on our host's servers: /api/mycal is under the no-store rule, unlike /api/local.
+  const v = JSON.parse(read('../vercel.json'));
+  const rule = v.headers.find((h) => h.source === '/api/((?!local$).*)');
+  assert.ok(rule && new RegExp('^' + rule.source.replace('(.*)', '.*') + '$').test('/api/mycal'));
+  assert.ok(rule.headers.some((h) => h.key === 'Cache-Control' && h.value === 'no-store'));
+});
+
+test('A14 the calendar link is read the way town calendars are: today only, in his time zone, each once', async () => {
+  const t = MYCAL.todaysFromIcs(SAMPLE_ICS, 'America/Chicago', SAT_NOON);
+  assert.deepEqual(t.map((e) => [e.time, e.title]), [
+    ['All day', 'Holiday party'],
+    ['7:00 AM', 'Floating coffee'],
+    ['8:00 AM', 'Saturday walk'],
+    ['9:30 AM', 'Doctor visit'],
+    ['11:00 AM', 'West coast call'],
+    ['12:00 PM', 'Lunch, then errands'],
+    ['1:00 PM', 'Team check-in'],
+    ['3:00 PM', 'Call with a friend'],
+  ]);
+  assert.equal(t.find((e) => e.title === 'Doctor visit').where, 'Room 2 - Main Street Clinic', 'the place as the calendar has it');
+  // The same calendar for someone in New York: Chicago's 9:30 is 10:30 there; a time with no zone is their own.
+  const ny = MYCAL.todaysFromIcs(SAMPLE_ICS, 'America/New_York', SAT_NOON);
+  assert.equal(ny.find((e) => e.title === 'Doctor visit').time, '10:30 AM');
+  assert.equal(ny.find((e) => e.title === 'Floating coffee').time, '7:00 AM');
+  // Reads only a calendar: a web page, a failed answer or a huge file is refused, never shown.
+  const ok = (text) => async () => ({ ok: true, headers: { get: () => null }, text: async () => text });
+  assert.equal((await MYCAL.readMyCalendar('https://calendar.example/c.ics', 'America/Chicago', { fetcher: ok(SAMPLE_ICS), now: SAT_NOON })).length, 8);
+  await assert.rejects(MYCAL.readMyCalendar('https://calendar.example/c.ics', 'America/Chicago', { fetcher: ok('<html>Sign in</html>') }));
+  await assert.rejects(MYCAL.readMyCalendar('https://calendar.example/c.ics', 'America/Chicago', { fetcher: async () => ({ ok: false }) }));
+  await assert.rejects(MYCAL.readMyCalendar('https://calendar.example/c.ics', 'America/Chicago', { fetcher: async () => ({ ok: true, headers: { get: () => String(MYCAL.MAX_BYTES + 1) }, text: async () => SAMPLE_ICS }) }));
+  // The link rules on the server match the phone's.
+  assert.equal(MYCAL.linkFrom('webcal://outlook.office365.com/owa/calendar/a/b/calendar.ics'), 'https://outlook.office365.com/owa/calendar/a/b/calendar.ics');
+  for (const bad of ['http://a.example/c.ics', 'https://10.0.0.1/c.ics', 'https://[::1]/c.ics', 'https://localhost/c', 'https://box.local/c', 'ftp://a.example/c', 'https://a.example/c d']) assert.equal(MYCAL.linkFrom(bad), '', bad);
+  assert.equal(MYCAL.zoneFor('Central Standard Time', 'UTC'), 'America/Chicago');
+  assert.equal(MYCAL.zoneFor('Mars Standard Time', 'America/Denver'), 'America/Denver', 'an unknown zone is read as the phone\'s own');
+  // With Outlook sign-in and the link both on: one list, each event once.
+  const merged = T.MyCal.merge([{ title: 'Doctor visit', start: t[3].start, allDay: false, time: '9:30 AM' }], t);
+  assert.equal(merged.filter((e) => e.title === 'Doctor visit').length, 1);
+  assert.equal(merged.length, 8);
+  assert.equal(merged[0].title, 'Holiday party');
+  // The town calendars are read exactly as before (the shared reader only gained fields and a zone option).
+  assert.equal(LOCAL.occurrences.length, 3, 'the zone is optional; towns pass none and stay Chicago');
+});
+
+test('the calendar link screen: plain words, big buttons, a way to remove it, and a way back', () => {
+  const sec = APP_HTML.match(/<section id="s-mycal"[\s\S]*?<\/section>/)[0];
+  assert.match(sec, /<h1 tabindex="-1">Add my calendar by link<\/h1>/);
+  assert.match(sec, /<input id="mycal-link" type="url"/);
+  assert.match(sec, /class="btn p big" id="mycal-save">Save my calendar link</);
+  assert.match(sec, /class="btn danger big" id="mycal-remove">Remove my calendar link</);
+  assert.match(sec, /data-go="today">Back to my day</);
+  assert.match(sec, /Anyone who has this link can read your calendar\. Keep it to yourself\./);
+  assert.match(sec, /Publish a calendar/);
+  // Reached from Settings and from the calendar card on the Today screen.
+  const settings = APP_HTML.match(/<section id="s-settings"[\s\S]*?<\/section>/)[0];
+  assert.match(settings, /data-go="mycal" id="mycal-open">Add my calendar by link</);
+  assert.match(APP_JS, /'data-go': 'mycal', text: 'Add my calendar by link'/);
+  // Saving checks the link first; nothing is kept when it does not work.
+  const save = APP_JS.slice(APP_JS.indexOf("$('mycal-save').addEventListener"), APP_JS.indexOf("$('mycal-remove').addEventListener"));
+  assert.ok(save.indexOf("post('/api/mycal'") < save.indexOf('T.MyCal.save(store, link)'), 'checked before it is kept');
+  assert.match(save, /if \(!r \|\| !r\.ok\) \{ note\('That link did not work\./);
+  // Help: the steps, the same promise words, and a way to remove it.
+  const help = read('../src/help/index.html');
+  assert.match(help, /<a href="#calendar-link">Add your Outlook calendar by link<\/a>/);
+  const topic = help.slice(help.indexOf('<section id="calendar-link">'));
+  assert.match(topic, /Your link stays on this phone\. To show your events, TruDaze passes it through our server, which keeps nothing and writes nothing down\./);
+  assert.match(topic, /Remove my calendar link/);
+  assert.match(topic, /Unpublish/);
+  const safety = help.slice(help.indexOf('<section id="safety">'), help.indexOf('<section id="private">'));
+  assert.match(safety, /Your calendar by link<\/b>, if you add one: your link stays on this phone\./);
+});
+
+test('the help page has a Back button at the top and at the bottom', () => {
+  const help = read('../src/help/index.html');
+  const top = help.indexOf('id="back-top"'), bottom = help.indexOf('id="back-bottom"');
+  assert.ok(top > 0 && top < help.indexOf('<h1>'), 'Back is first on the page');
+  assert.ok(bottom > help.lastIndexOf('</section>'), 'and last');
+  assert.match(help, /\.wayback\{position:sticky;top:0/, 'the top one stays on screen while reading');
+  assert.match(help, /<a href="\/" data-back id="back-top">&larr; Back<\/a>/);
+  assert.match(help, /href="\/" data-back id="back-bottom">&larr; Back to TruDaze<\/a>/);
+  assert.match(help, /<script src="\/help\/back\.js" defer><\/script>/);
+  const js = read('../src/help/back.js');
+  assert.match(js, /ref\.origin === location\.origin && history\.length > 1\) \{ e\.preventDefault\(\); history\.back\(\); \}/);
+  assert.doesNotMatch(js, /fetch\(|XMLHttpRequest|sendBeacon/);
+  assert.match(help, /<nav class="toc" aria-label="Help topics" id="topics">/, 'Back to topics has somewhere to go');
 });
