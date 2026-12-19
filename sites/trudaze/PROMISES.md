@@ -76,6 +76,19 @@ A13. "If you left your email for our early list, we keep it only to tell you whe
 
 A13 was added by GD, 2026-12-18: "Yes, add that privacy pop-up too." It stands right after A12, in the pop-up and on the help page, and nothing else in the words changed.
 
+### My calendar by link
+
+GD, 2026-12-19: "Build the calendar link." · "I want mine connected for sure today." A person pastes the private ICS link Outlook gives when a calendar is published (Settings, then Add my calendar by link). Outlook's links cannot be read by a web page directly, so the phone hands the link to our server (`/api/mycal`, in the body of the request, never in the address), which reads that calendar once, the same way TruDaze reads a town's calendar, and answers today's events. The same words are on the help page, topic 5 and topic 10. This is consistent with A9 to A11: the link is something he tells TruDaze and it is kept on his phone; our server is only the road.
+
+A14. "Your link stays on this phone. To show your events, TruDaze passes it through our server, which keeps nothing and writes nothing down." — proof: tests/app.test.mjs › A14 the calendar link is kept on the phone, and the server keeps and logs nothing; tests/app.test.mjs › A14 the calendar link is read the way town calendars are: today only, in his time zone, each once; tests/body-browser.test.mjs › A14 on an iPhone, the calendar link is saved on the phone, shows the events for today, and can be removed
+
+What these tests cannot prove, for the calendar link:
+
+- **The road leaves ordinary traces outside TruDaze's own code.** Our host (Vercel) records each request to `/api/mycal` for a short time (the address it came from, the time, the page), never the body, so never the link. The calendar's own host (Microsoft) sees our server ask for that calendar, as it would for anyone who has the link.
+- **Whoever runs the server could change its code to keep the link.** The tests prove the code that is here keeps and logs nothing (no console, no database, no cache); that a later change does not is trust in whoever holds the server, as for the Outlook key above.
+- **Anyone who has the link can read the calendar.** That is how Outlook's published links work. The screen says so ("Keep it to yourself"). Removing it in TruDaze takes it off the phone; only Unpublish in Outlook turns the link itself off.
+- **Repeats follow the plain rules a town calendar uses** (daily, weekly on given days, monthly on a day or an nth weekday). A repeat with a rule beyond that shows only on its first date, never a guessed one. An event spanning several days shows on its first day.
+
 The words themselves, and where they show: tests/app.test.mjs › the privacy words: word for word, on Today, in Settings, once at You are set, and on the help page.
 
 What these tests cannot prove, for the privacy words:

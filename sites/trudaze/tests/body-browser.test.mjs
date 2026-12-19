@@ -173,3 +173,101 @@ test('A9 in a real browser, setup and the privacy words send nothing that was ty
     server.kill();
   }
 });
+
+/* GD, 2026-12-19: "Build the calendar link." On an emulated iPhone: Settings, Add my calendar by link, paste, Save;
+   today's events show on the Today screen; the link is kept on the phone only and travels only in the body of the
+   request to our own /api/mycal; Remove takes it off the phone. Our /api/mycal runs for real, in this process, with a
+   made-up calendar standing in for the calendar's own host, so nothing leaves this machine. */
+const mycalHandler = (await import('../api/mycal.js')).default;
+function sampleIcsForToday(tz) {
+  const ymd = (t) => new Date(t).toLocaleDateString('en-CA', { timeZone: tz }).replace(/-/g, '');
+  const today = ymd(Date.now()), tomorrow = ymd(Date.now() + 864e5);
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0',
+    'BEGIN:VEVENT', 'UID:s1', 'SUMMARY:Sample morning walk', 'LOCATION:Sample Park', `DTSTART;TZID=Central Standard Time:${today}T090000`, 'END:VEVENT',
+    'BEGIN:VEVENT', 'UID:s2', 'SUMMARY:Sample all-day', `DTSTART;VALUE=DATE:${today}`, 'END:VEVENT',
+    'BEGIN:VEVENT', 'UID:s3', 'SUMMARY:Sample tomorrow', `DTSTART;TZID=Central Standard Time:${tomorrow}T090000`, 'END:VEVENT',
+    'END:VCALENDAR'].join('\r\n');
+}
+
+test('A14 on an iPhone, the calendar link is saved on the phone, shows the events for today, and can be removed', { skip, timeout: 60000 }, async () => {
+  const chromium = pw.chromium || pw.default.chromium;
+  const devices = pw.devices || pw.default.devices;
+  const port = 4400 + Math.floor(Math.random() * 500);
+  const cwd = fileURLToPath(new URL('..', import.meta.url));
+  const server = spawn(process.execPath, ['dev/app-server.mjs'], { cwd, env: { ...process.env, PORT: String(port), TRUDAZE_INSECURE_COOKIES: '1', TRUDAZE_SECRET: 'local-test-secret-not-for-production-0123456789' }, stdio: ['ignore', 'pipe', 'inherit'] });
+  await new Promise((ok) => server.stdout.once('data', ok));
+  const browser = await chromium.launch();
+  const LINK = 'https://calendar.example/owa/calendar/sample-zq77/calendar.ics';
+  const realFetch = globalThis.fetch;
+  const calendarAsked = [];
+  globalThis.fetch = async (url) => { calendarAsked.push(String(url)); return { ok: true, headers: { get: () => null }, text: async () => sampleIcsForToday('America/Chicago') }; };
+  try {
+    const ctx = await browser.newContext({ ...devices['iPhone 15'], timezoneId: 'America/Chicago' });
+    const page = await ctx.newPage();
+    const reqs = [];
+    const errors = [];
+    page.on('request', (r) => reqs.push({ url: r.url(), body: r.postData() || '', headers: JSON.stringify(r.headers()) }));
+    page.on('pageerror', (e) => errors.push(e.message));
+    await ctx.route((u) => !u.href.startsWith(`http://localhost:${port}/`), (r) => r.fulfill({ contentType: 'application/json', body: JSON.stringify(/open-meteo/.test(r.request().url()) ? WEATHER : {}) }));
+    await ctx.route(`http://localhost:${port}/api/mycal`, async (r) => {
+      const q = r.request();
+      const res = { statusCode: 200, headers: {}, body: '', setHeader(k, v) { this.headers[k.toLowerCase()] = v; }, end(b) { this.body = b || ''; } };
+      await mycalHandler({ method: q.method(), url: new URL(q.url()).pathname, headers: { ...q.headers(), host: `localhost:${port}` }, body: JSON.parse(q.postData() || '{}') }, res);
+      await r.fulfill({ status: res.statusCode, headers: res.headers, body: res.body });
+    });
+    await page.addInitScript(() => { if (!localStorage.getItem('tdz-setup')) localStorage.setItem('tdz-setup', JSON.stringify({ name: 'Test', town: { label: 'Normal, Illinois', lat: 40.5142, lon: -88.9906 }, done: true })); });
+    const cdp = await ctx.newCDPSession(page);
+    await cdp.send('WebAuthn.enable');
+    await cdp.send('WebAuthn.addVirtualAuthenticator', { options: { protocol: 'ctap2', transport: 'internal', hasResidentKey: true, hasUserVerification: true, isUserVerified: true } });
+    await page.goto(`http://localhost:${port}/app/`);
+    await page.click('#must-lock');
+    await page.click('#s-today [data-go="settings"]');
+    assert.match(await page.textContent('#mycal-state'), /Not added/);
+    await page.click('#mycal-open');
+    assert.equal(await page.isVisible('#mycal-on'), false);
+    /* Something that is not a link: said plainly, nothing kept. */
+    await page.fill('#mycal-link', 'hello');
+    await page.click('#mycal-save');
+    assert.match(await page.textContent('#note'), /That is not a calendar link\./);
+    assert.equal(await page.evaluate(() => localStorage.getItem('tdz-mycal')), null);
+    /* The real link: checked, kept on the phone, and today's events are on the Today screen. */
+    await page.fill('#mycal-link', LINK);
+    await page.click('#mycal-save');
+    await page.waitForSelector('#s-today:not([hidden])');
+    assert.match(await page.textContent('#note'), /Saved\. Your calendar shows on your Today screen\./);
+    const cal = await page.textContent('#cal');
+    assert.match(cal, /All daySample all-day/);
+    assert.match(cal, /9:00 AMSample morning walkSample Park/);
+    assert.doesNotMatch(cal, /Sample tomorrow/, 'today only');
+    assert.equal(await page.evaluate(() => localStorage.getItem('tdz-mycal')), LINK);
+    assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('tdz-setup')).allow.calendar), true, 'adding the link turns the calendar on');
+    /* Opened again later: read again (nothing kept on our side), shown again. */
+    await page.reload();
+    await page.click('#unlock');
+    await page.waitForFunction(() => /Sample morning walk/.test(document.getElementById('cal').textContent));
+    /* Remove: off the phone, and the calendar card offers the link again. */
+    await page.click('#s-today [data-go="settings"]');
+    assert.match(await page.textContent('#mycal-state'), /saved on this phone/);
+    await page.click('#mycal-open');
+    assert.equal(await page.isVisible('#mycal-on'), true);
+    await page.click('#mycal-remove');
+    assert.match(await page.textContent('#note'), /Removed from this phone\. To turn the link off for good, choose Unpublish in Outlook\./);
+    assert.equal(await page.evaluate(() => localStorage.getItem('tdz-mycal')), null);
+    await page.click('#s-mycal >> text=Back to my day');
+    assert.match(await page.textContent('#cal'), /Add my calendar by link/);
+    assert.doesNotMatch(await page.textContent('#cal'), /Sample morning walk/);
+    assert.deepEqual(errors, []);
+    /* Where the link went: only in the body of a POST to our own /api/mycal, never in an address, never elsewhere. */
+    const carrying = reqs.filter((r) => (decodeURIComponent(r.url) + r.body + r.headers).includes('sample-zq77'));
+    assert.ok(carrying.length >= 2, 'checked once on Save, read again on opening');
+    for (const r of carrying) {
+      assert.equal(r.url, `http://localhost:${port}/api/mycal`);
+      assert.equal(JSON.parse(r.body).link, LINK);
+    }
+    assert.ok(calendarAsked.length >= 2 && calendarAsked.every((u) => u === LINK), 'our server asked only the calendar itself');
+  } finally {
+    globalThis.fetch = realFetch;
+    await browser.close();
+    server.kill();
+  }
+});

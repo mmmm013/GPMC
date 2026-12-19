@@ -47,11 +47,12 @@ export function parseIcs(text) {
     const p = Object.fromEntries(params.map((x) => x.split('=')));
     if (name === 'UID') ev.uid = value;
     else if (name === 'SUMMARY') ev.title = unescape(value);
-    else if (name === 'LOCATION') ev.where = cleanPlace(unescape(value));
+    else if (name === 'LOCATION') { ev.where = cleanPlace(unescape(value)); ev.place = unescape(value).slice(0, 120); }
+    else if (name === 'STATUS') ev.status = value;
     else if (name === 'RRULE') { ev.repeats = true; ev.rule = value; }
     else if (name === 'EXDATE') ev.except = (ev.except || []).concat(value.split(',').map((v) => v.slice(0, 8)));
     else if (name === 'RECURRENCE-ID') ev.replaces = value.slice(0, 8);
-    else if (name === 'DTSTART') Object.assign(ev, readDate(value, p));
+    else if (name === 'DTSTART') { Object.assign(ev, readDate(value, p)); ev.tzid = (p.TZID || '').replace(/^"|"$/g, ''); ev.utc = /Z$/.test(value); }
     else if (name === 'DESCRIPTION') { const m = unescape(value).match(/https:\/\/www\.normalil\.gov\/calendar\.aspx\?EID=\d+/); if (m) ev.link = m[0]; }
   }
   return out.filter((e) => e.title && e.start);
@@ -87,9 +88,12 @@ function chicagoWall(t) {
 }
 
 /* A wall-clock time in Chicago, as a real instant (handles daylight saving). */
-export function chicagoToUtc(y, mo, d, h, mi) {
+export function chicagoToUtc(y, mo, d, h, mi) { return zonedToUtc(y, mo, d, h, mi, TZ); }
+
+/* The same, for any time zone (a person's own calendar by link can be in another zone; api/_lib/mycal.js). */
+export function zonedToUtc(y, mo, d, h, mi, tz) {
   const guess = new Date(Date.UTC(y, mo - 1, d, h, mi));
-  const shown = new Date(guess.toLocaleString('en-US', { timeZone: TZ }));
+  const shown = new Date(guess.toLocaleString('en-US', { timeZone: tz }));
   const asUtc = new Date(guess.toLocaleString('en-US', { timeZone: 'UTC' }));
   return new Date(guess.getTime() + (asUtc - shown));
 }
@@ -100,8 +104,9 @@ const ymd = (t) => t.toISOString().slice(0, 10).replace(/-/g, '');
 /* The real dates of a repeating event, between `from` and `to` (instants). Only the plain
    rules a town calendar uses are followed (daily, weekly on given days, monthly on a day or
    an nth weekday, with INTERVAL, COUNT, UNTIL and skipped dates). Any rule with more than
-   that gives only its first date, which the feed states outright: never a guessed date. */
-export function occurrences(e, from, to) {
+   that gives only its first date, which the feed states outright: never a guessed date.
+   `tz` is the zone the event's own wall-clock time is in (a town's feed: Chicago). */
+export function occurrences(e, from, to, tz = TZ) {
   if (!e.rule || !e.wall) return [e];
   const r = Object.fromEntries(e.rule.split(';').map((x) => x.split('=')));
   const known = new Set(['FREQ', 'INTERVAL', 'COUNT', 'UNTIL', 'BYDAY', 'WKST']);
@@ -133,10 +138,12 @@ export function occurrences(e, from, to) {
       }
     }
     if (!hit) continue;
+    /* Long before the window: only counted (COUNT), never shown, so its exact time is not worked out. */
+    if (day.getTime() + 3 * 864e5 < from) { if (untilDay && ymd(day) > untilDay) break; n += 1; if (n > count) break; continue; }
     const key = ymd(day);
     if (untilDay && !until && key > untilDay) break;
     const start = e.allDay ? `${day.toISOString().slice(0, 10)}T12:00:00.000Z`
-      : chicagoToUtc(day.getUTCFullYear(), day.getUTCMonth() + 1, day.getUTCDate(), e.wall.h, e.wall.mi).toISOString();
+      : zonedToUtc(day.getUTCFullYear(), day.getUTCMonth() + 1, day.getUTCDate(), e.wall.h, e.wall.mi, tz).toISOString();
     if (until && start > until) break;
     n += 1;
     if (n > count) break;

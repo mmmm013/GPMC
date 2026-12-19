@@ -40,10 +40,17 @@ nav.toc a{display:inline-block;padding:4px 0}
 .top{display:inline-block;margin-top:12px;font-size:16px}
 .pv-words p{margin:0 0 12px}.pv-h{font-size:22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+/* A way back, always (GD, 2026-12-15: "When you go into the help page, there's no way to get back."). Opened from the
+   home-screen icon there is no browser Back, so the page carries its own: one that stays at the top while reading,
+   and one at the bottom, like the other sites' help pages. */
+.wayback{position:sticky;top:0;z-index:10;margin:0 -16px;padding:10px 16px;background:var(--bg)}
+.wayback a{display:inline-flex;align-items:center;min-height:56px;padding:0 22px;border-radius:999px;background:var(--accent);color:var(--accent-fg);font:900 20px Inter,system-ui,sans-serif;text-decoration:none}
+.wayback-end{margin-top:40px}
 </style>
 </head>
 <body>
 <div class="wrap">
+<div class="wayback"><a href="/" data-back id="back-top">&larr; Back</a></div>
 <header>
   <a class="brand" href="/">TruDaze</a>
   <h1>Help</h1>
@@ -61,6 +68,7 @@ nav.toc a{display:inline-block;padding:4px 0}
     <li><a href="#gift">Give a year of TruDaze</a></li>
     <li><a href="#unhappy">Not happy? Tell us</a></li>
     <li><a href="#contact">Reach a real person</a></li>
+    <li><a href="#calendar-link">Add your Outlook calendar by link</a></li>
   </ol>
 </nav>
 
@@ -135,6 +143,7 @@ nav.toc a{display:inline-block;padding:4px 0}
   <ul>
     <li><b>Adding the icon asks for no permissions.</b> The app asks for your location only if you tap <b>Use where I am</b>, and only to find your weather. Never contacts, photos or microphone.</li>
     <li><b>Your body marks stay on your phone</b> and are never sent anywhere. Removing the icon deletes them, so save a copy first.</li>
+    <li><b>Your calendar by link</b>, if you add one: your link stays on this phone. To show your events, TruDaze passes it through our server, which keeps nothing and writes nothing down.</li>
     <li><b>Always a secure connection</b> (the padlock).</li>
     <li><b>We never sell or share</b> your email, or your friends&rsquo; emails.</li>
     <li><b>We are ad-free</b> and independent: not owned by any company or agency.</li>
@@ -181,7 +190,29 @@ nav.toc a{display:inline-block;padding:4px 0}
   <p class="note">TruDaze is made by G Putnam Music, LLC, Normal, Illinois.</p>
   <a class="top" href="#topics">Back to topics</a>
 </section>
+
+<section id="calendar-link">
+  <h2>10. Add your Outlook calendar by link</h2>
+  <p class="short">Paste your Outlook calendar&rsquo;s link into TruDaze once. Today&rsquo;s events from it show on your Today screen.</p>
+  <ol class="steps">
+    <li>Open <b>outlook.office.com</b> and sign in.</li>
+    <li>Tap the gear (Settings), then <b>Calendar</b>, then <b>Shared calendars</b>.</li>
+    <li>Under <b>Publish a calendar</b>, pick <b>Calendar</b> and <b>Can view all details</b>, then <b>Publish</b>.</li>
+    <li>Tap the <b>ICS</b> link and copy it.</li>
+    <li>Open TruDaze. Tap <b>Settings</b>, then <b>Add my calendar by link</b>. Paste it, then tap <b>Save my calendar link</b>.</li>
+  </ol>
+  <ul>
+    <li>Your link stays on this phone. To show your events, TruDaze passes it through our server, which keeps nothing and writes nothing down.</li>
+    <li>Anyone who has this link can read your calendar. Keep it to yourself.</li>
+    <li>To remove it: <b>Settings</b>, then <b>Change or remove my calendar link</b>, then <b>Remove my calendar link</b>. To turn the link off for good, choose <b>Unpublish</b> in the same Outlook screen.</li>
+    <li>No <b>Publish a calendar</b> in Outlook? Then your Microsoft 365 provider has switched it off, and this way will not work.</li>
+  </ul>
+  <a class="top" href="#topics">Back to topics</a>
+</section>
+
+<div class="wayback-end"><a class="btn s" href="/" data-back id="back-bottom">&larr; Back to TruDaze</a></div>
 </div>
 <script src="/install.js" defer></script>
+<script src="/help/back.js" defer></script>
 </body>
 </html>

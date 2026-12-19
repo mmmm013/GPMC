@@ -103,22 +103,23 @@ test('review 6: "Use where I am" shows the town\'s name, found on the phone', ()
 
 test('review 7: the Today screen asks for the weather and the calendar check once per open', async () => {
   const src = APP_JS.slice(APP_JS.indexOf('var lastRefresh = null;'), APP_JS.indexOf('  /* ---------- Body:'));
-  const calls = { server: 0, weather: 0, local: 0, drawn: 0 };
+  const calls = { server: 0, weather: 0, local: 0, mycal: 0, drawn: 0 };
   const env = {
     setup: { townSet: true, town: { label: 'Normal, Illinois', lat: 40.51, lon: -88.99 } },
     allowed: () => true,
     loadServer: async () => { calls.server++; }, loadWeather: async () => { calls.weather++; }, loadLocal: async () => { calls.local++; },
+    loadMyCal: async () => { calls.mycal++; }, myLink: () => 'https://calendar.example/cal.ics',
     renderToday: () => { calls.drawn++; }, renderConnect: () => {}, renderSettings: () => {},
   };
   const make = new Function(...Object.keys(env), `var current = 'today'; ${src}; return refresh;`);
   const refresh = make(...Object.values(env));
   await Promise.all([refresh(), refresh()]); // opening, then unlocking straight away
   await refresh();
-  assert.deepEqual([calls.server, calls.weather, calls.local], [1, 1, 1], 'one fetch of each');
+  assert.deepEqual([calls.server, calls.weather, calls.local, calls.mycal], [1, 1, 1, 1], 'one fetch of each');
   assert.equal(calls.drawn, 3, 'the screen is drawn each time');
   env.setup.town = { label: 'Fairbury, Illinois', lat: 40.75, lon: -88.51 };
   await refresh();
-  assert.deepEqual([calls.server, calls.weather, calls.local], [2, 2, 2], 'a new town asks again');
+  assert.deepEqual([calls.server, calls.weather, calls.local, calls.mycal], [2, 2, 2, 2], 'a new town asks again');
   assert.match(APP_JS, /if \(!setup\.townSet\) return Promise\.resolve\(\);/, 'no weather is asked for before a town is picked');
 });
 
