@@ -70,7 +70,8 @@
     if (name === 'bills') renderBills();
     if (name === 'phonehelp') renderHelp();
     if (name === 'share') $('share-words').textContent = SHARE_WORDS;
-    if (name !== 'lock' && name !== 'mustlock') appsLeaving(name);
+    if (name !== 'lock' && name !== 'mustlock' && name !== 'needkey') appsLeaving(name);
+    if (name === 'needkey') renderNeedKey();
     if (name === 'mycal') renderMyCal();
     if (name === 'apps') renderApps();
     if (name === 'apps-done') renderAppsDone();
@@ -1153,7 +1154,7 @@
   var hiddenAt = 0;
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'hidden') hiddenAt = Date.now();
-    if (document.visibilityState === 'visible' && lockId() && setup.done && current !== 'lock' && hiddenAt && Date.now() - hiddenAt > 5 * 60e3) { lockedNext = current; show('lock'); }
+    if (document.visibilityState === 'visible' && lockId() && setup.done && current !== 'lock' && current !== 'needkey' && hiddenAt && Date.now() - hiddenAt > 5 * 60e3) { lockedNext = current; show('lock'); }
   });
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible') dayCheck();
@@ -1185,18 +1186,44 @@
     if (!window.PublicKeyCredential || !PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) return Promise.resolve(false);
     return PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(function () { return false; });
   }
-  /* The primary is offered first; the phone uses whichever of the two it can. */
-  function askFace() {
-    var list = locks().sort(function (x, y) { return (x.role === 'primary' ? 0 : 1) - (y.role === 'primary' ? 0 : 1); });
-    return navigator.credentials.get({ publicKey: { challenge: rand(32), allowCredentials: list.map(function (k) { return { type: 'public-key', id: unb64(k.id) }; }), userVerification: 'required', timeout: 60000 } });
+  /* GD, 2026-12-19, after his iPhone showed "Scan QR Code ... sign in to trudaze.com" instead of Face ID: "It cannot be
+     like this for others." TruDaze never puts its people through a sign-in runaround. So the lock asks ONLY for the key
+     on this phone (transport 'internal', hint 'client-device', the RP ID of the site it runs on). It never names a key
+     without its transport and never allows the cross-device (hybrid, QR) path. If this phone holds no TruDaze key, or
+     the person cancels, they land on "This phone needs its key" (one tap, face or fingerprint) and never on a sign-in
+     sheet. A security key or another phone is used only when the person chose that backup and taps for it. */
+  var PHONE_ONLY = ['internal'];
+  var OTHER_DEVICE = ['usb', 'nfc', 'ble'];
+  function rpId() { return location.hostname; }
+  function keyDesc(k) { return { type: 'public-key', id: unb64(k.id), transports: k.kind === 'cross-platform' ? OTHER_DEVICE : PHONE_ONLY }; }
+  /* which: 'here' (default) asks only for this phone's key; 'backup' only for a security key the person chose. */
+  function askFace(which) {
+    var backup = which === 'backup';
+    var list = locks().filter(function (k) { return backup ? k.kind === 'cross-platform' : k.kind !== 'cross-platform'; });
+    if (!list.length) { var e = new Error('This phone holds no TruDaze key.'); e.name = 'NotAllowedError'; return Promise.reject(e); }
+    return navigator.credentials.get({ publicKey: {
+      challenge: rand(32), rpId: rpId(), allowCredentials: list.map(keyDesc), userVerification: 'required', timeout: 60000,
+      hints: backup ? ['security-key'] : ['client-device']
+    } });
   }
-  function makeKey(where) {
+  /* One stable user id per phone, so making the key again replaces the old one in the phone's Passwords instead of
+     piling up copies. Kept on this phone only. */
+  function lockUser() {
+    var u = ''; try { u = store.getItem('tdz-lock-user') || ''; } catch (e) { /* ignore */ }
+    if (!u) { u = b64(rand(16)); try { store.setItem('tdz-lock-user', u); } catch (e) { /* ignore */ } }
+    return unb64(u);
+  }
+  /* A passkey held by the phone itself (platform authenticator, discoverable: residentKey required), so on an iPhone it is
+     kept by the phone's own Passwords (iCloud Keychain) and survives. exclude: false when making this phone's key again. */
+  function makeKey(where, exclude) {
+    var here = where === 'platform';
     return navigator.credentials.create({ publicKey: {
-      challenge: rand(32), rp: { name: 'TruDaze', id: location.hostname },
-      user: { id: rand(16), name: 'TruDaze on this phone', displayName: 'TruDaze' },
+      challenge: rand(32), rp: { name: 'TruDaze', id: rpId() },
+      user: { id: here ? lockUser() : rand(16), name: 'TruDaze on this phone', displayName: 'TruDaze' },
       pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
-      excludeCredentials: locks().map(function (k) { return { type: 'public-key', id: unb64(k.id) }; }),
-      authenticatorSelection: { authenticatorAttachment: where, userVerification: 'required', residentKey: 'preferred' }, timeout: 60000
+      excludeCredentials: exclude === false ? [] : locks().map(keyDesc),
+      authenticatorSelection: { authenticatorAttachment: where, userVerification: 'required', residentKey: 'required', requireResidentKey: true },
+      hints: here ? ['client-device'] : ['security-key'], attestation: 'none', timeout: 60000
     } });
   }
   function renderLock() {
@@ -1253,7 +1280,7 @@
   function deviceWords() {
     [].slice.call(document.querySelectorAll('.dev-checks')).forEach(function (p) { p.textContent = 'Your ' + DEV + ' checks your face or fingerprint. TruDaze never sees it.'; });
     $('setup-nolock-title').textContent = 'This ' + DEV + ' has no face or fingerprint set up yet.';
-    deviceSteps($('setup-nolock')); deviceSteps($('must-nolock'));
+    deviceSteps($('setup-nolock')); deviceSteps($('must-nolock')); deviceSteps($('needkey-nolock'));
   }
   deviceWords();
   function renderMustLock() {
@@ -1272,9 +1299,31 @@
     }).catch(function () { note('Not locked yet. Tap the button to try again.', true); });
   });
   var lockedNext = null;
+  function opened() { var n = lockedNext; lockedNext = null; note(''); show(n || 'today'); if (n === 'today') refresh(); }
+  /* No key on this phone, or the person cancelled: never a dead end, never a sign-in sheet. */
   $('unlock').addEventListener('click', function () {
-    askFace().then(function () { var n = lockedNext; lockedNext = null; show(n || 'today'); if (n === 'today') refresh(); })
-      .catch(function () { note('Not opened. Tap Open TruDaze to try again.', true); });
+    askFace('here').then(opened).catch(function () { note(''); show('needkey'); });
+  });
+  function renderNeedKey() {
+    $('needkey-title').textContent = 'This ' + DEV + ' needs its key.';
+    $('needkey-backup').hidden = !locks().some(function (k) { return k.kind === 'cross-platform'; });
+    /* No face or fingerprint on this phone at all: the recorded way (GD, 2026-12-15): how to turn it on, then Try again.
+       The lock stays required, so there is a way through without a way around. */
+    canLock().then(function (ok) { $('needkey-go').hidden = !ok; $('needkey-nolock').hidden = ok; });
+  }
+  /* Their marks are on the phone already: a new key for this phone replaces this phone's old one; nothing is lost. */
+  $('needkey-go').addEventListener('click', function () {
+    makeKey('platform', false).then(function (c) {
+      var others = locks().filter(function (k) { return k.kind === 'cross-platform'; }).map(function (k) { return { id: k.id, name: k.name, kind: k.kind, role: 'backup' }; });
+      saveLocks([{ id: b64(c.rawId), name: 'Face or fingerprint on this device', role: 'primary', kind: 'platform' }].concat(others).slice(0, 2));
+      opened();
+    }).catch(function () { note('Not set up yet. Tap the big button to try again.', true); });
+  });
+  $('needkey-backup').addEventListener('click', function () {
+    askFace('backup').then(opened).catch(function () { note('Not opened. You can set up this ' + DEV + '\u2019s key with the big button.', true); });
+  });
+  $('needkey-again').addEventListener('click', function () {
+    canLock().then(function (ok) { if (!ok) note('Still no face or fingerprint on this ' + DEV + '. Turn one on in ' + (DEV === 'computer' ? 'the computer\u2019s settings' : 'Settings') + ', then tap Try again.', true); else { note(''); renderNeedKey(); } });
   });
 
   /* ---------- Step 1 of setup: the lock first (GD, 2026-12-15). A phone with no face or fingerprint set up is
@@ -1304,7 +1353,7 @@
   else show(T.firstScreen(setup, resume));
   /* Opened again in the middle of "Your apps, one at a time" (a phone can reload the app while the person is in
      Calendar copying a link): back to the same card or link step, through the lock like everything else. */
-  if (appsAgain) { if (current === 'lock') lockedNext = appsAgain; else if (current === 'mustlock') mustLockNext = appsAgain; else show(appsAgain); }
+  if (appsAgain) { if (current === 'lock' || current === 'needkey') lockedNext = appsAgain; else if (current === 'mustlock') mustLockNext = appsAgain; else show(appsAgain); }
   if (pending) note(pending[0], pending[1]);
   refresh().then(function () {
     if (justConnected && msAccount()) { setup.calendar = 'connected'; setup.email = 'connected'; save(); }

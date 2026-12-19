@@ -35,6 +35,26 @@
     <p class="small dim dev-checks">Your phone checks your face or fingerprint. TruDaze never sees it.</p>
   </section>
 
+  <!-- ============ NEEDS ITS KEY (GD, 2026-12-19: "It cannot be like this for others.") ============
+       Where the lock lands when this phone holds no TruDaze key, or the person cancelled: one big button that makes this
+       phone's key with the face or fingerprint and opens TruDaze. Never a sign-in sheet, never a QR code. -->
+  <section id="s-needkey" class="screen" hidden>
+    <h1 tabindex="-1" id="needkey-title">This phone needs its key.</h1>
+    <p class="lede">Tap to set it up with your face or fingerprint. Everything you put in TruDaze is still here. No password, ever.</p>
+    <button type="button" class="btn p big" id="needkey-go">Set up my key and open TruDaze</button>
+    <p class="small dim dev-checks">Your phone checks your face or fingerprint. TruDaze never sees it.</p>
+    <div class="card calm" id="needkey-nolock" hidden>
+      <p class="small" data-device="phone"><b>iPhone:</b> open Settings, tap Face ID &amp; Passcode (or Touch ID &amp; Passcode), and turn it on.</p>
+      <p class="small" data-device="android"><b>Android:</b> open Settings, tap Security (or Security &amp; privacy), then Face unlock or Fingerprint unlock, and turn it on.</p>
+      <p class="small" data-device="windows" hidden><b>Windows computer:</b> open Settings, click Accounts, then Sign-in options, and set up Windows Hello Face or Fingerprint.</p>
+      <p class="small" data-device="mac" hidden><b>Mac:</b> open System Settings, click Touch ID &amp; Password, and add a fingerprint.</p>
+      <p class="small" data-device="computer" hidden>No face or fingerprint reader on this computer? Open trudaze.com on your phone instead.</p>
+      <p class="small">Then come back here and tap Try again. Your place is kept.</p>
+      <button type="button" class="btn p big" id="needkey-again">Try again</button>
+    </div>
+    <button type="button" class="btn s" id="needkey-backup" hidden>Use my backup key instead</button>
+  </section>
+
   <!-- ============ MUST LOCK (GD, 2026-12-15: "make the lock always on") ============ -->
   <section id="s-mustlock" class="screen" hidden>
     <h1 tabindex="-1">One last step: lock TruDaze.</h1>
