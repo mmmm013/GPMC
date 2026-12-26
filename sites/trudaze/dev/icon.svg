@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- TruDaze icon: two separate letters. A cream T, and a light amber P with its own stem, tucked under the T's
-       right arm with its left side touching the T's stem. On the brand brown. -->
+  <!-- TruDaze icon: separate letters. A cream T, a light amber D tucked under the T's right arm with its left side
+       touching the T's stem, and a little cream Z beside the D. On the brand brown. -->
   <rect width="512" height="512" rx="112" fill="#8B4513"/>
-  <path fill="#F5E6D3" d="M84 146H428V196H280V424H230V196H84Z"/>
-  <path fill="#FFD54F" fill-rule="evenodd" d="M280 196H356A72 72 0 0 1 356 340H328V424H280ZM328 240V296H354A28 28 0 0 0 354 240Z"/>
-  <circle cx="394" cy="92" r="34" fill="#FFD54F"/>
+  <path fill="#F5E6D3" d="M60 146H364V196H236V424H188V196H60Z"/>
+  <path fill="#FFD54F" fill-rule="evenodd" d="M236 196H276A88 88 0 0 1 364 284V336A88 88 0 0 1 276 424H236ZM282 242V378A38 38 0 0 0 318 340V280A38 38 0 0 0 282 242Z"/>
+  <path fill="#F5E6D3" d="M378 324H456V350L412 398H456V424H376V398L420 350H378Z"/>
+  <circle cx="408" cy="108" r="34" fill="#FFD54F"/>
 </svg>
