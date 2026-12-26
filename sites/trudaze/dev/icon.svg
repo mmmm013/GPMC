@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- TruDaze icon: a T with a P tucked under its right arm, sharing the T's stem. Brand brown, cream, and light amber. -->
+  <rect width="512" height="512" rx="112" fill="#8B4513"/>
+  <g fill="#F5E6D3">
+    <path d="M112 146H400V196H112Z"/>
+    <path d="M230 146H282V420H230Z"/>
+    <path fill-rule="evenodd" d="M256 220H322A66 66 0 0 1 322 352H256ZM282 264V308H320A22 22 0 0 0 320 264Z"/>
+  </g>
+  <circle cx="394" cy="92" r="34" fill="#FFD54F"/>
+</svg>
