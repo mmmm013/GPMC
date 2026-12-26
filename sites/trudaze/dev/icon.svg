@@ -1,8 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- TruDaze icon: two separate letters. A cream T, and a light amber P with its own stem, tucked under the T's
-       right arm with its left side touching the T's stem. On the brand brown. -->
+  <!-- TruDaze icon: separate letters. A cream T, a light amber D tucked under the T's right arm with its left side
+       touching the T's stem, and a little cream Z beside the D. A rainbow arches over the T, with the sun beside it.
+       On the brand brown. -->
   <rect width="512" height="512" rx="112" fill="#8B4513"/>
-  <path fill="#F5E6D3" d="M84 146H428V196H280V424H230V196H84Z"/>
-  <path fill="#FFD54F" fill-rule="evenodd" d="M280 196H356A72 72 0 0 1 356 340H328V424H280ZM328 240V296H354A28 28 0 0 0 354 240Z"/>
-  <circle cx="394" cy="92" r="34" fill="#FFD54F"/>
+  <g fill="none" stroke-width="22">
+    <path stroke="#F28C28" d="M71 226A141 141 0 0 1 353 226"/>
+    <path stroke="#FFD54F" d="M93 226A119 119 0 0 1 331 226"/>
+    <path stroke="#5DBB63" d="M115 226A97 97 0 0 1 309 226"/>
+    <path stroke="#4FA3E0" d="M137 226A75 75 0 0 1 287 226"/>
+  </g>
+  <circle cx="424" cy="136" r="34" fill="#FFD54F"/>
+  <path stroke="#FFD54F" stroke-width="12" stroke-linecap="round" d="M470.0 136.0L486.0 136.0M456.5 168.5L467.8 179.8M424.0 182.0L424.0 198.0M391.5 168.5L380.2 179.8M378.0 136.0L362.0 136.0M391.5 103.5L380.2 92.2M424.0 90.0L424.0 74.0M456.5 103.5L467.8 92.2"/>
+  <path fill="#F5E6D3" d="M60 226H364V272H236V448H188V272H60Z"/>
+  <path fill="#FFD54F" fill-rule="evenodd" d="M236 272H280A84 84 0 0 1 364 356V364A84 84 0 0 1 280 448H236ZM282 314V406A38 38 0 0 0 318 368V352A38 38 0 0 0 282 314Z"/>
+  <path fill="#F5E6D3" d="M378 348H456V374L412 422H456V448H376V422L420 374H378Z"/>
 </svg>
