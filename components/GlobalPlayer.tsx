@@ -7,6 +7,7 @@ import { resolveAudioUrl } from '@/lib/audio/resolveAudioUrl';
 import { safePlay } from '@/lib/audio/safePlay';
 import { AUDIO_UI_MESSAGES } from '@/lib/audio/messages';
 import { fetchRandomTrack } from '@/lib/audio/randomTrack';
+import AllHumanMark from '@/components/AllHumanMark';
 
 /**
  * GLOBAL PLAYER - BIC MC BOT Streaming Player
@@ -417,6 +418,8 @@ export default function GlobalPlayer() {
           )}
         </button>
       </div>
+
+      {hasTrack ? <AllHumanMark className="px-2 text-neutral-300" /> : null}
 
       {/* Hidden audio element - DEPENDABILITY: preload none for mobile Safari */}
       <audio ref={audioRef} preload="none" />

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Together from './Together';
 import { isRunOn, nextRun, weekOf } from '@/lib/riffRuns/schedule';
+import AllHumanMark from '@/components/AllHumanMark';
 
 /* A listener knows a riff only by its public number and name (GD, 2026-10-22). */
 type Riff = number;
@@ -102,6 +103,7 @@ export default function RiffRuns() {
                 <button onClick={stop} className="rounded-full border border-white/30 px-4 py-2">Stop</button>
               </div>
             )}
+            {runIndex === null ? null : <AllHumanMark />}
           </>
         ) : (
           <>

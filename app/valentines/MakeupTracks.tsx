@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useCallback , type ChangeEvent } from 'react';
 import { Play, Pause } from 'lucide-react';
+import AllHumanMark from '@/components/AllHumanMark';
 
 interface MakeupTrack {
   title: string;
@@ -172,6 +173,7 @@ function TrackCard({ track, index }: { track: MakeupTrack; index: number }) {
         </div>
       </div>
       <audio ref={audioRef} src={track.src} preload="none" />
+      <AllHumanMark />
     </div>
   );
 }

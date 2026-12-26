@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { audioContext, fetchNug, rollGolden } from '@/lib/games/wonders';
+import AllHumanMark from '@/components/AllHumanMark';
 
 /* Hum to summon: the player hums, claps or whistles for three seconds, and the
    game answers with a sound whose mood is closest to what it heard: low or high,
@@ -106,6 +107,7 @@ export default function HumToSummon() {
         {state === 'listening' ? 'Listening' : state === 'answering' ? 'Answering' : 'Hum to summon'}
       </button>
       <p className="min-h-6 text-[#D7CCC8]" role="status">{said || 'Tap, allow the microphone, and make a sound for three seconds.'}</p>
+      <AllHumanMark />
     </div>
   );
 }

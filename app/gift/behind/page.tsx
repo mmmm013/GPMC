@@ -7,6 +7,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import { supabase } from '@/lib/supabaseClient'
 import { resolveAudioUrl } from '@/lib/audio/resolveAudioUrl'
+import AllHumanMark from '@/components/AllHumanMark';
 
 interface Track {
   id: string
@@ -99,6 +100,7 @@ function GiftBehindPageContent() {
                   </p>
                   <audio ref={audioRef} src={audioUrl} preload="metadata"
                     onEnded={() => setPlaying(false)} />
+                  <AllHumanMark />
                 </div>
               )}
             </>

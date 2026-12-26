@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import DownloadReturn from './DownloadReturn';
 import { withDisplayTitle } from '@/lib/displayTitle';
+import AllHumanMark from '@/components/AllHumanMark';
 
 export type Track = {
   id: string;
@@ -302,6 +303,7 @@ export default function SongPlayer({
           onEnded={next}
           onError={() => void onError()}
         />
+        <AllHumanMark />
       </div>
 
       {buttons.length ? (

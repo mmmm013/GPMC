@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useRef } from 'react'
+import AllHumanMark from '@/components/AllHumanMark'
 
 export default function GeminiDemoPlayer({ item }: { item: any }) {
   const beforeRef = useRef<HTMLAudioElement | null>(null)
@@ -66,6 +67,7 @@ export default function GeminiDemoPlayer({ item }: { item: any }) {
           <button onClick={stopBoth} className="px-3 py-1 bg-gray-300 rounded">Stop</button>
         </div>
       </div>
+      <AllHumanMark />
       <div className="mt-3 text-sm">
         <strong>Moods:</strong> {item.moods?.join(', ') || '—'}<br />
         <strong>Instruments:</strong> {item.instruments?.join(', ') || '—'}

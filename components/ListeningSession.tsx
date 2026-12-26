@@ -18,6 +18,7 @@ import { useCallback, useEffect, useRef, useState, type ChangeEvent } from 'reac
 import Link from 'next/link';
 import { safePlay } from '@/lib/audio/safePlay';
 import type { SessionPiece } from '@/lib/listeningSession';
+import AllHumanMark from '@/components/AllHumanMark';
 
 const PIECE_SECONDS = 10;
 const FADE_SECONDS = 1;
@@ -293,6 +294,7 @@ export default function ListeningSession({ pieces, heading = 'Listening session'
               className="w-40 accent-[#8B4513]"
             />
           </label>
+          {piece ? <AllHumanMark /> : null}
         </>
       )}
     </section>

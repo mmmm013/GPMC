@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { fetchNug, rollGolden } from '@/lib/games/wonders';
+import AllHumanMark from '@/components/AllHumanMark';
 
 /* Echo me: the game plays a pattern on four glowing pads, each its own sound,
    and the player taps it back. Each round grows one longer; every third round
@@ -95,6 +96,7 @@ export default function EchoMe() {
           {state === 'over' ? 'Again' : 'Start'}
         </button>
       )}
+      <AllHumanMark />
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { clock } from '@/lib/sync/match';
+import AllHumanMark from '@/components/AllHumanMark';
 
 /**
  * Plays one stretch of one song: from its start to its end, inside the full song's stream, then stops.
@@ -113,6 +114,7 @@ export default function SyncPlayer({ children }: { children: ReactNode }) {
               <div className="flex-1 text-sm">{error}</div>
             )}
           </div>
+          {now ? <AllHumanMark className="mx-auto max-w-5xl" /> : null}
         </div>
       )}
     </PlayerCtx.Provider>

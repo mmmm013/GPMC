@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { audioContext, fetchNug, rollGolden, wired } from '@/lib/games/wonders';
+import AllHumanMark from '@/components/AllHumanMark';
 
 /* Sound all around: with headphones, sounds circle the player's head, creep up
    behind them, and fly past. Each sound is placed in space on its own. */
@@ -66,6 +67,7 @@ export default function SoundAllAround({ moods }: { moods: string[] }) {
         {now ? 'Another' : 'Begin'}
       </button>
       <p className="min-h-6 text-lg font-bold" role="status">{now}</p>
+      <AllHumanMark />
     </div>
   );
 }

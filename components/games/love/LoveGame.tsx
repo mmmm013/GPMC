@@ -23,6 +23,7 @@ import HugBear from './HugBear';
 import Gallery, { type Target } from './Gallery';
 import PrizePicker from './PrizePicker';
 import { FailButton } from './FailButton';
+import AllHumanMark from '@/components/AllHumanMark';
 
 /* The Love Game. Pick a lover name and a HUG Bear, then play a round at the
    fair: the HUG Bear Booth (tickling arrows at romantic phrases) or Red Flame
@@ -189,6 +190,7 @@ export default function LoveGame() {
     <div>
       {/* The Red Flame arrows sing through this player; the prize table has its own. */}
       <audio ref={audio} controls controlsList="nodownload" className={screen === 'flame' ? 'w-full' : 'hidden'} />
+      {screen === 'flame' ? <AllHumanMark /> : null}
 
       {screen === 'setup' && (
         <div className="mt-6 grid gap-6">

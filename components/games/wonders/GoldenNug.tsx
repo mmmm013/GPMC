@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { GOLDEN_EVENT, fetchBug, fetchNug } from '@/lib/games/wonders';
 import { playVoice, replayVoice } from '@/lib/games/clearVoice';
 import type { GameElement } from '@/lib/games/meantsGame';
+import AllHumanMark from '@/components/AllHumanMark';
 
 /* Golden NUG (shown to players as "Strike gold": NUG is not a buyer word): about one play in fifty, anywhere in the Extraordinary
    experiences, the screen turns gold, a special sound plays, and the player wins
@@ -64,6 +65,7 @@ export default function GoldenNug() {
         <p className="mt-4 text-lg font-bold">Your prize: a free BUG to send.</p>
         {bug && <p className="mt-2 text-3xl font-black">“{bug.words}”</p>}
         {bug && <p className="text-sm">from {bug.song}</p>}
+        {bug && <AllHumanMark />}
         {bug && (
           <button type="button" onClick={() => { const a = audio.current; if (a) void (a.src === bug.src ? replayVoice(a) : playVoice(a, bug.src)).catch(() => {}); }}
             className="mt-3 min-h-12 rounded-2xl border-2 border-black px-5 font-bold">↻ Hear it again, slower</button>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import AllHumanMark from '@/components/AllHumanMark';
 
 type Track = { id: string; artist: string; title: string; src: string };
 export type SadList = { name: string; tracks: Track[] };
@@ -50,6 +51,7 @@ export default function SadPlayer({ lists }: { lists: SadList[] }) {
           onPause={() => setPlaying(false)}
           onEnded={next}
         />
+        <AllHumanMark />
       </div>
 
       {lists.map((list, li) => (

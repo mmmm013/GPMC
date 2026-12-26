@@ -7,6 +7,7 @@ import { useHeardWords } from '@/lib/games/useHeardWords';
 import { FUTURISTIC_NAMES, HISTORIC_NAMES, LOVE_WORDS, fetchHug, fetchLoveBug, lawfulName, sendLove } from '@/lib/games/loveGame';
 import PrizePicker from './PrizePicker';
 import { FailButton } from './FailButton';
+import AllHumanMark from '@/components/AllHumanMark';
 
 /* HUGs, Kisses & Fantastic Wishes: the couple's game (GD, 2026-10-21 idea; on
    2026-10-22 he asked for whatever works best for users, maybe a 2nd game). Two
@@ -171,6 +172,7 @@ export default function CoupleGame() {
   return (
     <div>
       <audio ref={audio} controls controlsList="nodownload" className={step === 'names' || step === 'prize' ? 'hidden' : 'w-full'} />
+      {step !== 'names' && step !== 'prize' ? <AllHumanMark /> : null}
       {step !== 'names' && step !== 'prize' && (
         <p className="mt-3 text-sm font-bold uppercase tracking-[0.2em] text-[#FFD54F]">
           {names[0]} ♥ {hearts[0]} · {names[1]} ♥ {hearts[1]}

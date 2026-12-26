@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { playVoice } from '@/lib/games/clearVoice';
 import { WORLDS, fetchBug, fetchNug, fetchRiff, rollGolden, type World } from '@/lib/games/wonders';
+import AllHumanMark from '@/components/AllHumanMark';
 
 /** Mystery doors: three doors, each hiding a sound from a world the player never knows in advance. */
 export function MysteryDoors() {
@@ -41,6 +42,7 @@ export function MysteryDoors() {
         <button type="button" onClick={() => { audio.current?.pause(); setDoors(deal()); setOpened(null); }}
           className="min-h-12 rounded-2xl bg-[#FFD54F] px-6 font-bold text-black">New doors</button>
       )}
+      <AllHumanMark />
     </div>
   );
 }
@@ -99,6 +101,7 @@ export function StrangeStacks({ moods }: { moods: string[] }) {
       </div>
       <button type="button" onClick={spin} disabled={spinning} className="min-h-12 rounded-2xl bg-[#FFD54F] px-6 font-bold text-black">Spin</button>
       <p className="text-sm text-[#D7CCC8]">Tap any of the three to stop or start it on its own.</p>
+      <AllHumanMark />
     </div>
   );
 }
@@ -177,6 +180,7 @@ export function DreamMode({ moods }: { moods: string[] }) {
         {on ? 'Wake up' : 'Fall in'}
       </button>
       <p className="min-h-6 italic text-[#D7CCC8]" role="status">{now}</p>
+      <AllHumanMark />
     </div>
   );
 }
