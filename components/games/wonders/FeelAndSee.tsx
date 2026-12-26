@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { buzz, fetchNug, fetchRiff, rollGolden, watchHits, wired } from '@/lib/games/wonders';
+import AllHumanMark from '@/components/AllHumanMark';
 
 /** Plays one riff (or a NUG if no riff comes), wired so a game can feel or draw it. */
 function useStage() {
@@ -115,6 +116,7 @@ export function MusicYouCanSee({ moods }: { moods: string[] }) {
       <button type="button" onClick={stage.playing ? stage.stop : go} className="min-h-12 rounded-2xl bg-[#FFD54F] px-6 font-bold text-black">
         {stage.playing ? 'Stop' : 'Play and watch'}
       </button>
+      <AllHumanMark />
       {stage.playing && <p className="text-sm text-[#D7CCC8]">Watching {stage.label}. No two plays look the same.</p>}
     </div>
   );

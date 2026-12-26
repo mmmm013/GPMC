@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { PlayVideo } from '@/config/videos';
+import AllHumanMark from '@/components/AllHumanMark';
 
 function clock(s: number) {
   return `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
@@ -61,6 +62,7 @@ export default function VideoStage({ videos }: { videos: PlayVideo[] }) {
           className={`mx-auto w-full bg-black ${v.portrait ? 'max-h-[70vh] object-contain' : 'aspect-video'}`}
         />
       </div>
+      <AllHumanMark />
       <div className="mt-3 flex flex-wrap items-baseline justify-between gap-3">
         <p className="text-lg font-black text-[#2C2418]">
           <span className="text-[#8B4513]">#{current + 1}</span> {v.title}{' '}

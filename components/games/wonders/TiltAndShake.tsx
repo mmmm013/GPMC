@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { fetchNug, rollGolden } from '@/lib/games/wonders';
+import AllHumanMark from '@/components/AllHumanMark';
 
 /* Tilt and shake: tilt the phone to steer a light through a fantasy world and
    catch the glowing stars; each star sounds. Shake to make a sound burst out.
@@ -126,6 +127,7 @@ export default function TiltAndShake({ moods }: { moods: string[] }) {
         <>
           <canvas ref={canvas} width={W} height={H} className="w-full max-w-sm touch-none rounded-2xl" />
           <p className="text-sm text-[#D7CCC8]">Stars caught: {caught}. Shake the phone (or press space) for a burst of sound.</p>
+          <AllHumanMark />
         </>
       ) : (
         <button type="button" onClick={start} className="min-h-14 rounded-2xl bg-[#FFD54F] px-8 text-lg font-black text-black">Enter the world</button>

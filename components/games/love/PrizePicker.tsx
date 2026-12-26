@@ -6,6 +6,7 @@ import type { GameElement } from '@/lib/games/meantsGame';
 import { CLAIMED_KEY, PROMISE_KEY, alreadyClaimed, claimedLink, fetchPrize, newPromiseCode, sendLove, type PrizeTier } from '@/lib/games/loveGame';
 import SendOn from './SendOn';
 import { FailButton } from './FailButton';
+import AllHumanMark from '@/components/AllHumanMark';
 
 /* The prize for their love: a HUG. Three are offered and the player whittles
    them to one. If that one is not it, one final set of three. If none of those,
@@ -173,6 +174,7 @@ export default function PrizePicker({ lover, freebie, tier = 'HUG', heard, onDon
   return (
     <div className="mt-6">
       <audio ref={audio} controls controlsList="nodownload" className="w-full" />
+      <AllHumanMark />
 
       {stage === 'loading' && <p className="mt-4 text-[#D7CCC8]" role="status">{isBug ? 'Finding your word…' : `The prize table is setting out your ${tier}s…`}</p>}
 

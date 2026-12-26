@@ -18,6 +18,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { Activity, T20_ACTIVITIES } from './T20Grid';
+import AllHumanMark from '@/components/AllHumanMark';
 
 // ---------------------------------------------------------------------------
 // KLEIGH PIX MANIFEST
@@ -318,7 +319,8 @@ export default function KleighT20Grid() {
 
         {/* Now Playing strip */}
         {nowPlaying && (
-          <div className="mb-4 flex items-center gap-3 bg-[#1a1207] border border-[#C8A882]/20 rounded-xl px-4 py-2.5">
+          <div className="mb-4">
+          <div className="flex items-center gap-3 bg-[#1a1207] border border-[#C8A882]/20 rounded-xl px-4 py-2.5">
             <span className="inline-flex gap-[3px] flex-shrink-0">
               {[0, 1, 2].map((i) => (
                 <span
@@ -343,6 +345,8 @@ export default function KleighT20Grid() {
             >
               Stop
             </button>
+          </div>
+          <AllHumanMark className="px-2 text-[#C8A882]" />
           </div>
         )}
 

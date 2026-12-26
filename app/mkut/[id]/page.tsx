@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useParams } from 'next/navigation'
 import Image from 'next/image'
+import AllHumanMark from '@/components/AllHumanMark';
 
 // mKUT prefab container — receives a canonical mKUT ID in the form:
 //   mkut-{type}-{itemId}-{timestamp}  (e.g. mkut-sti-abc123-1712000000)
@@ -327,6 +328,7 @@ export default function MKutPlayer() {
             ↗
           </button>
         </div>
+        <AllHumanMark />
 
         {/* Status message */}
         {status && (
