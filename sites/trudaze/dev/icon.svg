@@ -4,7 +4,7 @@
   <g fill="#F5E6D3">
     <path d="M112 146H400V196H112Z"/>
     <path d="M230 146H282V420H230Z"/>
-    <path fill-rule="evenodd" d="M256 220H322A66 66 0 0 1 322 352H256ZM282 264V308H320A22 22 0 0 0 320 264Z"/>
+    <path fill-rule="evenodd" d="M256 220H334A66 66 0 0 1 334 352H256ZM282 264V308H334A22 22 0 0 0 334 264Z"/>
   </g>
   <circle cx="394" cy="92" r="34" fill="#FFD54F"/>
 </svg>
