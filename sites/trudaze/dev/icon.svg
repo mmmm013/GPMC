@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- TruDaze icon: two separate letters. A cream T, and a light amber P with its own stem, tucked under the T's
+       right arm with its left side touching the T's stem. On the brand brown. -->
+  <rect width="512" height="512" rx="112" fill="#8B4513"/>
+  <path fill="#F5E6D3" d="M84 146H428V196H280V424H230V196H84Z"/>
+  <path fill="#FFD54F" fill-rule="evenodd" d="M280 196H356A72 72 0 0 1 356 340H328V424H280ZM328 240V296H354A28 28 0 0 0 354 240Z"/>
+  <circle cx="394" cy="92" r="34" fill="#FFD54F"/>
+</svg>
