@@ -131,7 +131,7 @@ const BOT_STEP_HINTS: Record<BotName, string[]> = {
   ],
   'PIXIE-BOT': [
     "Oh, let's find your perfect music moment ✨ Think of a feeling, a memory, a scene in your mind. The catalog holds it — we just have to find it together. What's the mood today, love?",
-    "A HUG is like a little gift box for a song moment 💎 One link that opens to exactly the right part. A TUG captures one line — just the part that speaks. Both are shareable, giftable, and beautifully simple.",
+    "A HUG is like a little gift box for a moment 💎 One link that opens to exactly the right part. A TUG captures one line — just the part that speaks. Both are shareable, giftable, and beautifully simple.",
     "K-kUpId is where we dress the experience ✨ Choose a track, find your moment, then decide — is this a gift, a romantic gesture, or a full digital moment? Every detail can be tailored to the feeling you want to send.",
     "Tap and listen. No friction, no forms — just the music, exactly as intended. That's the artistry of it. Pure and precise. A moment perfectly delivered.",
     "Last song, mate. You've reached the destination, but the rhythm stays with you. Drive on 🌿 Music is the most personal gift — and you've just learned how to send exactly the right note. Beautiful work.",
