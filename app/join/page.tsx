@@ -9,7 +9,6 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Link from 'next/link';
 import PromoBar from '@/components/PromoBar';
-import CashSprintBanner from '@/components/CashSprintBanner';
 import { KEZ_DONATE_URL } from '@/config/kez';
 import SchererFlyBy from '@/components/SchererFlyBy';
 
@@ -86,7 +85,6 @@ export default function JoinPage() {
     <main className="min-h-screen w-full bg-[#1A1A1A] text-white selection:bg-[#FFD54F] selection:text-black">
       <PromoBar />
       <Header />
-      <CashSprintBanner endIso="2026-04-15T23:59:59Z" source="join_countdown" />
 
       {/* Hero Section */}
       <section className="relative pt-20 pb-16 px-6">
