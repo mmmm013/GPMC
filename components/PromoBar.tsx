@@ -13,14 +13,6 @@ const PROMOS = [
     href: 'https://www.k-kut.com/motivation',
   },
   {
-    id: 'kub-founder',
-    bg: 'bg-[#3a1f0a]',
-    text: 'text-[#f5d7b1]',
-    label: '⚡ CASH SPRINT — First 50 KUBs get permanent ELDER status for the price of JOEY. Checkout is live now.',
-    cta: 'CLAIM IT NOW →',
-    href: '/api/checkout-attribution?utm_source=promobar&utm_medium=site&utm_campaign=cash_sprint_apr2026&utm_content=founder_claim',
-  },
-  {
     id: 'mk-play',
     bg: 'bg-cyan-800',
     text: 'text-cyan-100',
