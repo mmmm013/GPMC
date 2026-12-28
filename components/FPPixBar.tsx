@@ -56,8 +56,10 @@ export default function FPPixBar() {
       const moodTag = pick.mood_tag || pick.display_name;
       // The playable-track filter and the random pick are ONE rule, held in
       // lib/audio/randomTrack.ts. This surface only adds the mood filter.
+      // `tracks` carries moods as a text array, so overlap, not ilike on a
+      // `mood` column -- that column does not exist.
       const { data: tracks } = await playableTracksQuery(supabase)
-        .ilike('mood', `%${moodTag}%`)
+        .overlaps('moods', [moodTag])
         .limit(10);
 
       let track = pickOne(tracks);
