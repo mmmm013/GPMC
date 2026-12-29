@@ -1,5 +1,6 @@
 'use client';
 
+import { gameAudio } from '@/lib/games/soundReady';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { GAME_API } from '@/lib/games/meantsGame';
 
@@ -94,7 +95,7 @@ export function useNugPlayer() {
     const nug = await fetchNug(moods, heard.current.slice(-20));
     if (!nug || mine !== turn.current) return null;
     heard.current.push(nug.id);
-    const a = bed.current ?? new Audio();
+    const a = bed.current ?? gameAudio();
     bed.current = a;
     a.src = nug.src;
     a.volume = volume;

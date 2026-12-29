@@ -1,5 +1,6 @@
 'use client';
 
+import { gameAudio } from '@/lib/games/soundReady';
 import { useEffect, useRef, useState } from 'react';
 import { GOLDEN_EVENT, fetchBug, fetchNug } from '@/lib/games/wonders';
 import { playVoice, replayVoice } from '@/lib/games/clearVoice';
@@ -29,7 +30,7 @@ export default function GoldenNug() {
       const [nug, word] = await Promise.all([fetchNug(['Epic', 'Uplifting', 'Joyful', 'Bright']), fetchBug()]);
       setBug(word);
       if (nug) {
-        const a = audio.current ?? new Audio();
+        const a = audio.current ?? gameAudio();
         audio.current = a;
         a.src = nug.src;
         if (word) a.onended = () => { a.onended = null; void playVoice(a, word.src).catch(() => {}); };

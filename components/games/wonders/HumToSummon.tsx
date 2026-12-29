@@ -1,5 +1,6 @@
 'use client';
 
+import { gameAudio } from '@/lib/games/soundReady';
 import { useRef, useState } from 'react';
 import { audioContext, fetchNug, rollGolden } from '@/lib/games/wonders';
 import AllHumanMark from '@/components/AllHumanMark';
@@ -92,7 +93,7 @@ export default function HumToSummon() {
       return;
     }
     setSaid(`I heard ${heard}. Here is my answer.`);
-    const a = audio.current ?? new Audio();
+    const a = audio.current ?? gameAudio();
     audio.current = a;
     a.src = nug.src;
     a.onended = () => setState('idle');

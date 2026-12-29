@@ -1,5 +1,6 @@
 'use client';
 
+import { gameAudio } from '@/lib/games/soundReady';
 import { useEffect, useRef, useState } from 'react';
 import { fetchNug, rollGolden } from '@/lib/games/wonders';
 import AllHumanMark from '@/components/AllHumanMark';
@@ -23,7 +24,7 @@ export default function TiltAndShake({ moods }: { moods: string[] }) {
     const nug = await fetchNug([...FANTASY, ...moods], heard.current);
     if (!nug) return;
     heard.current.push(nug.id);
-    const a = audio.current ?? new Audio();
+    const a = audio.current ?? gameAudio();
     audio.current = a;
     a.src = nug.src;
     void a.play().catch(() => {});
