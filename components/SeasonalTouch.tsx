@@ -1,4 +1,5 @@
-import calendar from '@/config/seasonal-calendar.json';
+import looks from '@/config/seasonal-calendar.json';
+import { holidayCalendar, type HolidayCalendar } from '@/lib/holidays';
 
 /**
  * A seasonal touch on every public page of gputnammusic.com and 2kleigh.com.
@@ -6,33 +7,39 @@ import calendar from '@/config/seasonal-calendar.json';
  * GD, 2026-11-28: "let's add a little Christmassy stuff to every platform, right? And we do that
  * seasonally, and we do that for holidays, for general holidays."
  *
- * The calendar is config/seasonal-calendar.json. Only an entry whose status is "live" and which has a
- * look is sent to the browser; a draft shows nothing. The look itself is CSS only (app/seasonal.css),
- * keyed on <html data-season="...">. This tiny script only decides the date, in the calendar's time
- * zone, before the page paints, so a cached page still turns itself on and off on the right day.
+ * config/seasonal-calendar.json says which looks are live; the dates come from the one holiday calendar
+ * (lib/holidays.ts). Only an entry whose status is "live" and which has a look is sent to the browser; a
+ * draft shows nothing. The look itself is CSS only (app/seasonal.css), keyed on <html data-season="...">.
+ * This tiny script only decides the day, in the calendar's time zone, before the page paints, so a cached
+ * page still turns itself on and off on the right day.
+ *
+ * It also marks <html data-offer="..."> with the holidays whose pages are open (components/ChristmasStrip.tsx).
  *
  * Preview for GD before a date: add ?season-preview=<look> to any page (or ?season-preview=off).
  * It only shows a look that has been built; it changes nothing for anyone else.
  */
 
-type Holiday = { id: string; status: string; look: string | null; start: string | null; end: string | null };
+type Holiday = { id: string; calendar: string; status: string; look: string | null };
 
 // The looks that exist in app/seasonal.css. A preview can only ask for one of these.
 export const BUILT_LOOKS = ['christmas'] as const;
 
-const live = (calendar.holidays as Holiday[])
-  .filter((h) => h.status === 'live' && h.look && h.start && h.end)
-  .map((h) => ({ look: h.look, start: h.start, end: h.end }));
-
-const script = `(function(){try{
-var L=${JSON.stringify(live)},B=${JSON.stringify(BUILT_LOOKS)},r=document.documentElement;
+const scriptFor = (calendar: HolidayCalendar) => {
+  const live = (looks.holidays as Holiday[])
+    .filter((h) => h.status === 'live' && h.look)
+    .flatMap((h) => calendar.windows.filter((w) => w.kind === 'look' && w.holiday === h.calendar).map((w) => ({ look: h.look, from: w.from, to: w.to })));
+  const offers = calendar.windows.filter((w) => w.kind === 'offer').map((w) => ({ holiday: w.holiday, from: w.from, to: w.to }));
+  return `(function(){try{
+var O=${JSON.stringify(offers)},L=${JSON.stringify(live)},B=${JSON.stringify(BUILT_LOOKS)},r=document.documentElement;
+var g={};new Intl.DateTimeFormat('en-US',{timeZone:${JSON.stringify(calendar.zone)},year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(p){g[p.type]=+p.value;});
+var t=new Date(Date.UTC(g.year,g.month-1,g.day-(g.hour<${calendar.dayStartsAt}?1:0))).toISOString().slice(0,10);
+r.setAttribute('data-offer',O.filter(function(o){return t>=o.from&&t<=o.to}).map(function(o){return o.holiday}).join(' '));
 if(/^\\/admin(\\/|$)/.test(location.pathname))return;
 var q=new URLSearchParams(location.search).get('season-preview');
 if(q){if(B.indexOf(q)>-1)r.setAttribute('data-season',q);return;}
-var m='',d='';new Intl.DateTimeFormat('en-US',{timeZone:${JSON.stringify(calendar.time_zone)},month:'2-digit',day:'2-digit'}).formatToParts(new Date()).forEach(function(p){if(p.type==='month')m=p.value;if(p.type==='day')d=p.value;});
-var t=m+'-'+d;
-for(var i=0;i<L.length;i++){var s=L[i].start,e=L[i].end;if(s<=e?(t>=s&&t<=e):(t>=s||t<=e)){r.setAttribute('data-season',L[i].look);return;}}
+for(var i=0;i<L.length;i++){if(t>=L[i].from&&t<=L[i].to){r.setAttribute('data-season',L[i].look);return;}}
 }catch(e){}})();`;
+};
 
 /* ---- Christmas corners: a string of lights draped across each top corner, and a small tree in each. ----
    GD, 2026-11-28, on the first pictures: "I need to see at the top corners, put some Christmas lights
@@ -90,7 +97,8 @@ const LEFT: Seg[] = [
   { from: [108, 9], ctrl: [142, 32], to: [176, 4] },
 ];
 
-export default function SeasonalTouch() {
+export default async function SeasonalTouch() {
+  const script = scriptFor(await holidayCalendar());
   return (
     <>
       <script dangerouslySetInnerHTML={{ __html: script }} />

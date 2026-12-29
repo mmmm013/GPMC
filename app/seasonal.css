@@ -2,7 +2,7 @@
  * SEASONAL LOOKS. GD, 2026-11-28: "let's add a little Christmassy stuff to every platform, right? And we
  * do that seasonally, and we do that for holidays, for general holidays."
  *
- * The calendar is config/seasonal-calendar.json; components/SeasonalTouch.tsx sets
+ * The looks are in config/seasonal-calendar.json; components/SeasonalTouch.tsx sets
  * <html data-season="..."> on the right days. Nothing here does anything without that attribute.
  *
  * Every look follows the same rules:
@@ -220,3 +220,7 @@ html[data-season="christmas"] [class*="ring-1"]:is([class*="rounded-xl"], [class
     display: none !important;
   }
 }
+
+/* The Christmas strip shows only while the one holiday calendar has Christmas open (components/ChristmasStrip.tsx). */
+.gpm-christmas-strip { display: none; }
+html[data-offer~="christmas"] .gpm-christmas-strip { display: block; }
