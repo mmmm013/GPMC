@@ -1,5 +1,7 @@
 'use client';
 
+import { soundContext } from './soundReady';
+
 /* Every TUG and BUG in a game is heard clearly (GD, 2026-10-22: "we must always
    ensure replay for MEANTs Tiers 2 - TUGs & 3 - BUGs, play slower, louder, so
    clearly audible. FAST is enemy slow is better than fast. Avoid fast but keep
@@ -14,16 +16,15 @@ export const FIRST_PLAY_RATE = 0.8;
 export const REPLAY_RATE = 0.65;
 const LIFT = 2.2;
 
-let ctx: AudioContext | null = null;
 const lifted = new WeakSet<HTMLAudioElement>();
 
 function lift(a: HTMLAudioElement) {
   if (lifted.has(a)) {
-    if (ctx?.state === 'suspended') void ctx.resume();
+    soundContext();
     return;
   }
   try {
-    ctx ??= new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+    const ctx = soundContext();
     const gain = ctx.createGain();
     gain.gain.value = LIFT;
     const level = ctx.createDynamicsCompressor();
@@ -31,7 +32,6 @@ function lift(a: HTMLAudioElement) {
     level.ratio.value = 6;
     ctx.createMediaElementSource(a).connect(gain).connect(level).connect(ctx.destination);
     lifted.add(a);
-    if (ctx.state === 'suspended') void ctx.resume();
   } catch {
     /* Without Web Audio it still plays, at full volume. */
   }

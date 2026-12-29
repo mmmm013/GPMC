@@ -90,8 +90,8 @@ const used = (f) => {
   return false;
 };
 
-/* An audio or video element, new Audio(), the games' shared wired() player, or an outside music player in a frame. */
-const PLAYS = /<audio\b|<video\b|new Audio\(|\bwired\(|<iframe\b[^>]*(disco|playlist|soundcloud|spotify|youtube)/;
+/* An audio or video element, new Audio(), the games' gameAudio(), the games' shared wired() player, or an outside music player in a frame. */
+const PLAYS = /<audio\b|<video\b|new Audio\(|\bgameAudio\(|\bwired\(|<iframe\b[^>]*(disco|playlist|soundcloud|spotify|youtube)/;
 let players = 0, marked = 0;
 const unused = [];
 const playing = new Set();

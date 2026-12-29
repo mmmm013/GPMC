@@ -1,5 +1,6 @@
 'use client';
 
+import { gameAudio } from '@/lib/games/soundReady';
 import { useEffect, useRef, useState } from 'react';
 import { playVoice } from '@/lib/games/clearVoice';
 import { WORLDS, fetchBug, fetchNug, fetchRiff, rollGolden, type World } from '@/lib/games/wonders';
@@ -21,7 +22,7 @@ export function MysteryDoors() {
     setOpened(i);
     const nug = await fetchNug([...WORLDS[doors[i]].moods]);
     if (!nug) return;
-    const a = audio.current ?? new Audio();
+    const a = audio.current ?? gameAudio();
     audio.current = a;
     a.src = nug.src;
     void a.play().catch(() => {});
@@ -70,7 +71,7 @@ export function StrangeStacks({ moods }: { moods: string[] }) {
       }
     }
     players.current = nugs.map((n) => {
-      const a = new Audio(n.src);
+      const a = gameAudio(n.src);
       a.loop = true;
       a.volume = 0.7;
       return a;
@@ -145,7 +146,7 @@ export function DreamMode({ moods }: { moods: string[] }) {
     }
     if (mine !== run.current) return;
     if (!src) return void setTimeout(() => next(mine, step + 1), 300);
-    const a = audio.current ?? new Audio();
+    const a = audio.current ?? gameAudio();
     audio.current = a;
     a.onended = () => setTimeout(() => next(mine, step + 1), 250 + Math.random() * 900);
     setNow(label);

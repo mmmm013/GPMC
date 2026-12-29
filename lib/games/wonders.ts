@@ -1,5 +1,6 @@
 'use client';
 
+import { gameAudio, soundContext } from '@/lib/games/soundReady';
 import { GAME_API, type GameElement } from '@/lib/games/meantsGame';
 import { weekOf } from '@/lib/riffRuns/schedule';
 
@@ -49,18 +50,13 @@ export async function fetchRiff(avoid: string[] = []): Promise<{ key: string; na
 
 /* One AudioContext for the page, opened on the player's first tap (browsers
    keep sound off until then). */
-let ctx: AudioContext | null = null;
-export function audioContext(): AudioContext {
-  if (!ctx) ctx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
-  if (ctx.state === 'suspended') void ctx.resume();
-  return ctx;
-}
+export const audioContext = soundContext;
 
 /** An audio element wired through Web Audio, so a game can hear it, draw it, or
     place it in space (`through`, e.g. a panner, sits between the sound and the speakers). */
 export function wired(src: string, through?: AudioNode) {
   const ac = audioContext();
-  const el = new Audio();
+  const el = gameAudio();
   el.crossOrigin = 'anonymous';
   el.src = src;
   el.setAttribute('controlsList', 'nodownload');

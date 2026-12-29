@@ -1,5 +1,6 @@
 'use client';
 
+import { gameAudio } from '@/lib/games/soundReady';
 import { useEffect, useRef, useState } from 'react';
 import { fetchNug, rollGolden } from '@/lib/games/wonders';
 import AllHumanMark from '@/components/AllHumanMark';
@@ -25,7 +26,7 @@ export default function EchoMe() {
     const n = await fetchNug(PAD_MOODS[i], ids.current);
     if (!n) return;
     ids.current.push(n.id);
-    const a = new Audio(n.src);
+    const a = gameAudio(n.src);
     a.preload = 'auto';
     pads.current[i] = a;
   }
