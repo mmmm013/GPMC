@@ -4,26 +4,16 @@
  * on all of them."
  *
  * The same strip k-kut.com draws (k-kut components/ChristmasBannerStrip.tsx): same words, same look, and it
- * goes to the Christmas page on k-kut.com. It keeps k-kut's window too (k-kut lib/seasonNow.ts, christmas:
- * 25 December with 35 lead days, read in UTC), because the page it points to closes on that same day; a
- * strip that outlived it would send a visitor to a page that has gone home.
+ * goes to the Christmas page on k-kut.com. It keeps k-kut's window too, from
+ * the one holiday calendar, because the page it points to closes on that same day; a strip that outlived it would
+ * send a visitor to a page that has gone home. components/SeasonalTouch.tsx marks <html data-offer="christmas"> while
+ * the window is open, and app/seasonal.css shows the strip only then. Used by server and client pages alike.
  */
 const CHRISTMAS_PAGE = 'https://www.k-kut.com/christmas';
-const LEAD_DAYS = 35;
-const DAY_MS = 86_400_000;
-
-export function christmasStripOpen(now: Date = new Date()): boolean {
-  const year = now.getUTCFullYear();
-  const today = Date.UTC(year, now.getUTCMonth(), now.getUTCDate());
-  let christmas = Date.UTC(year, 11, 25);
-  if (christmas < today) christmas = Date.UTC(year + 1, 11, 25);
-  return Math.round((christmas - today) / DAY_MS) <= LEAD_DAYS;
-}
 
 export default function ChristmasStrip() {
-  if (!christmasStripOpen()) return null;
   return (
-    <div className="px-5 py-3">
+    <div className="gpm-christmas-strip px-5 py-3">
       <a
         href={CHRISTMAS_PAGE}
         data-christmas-strip

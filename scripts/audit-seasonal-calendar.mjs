@@ -7,10 +7,9 @@
  * before its date. So:
  *   - a "draft" holiday carries no look, and shows nothing;
  *   - a "live" holiday has a look that really exists in app/seasonal.css and in BUILT_LOOKS,
- *     and a start and end in MM-DD form;
- *   - Christmas turns itself off after Dec 26;
+ *     and names its holiday in the one calendar;
+ *   - no date is kept in this repository: they come from k-kut.com (lib/holidays.ts);
  *   - the general holidays are all on the calendar;
- *   - the dates are read in America/Chicago;
  *   - no red and no pink in any look. GD, 2026-11-28: "Pink, number one, pink and red are not my colors."
  * A guard that silently checks nothing is worse than no guard (LLBP-004): it fails if it finds no holidays.
  */
@@ -25,14 +24,15 @@ const tsx = readFileSync(path.join(root, 'components/SeasonalTouch.tsx'), 'utf8'
 const layout = readFileSync(path.join(root, 'app/layout.tsx'), 'utf8');
 
 const fail = [];
-const MMDD = /^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+const strip = readFileSync(path.join(root, 'components/ChristmasStrip.tsx'), 'utf8');
 const built = (tsx.match(/BUILT_LOOKS = \[([^\]]*)\]/)?.[1] ?? '').match(/'[^']+'/g)?.map((s) => s.slice(1, -1)) ?? [];
 
-if (cal.time_zone !== 'America/Chicago') fail.push(`time_zone is ${cal.time_zone}, not America/Chicago`);
 const list = Array.isArray(cal.holidays) ? cal.holidays : [];
 if (!list.length) fail.push('no holidays found: this guard would check nothing');
 
 for (const h of list) {
+  for (const k of ['start', 'end', 'date_rule']) if (k in h) fail.push(`${h.id}: keeps a date of its own (${k}). Dates live in k-kut's config/holidays.xml`);
+  if (!/^[a-z_]+$/.test(h.calendar ?? '')) fail.push(`${h.id}: does not name its holiday in the one calendar`);
   if (!['live', 'draft'].includes(h.status)) fail.push(`${h.id}: status "${h.status}" is neither live nor draft`);
   if (h.status === 'draft' && h.look) fail.push(`${h.id}: a draft carries a look ("${h.look}") before GD has seen it`);
   if (h.status === 'live') {
@@ -41,13 +41,13 @@ for (const h of list) {
       if (!built.includes(h.look)) fail.push(`${h.id}: look "${h.look}" is not in BUILT_LOOKS`);
       if (!css.includes(`html[data-season="${h.look}"]`)) fail.push(`${h.id}: look "${h.look}" has no CSS in app/seasonal.css`);
     }
-    if (!MMDD.test(h.start ?? '') || !MMDD.test(h.end ?? '')) fail.push(`${h.id}: start/end must be MM-DD`);
   }
 }
 
-const xmas = list.find((h) => h.id === 'christmas');
-if (!xmas) fail.push('christmas is missing');
-else if (xmas.status === 'live' && xmas.end !== '12-26') fail.push(`christmas ends ${xmas.end}, not 12-26`);
+if (!list.some((h) => h.id === 'christmas')) fail.push('christmas is missing');
+if (!/holidayCalendar\(\)/.test(tsx)) fail.push('components/SeasonalTouch.tsx does not read the one holiday calendar');
+if (!/gpm-christmas-strip/.test(strip) || !css.includes('html[data-offer~="christmas"] .gpm-christmas-strip')) fail.push('the Christmas strip no longer opens and closes with the calendar');
+if (!/import 'server-only'/.test(readFileSync(path.join(root, 'lib/holidays.ts'), 'utf8'))) fail.push('lib/holidays.ts must stay on the server, so no page asks k-kut.com over and over');
 
 const general = ['new-years', 'valentines', 'st-patricks', 'easter', 'mothers-day', 'memorial-day', 'fathers-day', 'independence-day', 'halloween', 'thanksgiving'];
 for (const id of general) if (!list.some((h) => h.id === id)) fail.push(`${id} is missing from the calendar`);

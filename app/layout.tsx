@@ -29,6 +29,9 @@ export const metadata: Metadata = {
   },
 };
 
+// The holiday calendar is asked for once an hour, so a changed date reaches every page.
+export const revalidate = 3600;
+
 export default function RootLayout({
   children,
 }: {
